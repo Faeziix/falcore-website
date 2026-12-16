@@ -152,6 +152,12 @@ export function LightCaseStudyPage({ study }: { study: LightCaseStudy }) {
                 </dd>
               </div>
             ) : null}
+            {study.result ? (
+              <div>
+                <dt>Result</dt>
+                <dd>{study.result}</dd>
+              </div>
+            ) : null}
             {summary ? (
               <div>
                 <dt>Year</dt>

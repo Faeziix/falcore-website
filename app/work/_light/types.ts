@@ -40,6 +40,7 @@ export type LightCaseStudy = {
   problem: string;
   built: string;
   outcome: string;
+  result?: string;
   gallery: GalleryBlock[];
   outcomes: LightOutcome[];
 };

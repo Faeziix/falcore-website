@@ -52,15 +52,13 @@
 .heroUi {
   max-width: 64rem;
   margin-inline: auto;
-  border: 0;
-  background: transparent;
 }
 
-.nextUi {
+.nextUi > * {
+  min-height: 0;
   aspect-ratio: 16 / 10;
   border: 0;
   border-radius: 0;
-  font-size: 0.75rem;
 }
 
 .shot {

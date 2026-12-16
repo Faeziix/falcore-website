@@ -6,7 +6,7 @@ import { PolicySection } from "./_components/policy-section";
 import styles from "./_components/privacy.module.css";
 
 const PRIVACY_DESCRIPTION =
-  "Falcore privacy policy: what I collect when you book a call or email me, how page views are counted, and how to ask me to delete your data.";
+  "Falcore privacy policy: what I collect when you book a call or email me, how page views are counted without cookies, and how to have your data deleted.";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     title: "Privacy Policy | Falcore",
     description: PRIVACY_DESCRIPTION,
     path: "/privacy",
-    image: generatedShareCard("default", "Falcore: the technical arm your business is missing"),
+    image: generatedShareCard("privacy", "Falcore privacy policy: what I collect and how to have it deleted"),
   }),
 };
 

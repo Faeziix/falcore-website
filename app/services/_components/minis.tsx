@@ -1,348 +1,605 @@
-import { HugeiconsIcon } from "@hugeicons/react";
+"use client";
+
+import type { ReactNode } from "react";
 import {
-  Alert02Icon,
-  ArrowUp02Icon,
+  CallMissed02Icon,
   Calendar03Icon,
-  ChartLineData01Icon,
-  Clock01Icon,
   File01Icon,
   Folder01Icon,
+  Globe02Icon,
+  Image01Icon,
   Invoice01Icon,
+  Link01Icon,
   Note01Icon,
+  PlusSignIcon,
   Search01Icon,
-  SparklesIcon,
-  Tick02Icon,
+  TextBoldIcon,
+  TextItalicIcon,
   UserGroupIcon,
+  UserMultiple02Icon,
 } from "@hugeicons/core-free-icons";
-import { BrandIcon, type BrandName } from "@/components/site-light";
+import {
+  ActivityEvent,
+  ApprovalCard,
+  Avatar,
+  Chip,
+  Count,
+  Cursor,
+  FloatingCard,
+  Icon,
+  IconTile,
+  LinkChip,
+  Meter,
+  MicroTag,
+  Panel,
+  PanelTitle,
+  Pill,
+  RunRow,
+  Sparkle,
+  Stage,
+  StageMock,
+  StatusGlyph,
+  StepCard,
+  Table,
+  Td,
+  Th,
+  Tr,
+  TypeText,
+  UiButton,
+  Window,
+  WindowBar,
+  WindowTabs,
+  cx,
+  type Status,
+} from "@/components/product-ui";
+import { BrandIcon, type BrandName } from "@/components/site-light/brand-icon";
 import type { MiniName } from "../_lib/service-content";
-import styles from "./minis.module.css";
+import { usePlayOnce } from "./use-play-once";
+import s from "./minis.module.css";
 
-function SopMini() {
-  const steps: [string, boolean][] = [
-    ["Export the bank statement", false],
-    ["Match payments to invoices", true],
-    ["Chase missing receipts", true],
-  ];
-  return (
-    <div className={styles.card}>
-      <span className={styles.cardRow}>
-        <span className={styles.iconTile}>
-          <HugeiconsIcon icon={Note01Icon} size={15} strokeWidth={1.8} />
-        </span>
-        <span className={styles.cardText}>
-          <b>Month-end close</b>
-          <i>Finance · 12 steps</i>
-        </span>
-        <span className={`${styles.pill} ${styles.pillGreen}`}>Mapped</span>
-      </span>
-      <ol className={styles.steps}>
-        {steps.map(([text, ai], index) => (
-          <li key={text}>
-            <i>{index + 1}</i>
-            {text}
-            {ai ? (
-              <b>
-                <HugeiconsIcon icon={SparklesIcon} size={11} strokeWidth={2} />
-                AI
-              </b>
-            ) : null}
-          </li>
-        ))}
-      </ol>
-    </div>
-  );
-}
+type MiniProps = { step: number; playing: boolean };
 
-function PromptMini() {
-  return (
-    <div className={styles.prompt}>
-      <span className={styles.promptText}>
-        Draft this week’s client reports from the CRM
-        <i className={styles.caret} />
-      </span>
-      <span className={styles.promptRow}>
-        <span className={styles.tag}>
-          <BrandIcon name="hubspot" size={12} />
-          HubSpot
-        </span>
-        <span className={styles.send}>
-          <HugeiconsIcon icon={ArrowUp02Icon} size={13} strokeWidth={2.2} />
-        </span>
-      </span>
-    </div>
-  );
-}
+const BLEED = "calc(100% - 8px)";
 
-function ApprovalMini() {
-  return (
-    <div className={styles.card}>
-      <span className={styles.cardRow}>
-        <span className={`${styles.iconTile} ${styles.iconBlue}`}>
-          <HugeiconsIcon icon={SparklesIcon} size={15} strokeWidth={1.8} />
-        </span>
-        <span className={styles.cardText}>
-          <b>Renewal quote, Harbor Dental</b>
-          <i>Drafted from your price list</i>
-        </span>
-      </span>
-      <span className={styles.draftLines}>
-        <u />
-        <u />
-      </span>
-      <span className={styles.buttons}>
-        <b>Approve and send</b>
-        <i>Edit</i>
-      </span>
-    </div>
-  );
-}
+const SOP_STEPS: { text: string; ai?: boolean; who?: string; brand?: BrandName }[] = [
+  { text: "Export the bank statement", who: "Dana" },
+  { text: "Match payments to invoices", ai: true },
+  { text: "Chase missing receipts", ai: true },
+  { text: "Review the exceptions", who: "Dana" },
+  { text: "Close the month in QuickBooks", brand: "quickbooks" },
+];
 
-function ReplyMini() {
-  return (
-    <div className={styles.stack}>
-      <span className={styles.inbound}>
-        <span className={styles.iconTile}>
-          <BrandIcon name="form" size={15} />
-        </span>
-        <span className={styles.cardText}>
-          <b>New inquiry</b>
-          <i>Dental cleaning · 2:04 AM</i>
-        </span>
-      </span>
-      <span className={styles.bubble}>
-        <BrandIcon name="whatsapp" size={13} />
-        Hi Maya, we have Thursday 9:00 AM open. Shall I book it?
-      </span>
-      <span className={`${styles.pill} ${styles.pillGreen} ${styles.alignEnd}`}>
-        <HugeiconsIcon icon={Clock01Icon} size={11} strokeWidth={2.2} />
-        Replied in 38s
-      </span>
-    </div>
-  );
-}
+const DEPARTMENTS: [string, number][] = [
+  ["Sales", 6],
+  ["Finance", 5],
+  ["Operations", 7],
+  ["Creative", 4],
+];
 
-function FollowMini() {
-  const rows: { icon: BrandName; day: string; text: string; done: boolean }[] = [
-    { icon: "gmail", day: "Day 1", text: "Quote emailed", done: true },
-    { icon: "whatsapp", day: "Day 3", text: "Friendly nudge", done: true },
-    { icon: "hubspot", day: "Day 4", text: "Client replied", done: false },
-  ];
+function SopMini({ step }: MiniProps) {
   return (
-    <div className={styles.timeline}>
-      {rows.map((row) => (
-        <span key={row.day} className={styles.timelineRow}>
-          <span className={styles.timelineIcon}>
-            <BrandIcon name={row.icon} size={13} />
+    <StageMock top={28} left={24} width={BLEED} fadeAt="62%">
+      <Window>
+        <WindowBar
+          icon={Note01Icon}
+          crumbs={["SOPs", "Finance"]}
+          right={<Pill family="neutral" icon={false}>22 mapped</Pill>}
+        />
+        <div className={s.deptRow}>
+          {DEPARTMENTS.map(([name, count]) => (
+            <Chip key={name} count={count} active={name === "Finance"}>
+              {name}
+            </Chip>
+          ))}
+        </div>
+        <div className={s.docHead}>
+          <IconTile icon={File01Icon} tint="blue" />
+          <span className={s.docTitle}>
+            <b>Month-end close</b>
+            <span className={s.mono}>FIN-02 · mapped 2 days ago</span>
           </span>
-          <span className={styles.timelineDay}>{row.day}</span>
-          <span className={styles.timelineText}>{row.text}</span>
-          {row.done ? (
-            <HugeiconsIcon icon={Tick02Icon} size={13} strokeWidth={2.4} className={styles.tick} />
-          ) : (
-            <span className={`${styles.pill} ${styles.pillBlue}`}>Hot lead</span>
-          )}
-        </span>
-      ))}
-    </div>
+        </div>
+        <ol className={s.checklist}>
+          {SOP_STEPS.map((item, index) => {
+            const checked = index < Math.min(step, 3);
+            return (
+              <li key={item.text}>
+                <span className={cx(s.check, checked && s.checkOn)} />
+                <span className={s.checkText}>{item.text}</span>
+                {item.ai ? <MicroTag sparkle>AI</MicroTag> : null}
+                {item.who ? <Avatar name={item.who} color="teal" size={18} /> : null}
+                {item.brand ? <BrandIcon name={item.brand} size={14} /> : null}
+              </li>
+            );
+          })}
+        </ol>
+      </Window>
+    </StageMock>
   );
 }
 
-function AlertMini() {
+const PROMPT = "Draft the Mitchell quote from our price list for my OK.";
+
+const PLAN: { brand?: BrandName; text: string; state: Status }[] = [
+  { brand: "gmail", text: "Read Dana Mitchell’s inquiry", state: "completed" },
+  { brand: "sheets", text: "Priced 14 line items", state: "completed" },
+  { text: "Draft ready · $18,400.00", state: "completed" },
+  { text: "Waiting for your OK", state: "waiting" },
+];
+
+function PromptMini({ step, playing }: MiniProps) {
+  const rows = playing ? Math.max(0, step - 1) : PLAN.length;
   return (
-    <div className={styles.stack}>
-      <span className={styles.inbound}>
-        <span className={`${styles.iconTile} ${styles.iconAmber}`}>
-          <HugeiconsIcon icon={Alert02Icon} size={15} strokeWidth={1.8} />
-        </span>
-        <span className={styles.cardText}>
-          <b>Payment didn’t reach HubSpot</b>
-          <i>Stripe · Invoice #2291</i>
-        </span>
-      </span>
-      <span className={styles.notice}>
-        <span className={styles.avatar}>SK</span>
-        <span>
-          <b>Sam</b> was notified and retried it.
-        </span>
-      </span>
-      <span className={`${styles.pill} ${styles.pillGreen} ${styles.alignEnd}`}>
-        <HugeiconsIcon icon={Tick02Icon} size={11} strokeWidth={2.4} />
-        Synced
-      </span>
-    </div>
+    <>
+      <StageMock top={20} left={40} width="calc(100% - 32px)" fade="none">
+        <div className={s.composer}>
+          <p className={s.composerText}>
+            {step === 0 && playing ? <span className={s.placeholder}>Ask the agent…</span> : <TypeText key={step > 0 ? "t" : "s"} text={PROMPT} playing={playing && step === 1} speed={22} />}
+          </p>
+          <span className={s.composerFoot}>
+            <span className={s.plus}>
+              <Icon icon={PlusSignIcon} />
+            </span>
+            <span className={s.sopChip}>
+              <Icon icon={File01Icon} size={12} />
+              SOP SAL-04
+            </span>
+            <span className={cx(s.model, s.wide)}>Falcore agent</span>
+            <span className={s.send}>
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false">
+                <path d="M8 13V3m0 0L3.5 7.5M8 3l4.5 4.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </span>
+          </span>
+        </div>
+      </StageMock>
+      <StageMock top={124} left={16} width="min(300px, calc(100% - 40px))" fade="none">
+        <Panel className={s.plan}>
+          <span className={s.planHead}>
+            <Sparkle size={12} className={s.violet} />
+            Following SOP SAL-04, quote a new inquiry
+          </span>
+          <ul className={s.planList}>
+            {PLAN.map((row, index) => (
+              <li key={row.text} className={cx(index >= rows && s.hidden)}>
+                <span className={s.planGlyph}>
+                  {row.brand ? <BrandIcon name={row.brand} size={14} /> : <StatusGlyph state={row.state} size={14} />}
+                </span>
+                <span className={s.planText}>{row.text}</span>
+                {row.state === "waiting" ? <Pill family="amber" icon={false}>You</Pill> : null}
+              </li>
+            ))}
+          </ul>
+        </Panel>
+      </StageMock>
+    </>
   );
 }
 
-function InquiryMini() {
+function ApprovalMini({ step }: MiniProps) {
+  const atButton = step >= 1;
   return (
-    <div className={styles.card}>
-      <span className={styles.cardRow}>
-        <span className={`${styles.iconTile} ${styles.iconBlue}`}>
-          <HugeiconsIcon icon={Calendar03Icon} size={15} strokeWidth={1.8} />
-        </span>
-        <span className={styles.cardText}>
-          <b>New booking request</b>
-          <i>Facial · Sat, 11:00 AM</i>
-        </span>
-        <time className={styles.now}>now</time>
-      </span>
-      <span className={styles.buttons}>
-        <b>Confirm</b>
-        <i>Reply</i>
-      </span>
-    </div>
+    <>
+      <StageMock top={24} left={24} width={BLEED} fade="none">
+        <ApprovalCard
+          className={s.staticFloat}
+          eyebrow="Gmail · Needs your OK"
+          brand="gmail"
+          title="Payment reminder"
+          rationale="14 days overdue · SOP FIN-03, step 4"
+          to={{ name: "Priya Shah", detail: "Harbor Dental", color: "teal" }}
+          body={
+            <>
+              Hi Priya, invoice #2291 for $1,240.00 is past due. <LinkChip>Pay invoice</LinkChip>
+            </>
+          }
+          primary="Approve and send"
+          secondary="Edit"
+          tertiary="Skip"
+          pressed={step === 2}
+        />
+      </StageMock>
+      <Cursor x={atButton ? 112 : 230} y={atButton ? 240 : 300} shown={step >= 1} pressed={step === 2} />
+    </>
   );
 }
 
-function PhoneMini() {
+const REPLY_STEPS: { label: string; text: string; brand?: BrandName; tint?: "blue"; final: string }[] = [
+  { label: "Missed call", text: "(512) 555-0182 · 2:04 am", tint: "blue", final: "(512) 555-0182 · 2:04 am" },
+  { label: "Looked up caller", text: "Searching HubSpot…", brand: "hubspot", final: "New lead · Austin, TX" },
+  { label: "SMS: Send text", text: "Preparing action…", brand: "sms", final: "Replied with two open slots" },
+];
+
+function ReplyMini({ step }: MiniProps) {
+  const done = step >= 3;
   return (
-    <div className={styles.phone}>
-      <span className={styles.phoneNotch} />
-      <span className={styles.phoneBar}>
-        <span className={styles.phoneEdit}>Editing</span>
-        <span className={styles.phoneSave}>Publish</span>
-      </span>
-      <span className={styles.phoneTitle}>
-        <mark>Sculpt your life!</mark>
-        <i className={styles.caret} />
-      </span>
-      <span className={styles.phoneLine} />
-      <span className={styles.phoneLine} />
-      <span className={styles.phoneButton}>Explore treatments</span>
-    </div>
+    <StageMock top={28} left={24} width={BLEED} fadeAt="72%">
+      <Panel className={s.thread}>
+        <span className={s.threadHead}>
+          <Avatar name="Agent" agent size={22} />
+          <b>Lead reply agent</b>
+          <Pill state={done ? "completed" : "running"} flip />
+          <span className={cx(s.mono, s.timer, s.wide)}>{done ? "38s" : step >= 2 ? "21s" : "4s"}</span>
+        </span>
+        <div className={s.stepList}>
+          {REPLY_STEPS.map((item, index) => {
+            const state: Status = index < step ? "completed" : index === step ? "running" : "queued";
+            return (
+              <StepCard
+                key={item.label}
+                label={item.label}
+                state={state}
+                brand={item.brand}
+                icon={item.brand ? undefined : CallMissed02Icon}
+                tint={item.tint}
+              >
+                {index < step ? item.final : item.text}
+              </StepCard>
+            );
+          })}
+        </div>
+      </Panel>
+    </StageMock>
+  );
+}
+
+const FOLLOW: { day: string; brand?: BrandName; verb: string; object: string; right?: ReactNode; skipped?: boolean }[] = [
+  { day: "Day 0", brand: "gmail", verb: "Quote emailed,", object: "opened" },
+  { day: "Day 2", brand: "sms", verb: "Follow-up sent,", object: "delivered" },
+  { day: "Day 5", brand: "gmail", verb: "Reminder sent", object: "", right: <Pill family="green" icon={false}>Replied</Pill> },
+  { day: "Day 6", brand: "calendar", verb: "Site visit booked", object: "Thu 9:00 am" },
+  { day: "Day 9", verb: "Final nudge", object: "", skipped: true, right: <Pill state="skipped">Skipped</Pill> },
+];
+
+function FollowMini({ step }: MiniProps) {
+  return (
+    <StageMock top={28} left={24} width={BLEED} fadeAt="74%">
+      <Window>
+        <div className={s.contact}>
+          <Avatar name="Jordan Pierce" color="indigo" size={28} />
+          <span className={s.docTitle}>
+            <b>Jordan Pierce</b>
+            <span className={s.sub}>Quote sent 6 days ago</span>
+          </span>
+          <Pill family={step >= 3 ? "green" : "amber"} icon={false} flip>
+            {step >= 3 ? "Booked" : "Following up"}
+          </Pill>
+        </div>
+        <div className={s.timeline}>
+          {FOLLOW.map((item, index) => (
+            <ActivityEvent
+              key={item.day}
+              className={cx(index > step + 1 && s.hidden, item.skipped && s.muted)}
+              glyph={item.brand ? <IconTile brand={item.brand} size={20} /> : <span className={s.eventGlyph}><StatusGlyph state="skipped" /></span>}
+              actor={item.day}
+              verb={item.verb}
+              object={item.object || undefined}
+              right={item.skipped ? <span className={s.skipNote}>lead replied</span> : item.right}
+            />
+          ))}
+        </div>
+      </Window>
+    </StageMock>
+  );
+}
+
+function AlertMini({ step }: MiniProps) {
+  return (
+    <>
+      <StageMock top={28} left={24} width={BLEED} fadeAt="80%">
+        <Window>
+          <WindowBar brand={<IconTile brand="stripe" size={20} />} crumbs={["Automations", "Stripe to HubSpot"]} />
+          <div className={s.runs}>
+            <RunRow id={313} state={step >= 3 ? "completed" : "queued"} hint={step >= 3 ? "Retried by Sam" : "Waiting to retry"} duration={step >= 3 ? "1.8s" : undefined} age={step >= 3 ? "just now" : undefined} active={step >= 3} />
+            <RunRow id={312} state="failed" hint="HubSpot timed out" age="9:14 am" active={step < 3} />
+            <RunRow id={311} state="completed" hint="Invoice #2290" duration="1.2s" age="8:52 am" />
+          </div>
+        </Window>
+      </StageMock>
+      <FloatingCard shown={step >= 1} className={s.alert}>
+        <span className={s.alertHead}>
+          <BrandIcon name="sms" size={14} />
+          Alert to Sam Kim
+          <span className={cx(s.mono, s.push)}>9:14 am</span>
+        </span>
+        <p className={s.alertText}>Payment for invoice #2291 didn’t reach HubSpot.</p>
+        <span className={s.alertFoot}>
+          <UiButton variant="primary" pressed={step === 2}>
+            Retry run
+          </UiButton>
+          <UiButton variant="text">Open</UiButton>
+        </span>
+      </FloatingCard>
+    </>
+  );
+}
+
+const INQUIRIES: { name: string; color: "indigo" | "teal" | "amber" | "red"; page: string; action: string; state: Status; family?: "green" | "blue" | "violet" }[] = [
+  { name: "Maria L.", color: "teal", page: "/kitchens", action: "Call booked", state: "completed" },
+  { name: "James C.", color: "indigo", page: "/baths", action: "Quote", state: "completed", family: "blue" },
+  { name: "Priya S.", color: "amber", page: "/contact", action: "Called", state: "completed", family: "violet" },
+  { name: "Tom H.", color: "indigo", page: "/decks", action: "Call booked", state: "completed" },
+];
+
+function InquiryMini({ step }: MiniProps) {
+  return (
+    <>
+      <StageMock top={28} left={24} width={BLEED} fadeAt="70%">
+        <Window>
+          <WindowBar icon={Globe02Icon} crumbs={["Website", "Inquiries"]} right={<Count className={s.nowrap}>12 new</Count>} />
+          <Table columns="minmax(0,1.1fr) minmax(0,0.9fr) minmax(0,1fr)">
+            <Tr>
+              <Th icon={UserGroupIcon}>Person</Th>
+              <Th icon={File01Icon}>Page</Th>
+              <Th>Action</Th>
+            </Tr>
+            {INQUIRIES.map((row, index) => (
+              <Tr key={row.name} enter={step >= 1 && index === 0} selected={index === 0 && step >= 1}>
+                <Td>
+                  <Avatar name={row.name} color={row.color} />
+                  <span>{row.name}</span>
+                </Td>
+                <Td>
+                  <span className={s.mono}>{row.page}</span>
+                </Td>
+                <Td>
+                  <Pill family={row.family ?? "green"} icon={false}>
+                    {row.action}
+                  </Pill>
+                </Td>
+              </Tr>
+            ))}
+          </Table>
+        </Window>
+      </StageMock>
+    </>
+  );
+}
+
+const HEADLINE = "Kitchens built around how you cook.";
+
+function PhoneMini({ step, playing }: MiniProps) {
+  const saved = !playing || step !== 1;
+  return (
+    <StageMock top={28} left="50%" width={236} fadeAt="74%" style={{ transform: "translateX(-50%)" }}>
+      <div className={s.phone}>
+        <div className={s.phoneScreen}>
+          <span className={s.editBar}>
+            <span className={s.saveState}>
+              <StatusGlyph state={saved ? "completed" : "running"} size={12} />
+              {saved ? "Saved · just now" : "Saving…"}
+            </span>
+            <UiButton variant="primary" className={s.publish}>
+              Publish
+            </UiButton>
+          </span>
+          <span className={s.siteNav}>
+            <b>Reed Renovations</b>
+            <span>Menu</span>
+          </span>
+          <span className={s.toolbar}>
+            <Icon icon={TextBoldIcon} />
+            <Icon icon={TextItalicIcon} />
+            <Icon icon={Link01Icon} />
+            <Icon icon={Image01Icon} />
+          </span>
+          <span className={s.editable}>
+            {playing ? <TypeText key={step} text={HEADLINE} playing={step === 1} speed={40} /> : HEADLINE}
+            <span className={s.youTag}>You</span>
+          </span>
+          <span className={s.siteBody}>Design, permits and build by one Austin crew.</span>
+          <span className={s.siteButton}>Book a visit</span>
+        </div>
+      </div>
+    </StageMock>
   );
 }
 
 function SearchMini() {
   return (
-    <div className={styles.serp}>
-      <span className={styles.serpQuery}>
-        <HugeiconsIcon icon={Search01Icon} size={13} strokeWidth={2} />
-        med spa near me
-      </span>
-      <span className={styles.serpResult}>
-        <span className={styles.serpSite}>
-          <span className={styles.serpFavicon}>C</span>
-          <span>
-            <b>Corpofino</b>
-            <i>corpofino.com › treatments</i>
-          </span>
-        </span>
-        <span className={styles.serpTitle}>Body Sculpting and Facials | Corpofino</span>
-        <span className={styles.serpDesc}>Book a consultation online. Treatments, prices and opening hours.</span>
-      </span>
-    </div>
+    <>
+      <StageMock top={28} left={24} width={BLEED} fadeAt="70%">
+        <Window>
+          <div className={s.searchBar}>
+            <Icon icon={Search01Icon} />
+            kitchen remodel austin
+          </div>
+          <div className={s.result}>
+            <span className={s.resultSite}>
+              <IconTile solid size={22}>
+                <span className={s.favicon}>R</span>
+              </IconTile>
+              <span className={s.docTitle}>
+                <b>Reed Renovations</b>
+                <span className={s.mono}>reedreno.com › kitchens</span>
+              </span>
+            </span>
+            <span className={s.resultTitle}>Kitchen Remodeling in Austin, TX | Reed Renovations</span>
+            <span className={s.sitelinks}>
+              <Chip>Kitchens</Chip>
+              <Chip>Bathrooms</Chip>
+              <Chip>Book a visit</Chip>
+            </span>
+          </div>
+        </Window>
+      </StageMock>
+      <FloatingCard className={s.checks}>
+        <PanelTitle>Search checks</PanelTitle>
+        <ul className={s.checkList}>
+          <li>
+            <StatusGlyph state="completed" />
+            Structured data valid
+          </li>
+          <li>
+            <StatusGlyph state="completed" />
+            Mobile-friendly
+          </li>
+          <li>
+            <StatusGlyph state="queued" />
+            Re-crawl requested
+          </li>
+        </ul>
+      </FloatingCard>
+    </>
   );
 }
+
+const SIDEBAR: { icon: typeof Folder01Icon; label: string; count: number }[] = [
+  { icon: Folder01Icon, label: "Projects", count: 12 },
+  { icon: UserMultiple02Icon, label: "Clients", count: 48 },
+  { icon: Calendar03Icon, label: "Schedule", count: 9 },
+  { icon: Invoice01Icon, label: "Invoices", count: 3 },
+  { icon: UserGroupIcon, label: "Team", count: 6 },
+];
+
+const PROJECTS: { client: string; color: "indigo" | "teal" | "amber" | "red"; stage: string; family: "violet" | "amber" | "green" | "red"; value: string }[] = [
+  { client: "Mitchell", color: "teal", stage: "Framing", family: "violet", value: "$18,400" },
+  { client: "Hayes", color: "indigo", stage: "Quoted", family: "amber", value: "$9,200" },
+  { client: "Lopez", color: "amber", stage: "Paid", family: "green", value: "$6,800" },
+  { client: "Carter", color: "red", stage: "Overdue", family: "red", value: "$22,150" },
+];
 
 function SidebarMini() {
-  const rows = [
-    { icon: Folder01Icon, label: "Projects", count: "12" },
-    { icon: Calendar03Icon, label: "Meetings", count: "3" },
-    { icon: ChartLineData01Icon, label: "Sales", count: "8" },
-    { icon: UserGroupIcon, label: "Client portal", count: "24" },
-  ];
   return (
-    <div className={styles.sidebar}>
-      <span className={styles.sidebarHead}>
-        <b>R</b>
-        Reed Renovations
-      </span>
-      {rows.map((row, index) => (
-        <span key={row.label} className={`${styles.sidebarRow} ${index === 0 ? styles.sidebarActive : ""}`}>
-          <HugeiconsIcon icon={row.icon} size={14} strokeWidth={1.8} />
-          {row.label}
-          <i>{row.count}</i>
-        </span>
-      ))}
-    </div>
+    <StageMock top={28} left={24} width="calc(100% + 120px)" fadeAt="74%">
+      <Window>
+        <div className={s.app}>
+          <div className={s.side}>
+            <span className={s.workspace}>
+              <IconTile solid size={20}>
+                <span className={s.favicon}>R</span>
+              </IconTile>
+              Reed Reno
+            </span>
+            {SIDEBAR.map((item) => (
+              <span key={item.label} className={cx(s.sideItem, item.label === "Projects" && s.sideActive)}>
+                <Icon icon={item.icon} size={16} />
+                {item.label}
+                <span className={cx(s.sideCount, s.wide)}>{item.count}</span>
+              </span>
+            ))}
+          </div>
+          <div className={s.list}>
+            <span className={s.listHead}>
+              Projects <Count>12</Count>
+            </span>
+            {PROJECTS.map((row) => (
+              <span key={row.client} className={s.listRow}>
+                <Avatar name={row.client} color={row.color} />
+                <span className={s.listName}>{row.client}</span>
+                <Pill family={row.family} icon={false}>
+                  {row.stage}
+                </Pill>
+                <span className={s.mono}>{row.value}</span>
+              </span>
+            ))}
+          </div>
+        </div>
+      </Window>
+    </StageMock>
   );
 }
 
-function PortalMini() {
+function PortalMini({ step }: MiniProps) {
+  const approved = step >= 2;
   return (
-    <div className={styles.sheet}>
-      <span className={styles.sheetHead}>
-        <span className={styles.avatar}>DW</span>
-        Dana’s portal
-      </span>
-      <span className={styles.sheetRow}>
-        <span>
-          <HugeiconsIcon icon={Folder01Icon} size={13} strokeWidth={1.8} />
-          Kitchen remodel
-        </span>
-        <span className={`${styles.pill} ${styles.pillBlue}`}>In progress</span>
-      </span>
-      <span className={styles.sheetRow}>
-        <span>
-          <HugeiconsIcon icon={Invoice01Icon} size={13} strokeWidth={1.8} />
-          Invoice #1042
-        </span>
-        <span className={`${styles.pill} ${styles.pillGreen}`}>Paid</span>
-      </span>
-      <span className={styles.sheetRow}>
-        <span>
-          <HugeiconsIcon icon={File01Icon} size={13} strokeWidth={1.8} />
-          Drawings
-        </span>
-        <span className={styles.muted}>5 files</span>
-      </span>
-    </div>
+    <StageMock top={28} left={24} width={BLEED} fadeAt="80%">
+      <Window>
+        <WindowBar
+          brand={
+            <IconTile solid size={20}>
+              <span className={s.favicon}>R</span>
+            </IconTile>
+          }
+          crumbs={["Portal", "Mitchell kitchen"]}
+          right={<Avatar name="Dana Mitchell" color="teal" size={22} />}
+        />
+        <WindowTabs tabs={[{ label: "Progress" }, { label: "Files", count: 12 }, { label: "Invoices", count: 1 }]} active="Progress" />
+        <div className={s.portalBody}>
+          <Meter label="Framing" value={step >= 1 ? 4 : 3} max={9} display={step >= 1 ? "Week 4 of 9" : "Week 3 of 9"} />
+          <div className={s.portalRow}>
+            <IconTile icon={Invoice01Icon} tint="neutral" />
+            <span className={s.docTitle}>
+              <b>Invoice #1042 · $4,600.00</b>
+              <span className={s.sub}>Due Mar 30</span>
+            </span>
+            <UiButton>Pay now</UiButton>
+          </div>
+          <div className={s.portalRow}>
+            <IconTile icon={Note01Icon} tint="amber" />
+            <span className={s.docTitle}>
+              <b>Tile upgrade +$1,250.00</b>
+              {approved ? <span className={s.okNote}>Approved · just now</span> : <span className={s.warnNote}>Change order · expires in 2 days</span>}
+            </span>
+            {approved ? <Pill state="completed" flip>Approved</Pill> : <UiButton variant="primary" pressed={step === 1}>Approve</UiButton>}
+          </div>
+        </div>
+      </Window>
+    </StageMock>
   );
 }
+
+const MOVED: { label: string; icon: typeof Folder01Icon }[] = [
+  { label: "Project management", icon: Folder01Icon },
+  { label: "Meeting notes", icon: Note01Icon },
+  { label: "Sales inbox", icon: UserGroupIcon },
+];
 
 function BillMini() {
   return (
-    <div className={styles.card}>
-      <span className={styles.cardRow}>
-        <span className={styles.iconTile}>
-          <HugeiconsIcon icon={Invoice01Icon} size={15} strokeWidth={1.8} />
-        </span>
-        <span className={styles.cardText}>
-          <b>Platform bill</b>
-          <i>Per month</i>
-        </span>
-        <span className={`${styles.pill} ${styles.pillGreen}`}>$30,000 a year saved</span>
-      </span>
-      <span className={styles.bars}>
-        <span className={styles.barRow}>
-          <i>Before</i>
-          <span className={styles.bar}>
-            <u style={{ width: "100%" }} />
-          </span>
-        </span>
-        <span className={styles.barRow}>
-          <i>After</i>
-          <span className={styles.bar}>
-            <u className={styles.barAfter} style={{ width: "30%" }} />
-          </span>
-        </span>
-      </span>
+    <StageMock top={28} left={24} width={BLEED} fadeAt="80%">
+      <Window>
+        <WindowBar icon={Invoice01Icon} crumbs={["Launchpad", "Software spend"]} />
+        <div className={s.saved}>
+          <span className={s.savedValue}>$30,000</span>
+          <span className={s.savedLabel}>saved a year in software subscriptions</span>
+        </div>
+        <ul className={s.moved}>
+          {MOVED.map((row) => (
+            <li key={row.label}>
+              <IconTile icon={row.icon} tint="neutral" />
+              <span className={s.checkText}>{row.label}</span>
+              <Pill family="green" icon={<StatusGlyph state="completed" size={12} />}>
+                In Launchpad
+              </Pill>
+            </li>
+          ))}
+        </ul>
+      </Window>
+    </StageMock>
+  );
+}
+
+type MiniSpec = { render: (props: MiniProps) => ReactNode; durations: readonly number[]; tone?: "canvas" | "warm" };
+
+const NO_STEPS: readonly number[] = [];
+
+const MINIS: Record<MiniName, MiniSpec> = {
+  sop: { render: SopMini, durations: [500, 380, 380] },
+  prompt: { render: PromptMini, durations: [400, 1900, 320, 320, 320, 320], tone: "warm" },
+  approval: { render: ApprovalMini, durations: [700, 900, 400] },
+  reply: { render: ReplyMini, durations: [600, 900, 1100] },
+  follow: { render: FollowMini, durations: [500, 420, 420, 420] },
+  alert: { render: AlertMini, durations: [700, 1100, 500] },
+  inquiry: { render: InquiryMini, durations: [700] },
+  phone: { render: PhoneMini, durations: [400, 1700, 500], tone: "warm" },
+  search: { render: SearchMini, durations: NO_STEPS },
+  sidebar: { render: SidebarMini, durations: NO_STEPS },
+  portal: { render: PortalMini, durations: [700, 800, 400] },
+  bill: { render: BillMini, durations: NO_STEPS, tone: "warm" },
+};
+
+function MiniPlayer({ spec }: { spec: MiniSpec }) {
+  const { ref, step, playing } = usePlayOnce<HTMLDivElement>(spec.durations);
+  return (
+    <div ref={ref} className={s.root} aria-hidden="true">
+      <Stage tone={spec.tone ?? "canvas"} className={s.stage}>
+        {spec.render({ step, playing })}
+      </Stage>
     </div>
   );
 }
 
-const MINIS: Record<MiniName, () => React.ReactNode> = {
-  sop: SopMini,
-  prompt: PromptMini,
-  approval: ApprovalMini,
-  reply: ReplyMini,
-  follow: FollowMini,
-  alert: AlertMini,
-  inquiry: InquiryMini,
-  phone: PhoneMini,
-  search: SearchMini,
-  sidebar: SidebarMini,
-  portal: PortalMini,
-  bill: BillMini,
-};
-
 export function Mini({ name }: { name: MiniName }) {
-  const Component = MINIS[name];
-  return (
-    <div className={styles.stage} aria-hidden>
-      <Component />
-    </div>
-  );
+  return <MiniPlayer spec={MINIS[name]} />;
 }

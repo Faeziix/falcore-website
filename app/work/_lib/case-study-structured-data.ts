@@ -12,7 +12,7 @@ function caseStudyArticleNode(caseStudy: CaseStudySummary): Article {
     "@type": "Article",
     "@id": `${pageUrl}#article`,
     headline: caseStudy.seoTitle,
-    description: caseStudy.headline,
+    description: caseStudy.metaDescription,
     url: pageUrl,
     mainEntityOfPage: pageUrl,
     image: {

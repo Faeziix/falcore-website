@@ -70,7 +70,7 @@ function AccordionItem({
 }
 
 const defaultFaqIntro =
-  "Something else on your mind? Ask it on the call. It’s free and there’s no pitch.";
+  "Something else on your mind? Ask it on the call. There’s no pitch.";
 
 export default function FAQ({
   items,

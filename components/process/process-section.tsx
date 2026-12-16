@@ -15,7 +15,7 @@ export function ProcessSection() {
           <ProcessTimeline />
         </div>
         <SectionCallToAction
-          prompt="Step one is a free 30-minute call."
+          prompt="Step one is a 30-minute call."
           className="mt-16 lg:mt-20"
         />
       </div>

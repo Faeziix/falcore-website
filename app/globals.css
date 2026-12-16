@@ -112,8 +112,8 @@
   --color-case-accent: var(--case-accent);
   --font-case-display: var(--case-display-family);
 
-  --font-display: var(--font-oxanium), "Oxanium", system-ui, sans-serif;
-  --font-sans: var(--font-instrument-sans), "Instrument Sans", system-ui, sans-serif;
+  --font-display: var(--cx-font), "Inter Tight", system-ui, sans-serif;
+  --font-sans: var(--cx-text), "Inter", system-ui, sans-serif;
   --font-mono: var(--font-source-code-pro), "Source Code Pro", ui-monospace, monospace;
 
   --text-display-xl: clamp(2.125rem, 6.4vw + 0.6rem, 6.5rem);
@@ -289,7 +289,7 @@
   --case-ink-soft: var(--foreground-soft);
   --case-rule: var(--border);
   --case-accent: var(--accent);
-  --case-display-family: var(--font-oxanium), "Oxanium", system-ui, sans-serif;
+  --case-display-family: var(--cx-font), "Inter Tight", system-ui, sans-serif;
 }
 
 :root {

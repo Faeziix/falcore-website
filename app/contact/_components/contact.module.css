@@ -115,31 +115,16 @@
   gap: 0.3125rem;
 }
 
-.free {
-  padding: 0.125rem 0.5rem;
-  border-radius: 999px;
-  background: #e6f6ee;
-  color: #1e6b45;
-  font-size: 0.75rem;
-  font-weight: 500;
-}
-
 .picker {
   display: grid;
   gap: 0.875rem;
   padding: 1rem;
-  cursor: pointer;
 }
 
 .zone {
   color: var(--cx-muted);
   font-size: 0.75rem;
   font-weight: 500;
-}
-
-.picker:hover .day:not(.daySelected),
-.picker:hover .slot:not(.slotSelected) {
-  border-color: var(--cx-line-strong);
 }
 
 .days {
@@ -160,12 +145,6 @@
   transition: border-color 0.15s;
 }
 
-.daySelected {
-  border-color: var(--cx-accent);
-  background: #eef0ff;
-  color: #3f46a8;
-}
-
 .slots {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -182,12 +161,6 @@
   font-size: 0.8125rem;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
-}
-
-.slotSelected {
-  border-color: var(--cx-ink);
-  background: var(--cx-ink);
-  color: #ffffff;
 }
 
 .bookingFoot {

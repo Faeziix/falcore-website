@@ -2,15 +2,15 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
-  Calendar03Icon,
-  CodeIcon,
+  Briefcase01Icon,
+  CustomerSupportIcon,
+  Megaphone01Icon,
+  Money03Icon,
   Note01Icon,
-  Rocket01Icon,
   Settings02Icon,
   SparklesIcon,
   Tick02Icon,
 } from "@hugeicons/core-free-icons";
-import { siN8n, siSupabase, siVercel, type SimpleIcon } from "simple-icons";
 import { ButtonLink, ContactActions, Frame, SectionHead, TwoTone, cx, siteStyles } from "@/components/site-light";
 import { CLIENT_LOGOS } from "@/lib/data/client-logos";
 import { FOUNDER_NAME } from "@/lib/site-config";
@@ -39,11 +39,11 @@ const LOGO_HEIGHT_REM: Record<string, number> = {
 };
 
 const ROSTER = [
-  { icon: Calendar03Icon, role: "First call" },
-  { icon: Note01Icon, role: "Written plan" },
-  { icon: CodeIcon, role: "Design and build" },
-  { icon: Rocket01Icon, role: "Launch" },
-  { icon: Settings02Icon, role: "Support after launch" },
+  { icon: Briefcase01Icon, role: "Sales", sops: 6, state: "Rebuilt with AI", done: true },
+  { icon: Money03Icon, role: "Finance", sops: 5, state: "Rebuilt with AI", done: true },
+  { icon: Settings02Icon, role: "Operations", sops: 7, state: "In progress", done: false },
+  { icon: CustomerSupportIcon, role: "Support", sops: 4, state: "Mapped", done: false },
+  { icon: Megaphone01Icon, role: "Marketing", sops: 3, state: "Mapped", done: false },
 ];
 
 export function AboutHero() {
@@ -91,8 +91,8 @@ export function AboutStory() {
         <div className={styles.rosterStage} aria-hidden>
           <div className={styles.roster}>
             <div className={styles.rosterHead}>
-              <b>Your project</b>
-              <span className={styles.pill}>End to end</span>
+              <b>Departments</b>
+              <span className={styles.pill}>25 SOPs mapped</span>
             </div>
             <ul>
               {ROSTER.map((row) => (
@@ -100,11 +100,11 @@ export function AboutStory() {
                   <span className={styles.rosterIcon}>
                     <HugeiconsIcon icon={row.icon} size={15} strokeWidth={1.8} />
                   </span>
-                  <span className={styles.rosterRole}>{row.role}</span>
-                  <span className={styles.rosterOwner}>
-                    <span className={styles.avatar}>FA</span>
-                    Faez
+                  <span className={styles.rosterRole}>
+                    {row.role}
+                    <i className={styles.rosterMeta}>{row.sops} SOPs</i>
                   </span>
+                  <span className={cx(styles.pill, row.done && styles.pillGreen)}>{row.state}</span>
                 </li>
               ))}
             </ul>
@@ -177,26 +177,28 @@ function processMini() {
   );
 }
 
-function ownershipMini() {
-  const accounts: { icon: SimpleIcon; name: string }[] = [
-    { icon: siVercel, name: "Vercel" },
-    { icon: siSupabase, name: "Supabase" },
-    { icon: siN8n, name: "n8n" },
+function spendMini() {
+  const rows = [
+    { icon: Briefcase01Icon, name: "Project management" },
+    { icon: Note01Icon, name: "Meeting notes" },
+    { icon: CustomerSupportIcon, name: "Sales inbox" },
   ];
   return (
     <div className={styles.card}>
+      <div className={styles.cardRow}>
+        <span className={styles.cardText}>
+          <b>$30,000 a year</b>
+          <i>Saved in software subscriptions</i>
+        </span>
+      </div>
       <ul className={styles.accounts}>
-        {accounts.map((account) => (
-          <li key={account.name}>
+        {rows.map((row) => (
+          <li key={row.name}>
             <span className={styles.iconTile}>
-              <svg viewBox="0 0 24 24" width={14} height={14} aria-hidden focusable="false">
-                <path fill={`#${account.icon.hex}`} d={account.icon.path} />
-              </svg>
+              <HugeiconsIcon icon={row.icon} size={14} strokeWidth={1.8} />
             </span>
-            <span className={styles.accountName}>{account.name}</span>
-            <span className={styles.ownerTag}>
-              Owner <b>You</b>
-            </span>
+            <span className={styles.accountName}>{row.name}</span>
+            <span className={cx(styles.pill, styles.pillGreen)}>In Launchpad</span>
           </li>
         ))}
       </ul>
@@ -207,7 +209,7 @@ function ownershipMini() {
 const VALUE_MINIS: Partial<Record<WorkingPrincipleIconName, () => ReactNode>> = {
   writtenPlan: planMini,
   yourProcess: processMini,
-  ownership: ownershipMini,
+  ownership: spendMini,
 };
 
 export function AboutValues() {

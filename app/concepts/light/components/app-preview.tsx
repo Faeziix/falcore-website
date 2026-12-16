@@ -1,157 +1,337 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { HugeiconsIcon } from "@hugeicons/react";
-import { Add01Icon, Attachment01Icon, Calendar03Icon, Tick02Icon } from "@hugeicons/core-free-icons";
-import styles from "./app-preview.module.css";
+import { useRef, useState } from "react";
+import {
+  Add01Icon,
+  ArrowUpDownIcon,
+  Attachment01Icon,
+  Calendar03Icon,
+  DollarCircleIcon,
+  Folder01Icon,
+  Invoice01Icon,
+  LayoutGridIcon,
+  MoreHorizontalIcon,
+  Table01Icon,
+  Tick02Icon,
+  UserGroupIcon,
+  UserIcon,
+  UserMultiple02Icon,
+} from "@hugeicons/core-free-icons";
+import {
+  Avatar,
+  AvatarStack,
+  Chip,
+  Count,
+  Cursor,
+  FloatingCard,
+  Icon,
+  IconTile,
+  Pill,
+  Rail,
+  RollingNumber,
+  UiButton,
+  Window,
+  WindowBar,
+  cx,
+  ui,
+  useInView,
+  usePrefersReducedMotion,
+  useSequence,
+  type AvatarColor,
+  type Family,
+  type RailItem,
+  PauseButton,
+} from "@/components/product-ui";
+import a from "./app-preview.module.css";
 
-type Tone = "blue" | "violet" | "amber" | "green";
+type Next = { when: string; tone: "red" | "amber" | "grey"; task: string };
 
 type Card = {
   id: string;
-  title: string;
   client: string;
-  initials: string;
-  tag: string;
-  tone: Tone;
+  color: AvatarColor;
+  title: string;
+  amount: number;
   due: string;
   files?: number;
+  pill: { label: string; family: Family };
+  next: Next;
 };
 
-const INQUIRY: Card[] = [
-  { id: "c1", title: "Primary bath remodel", client: "Sarah Mitchell", initials: "SM", tag: "Quote sent", tone: "amber", due: "Mar 18", files: 3 },
-  { id: "c2", title: "Basement finish", client: "Jordan Pierce", initials: "JP", tag: "Site visit", tone: "blue", due: "Mar 21" },
-];
+const MITCHELL_BEFORE: Card = {
+  id: "mitchell",
+  client: "Mitchell family",
+  color: "teal",
+  title: "Kitchen remodel",
+  amount: 18400,
+  due: "Apr 2",
+  files: 5,
+  pill: { label: "Quote sent", family: "amber" },
+  next: { when: "Today", tone: "amber", task: "Send deposit link" },
+};
 
-const MOVER: Card = { id: "c3", title: "Kitchen remodel", client: "Dana Whitaker", initials: "DW", tag: "Deposit paid", tone: "green", due: "Apr 2", files: 5 };
+const MITCHELL_AFTER: Card = {
+  ...MITCHELL_BEFORE,
+  pill: { label: "Deposit paid", family: "green" },
+  next: { when: "Next", tone: "grey", task: "Order cabinets" },
+};
 
-const PROGRESS: Card[] = [
-  { id: "c4", title: "Deck rebuild", client: "Luis Ortega", initials: "LO", tag: "Framing", tone: "violet", due: "Mar 29", files: 2 },
-];
+const CHEN: Card = {
+  id: "chen",
+  client: "Chen residence",
+  color: "indigo",
+  title: "Primary bath remodel",
+  amount: 12900,
+  due: "Mar 18",
+  files: 3,
+  pill: { label: "Quote sent", family: "amber" },
+  next: { when: "Overdue", tone: "red", task: "Follow up on quote" },
+};
+
+const ORTEGA: Card = {
+  id: "ortega",
+  client: "Ortega family",
+  color: "amber",
+  title: "Deck rebuild",
+  amount: 9600,
+  due: "Mar 29",
+  files: 2,
+  pill: { label: "Framing", family: "violet" },
+  next: { when: "Thu", tone: "grey", task: "Framing inspection" },
+};
 
 const DONE: Card[] = [
-  { id: "c5", title: "Garage shelving", client: "Amy Chen", initials: "AC", tag: "Signed off", tone: "green", due: "Mar 4" },
-  { id: "c6", title: "Laundry room", client: "Rob Keller", initials: "RK", tag: "Signed off", tone: "green", due: "Feb 26" },
+  {
+    id: "keller",
+    client: "Keller home",
+    color: "red",
+    title: "Laundry room",
+    amount: 6200,
+    due: "Feb 26",
+    pill: { label: "Signed off", family: "green" },
+    next: { when: "Done", tone: "grey", task: "Final invoice paid" },
+  },
+  {
+    id: "brooks",
+    client: "Brooks home",
+    color: "indigo",
+    title: "Garage shelving",
+    amount: 3400,
+    due: "Mar 4",
+    pill: { label: "Signed off", family: "green" },
+    next: { when: "Done", tone: "grey", task: "Review requested" },
+  },
 ];
 
-function CardView({ card, className }: { card: Card; className?: string }) {
+const RAIL: RailItem[] = [
+  { label: "Projects", icon: Folder01Icon },
+  { label: "Clients", icon: UserGroupIcon },
+  { label: "Calendar", icon: Calendar03Icon },
+  { label: "Invoices", icon: Invoice01Icon, badge: 2 },
+  { label: "Team", icon: UserMultiple02Icon },
+];
+
+const DURATIONS = [2200, 900, 350, 700, 900, 4200, 450] as const;
+const STILL_FRAME = 5;
+
+const SUMMARY =
+  "A project board for Reed Renovations, a renovation company. When the Mitchell family pays their $4,600.00 deposit in the client portal, their kitchen remodel moves from Quote sent to In progress on its own, the column totals update, and the next task becomes Order cabinets.";
+
+const money = (value: number) => `$${value.toLocaleString("en-US")}`;
+
+function CardView({ card, cursor }: { card: Card; cursor?: React.ReactNode }) {
   return (
-    <div className={`${styles.card} ${className ?? ""}`}>
-      <span className={`${styles.tag} ${styles[card.tone]}`}>{card.tag}</span>
-      <span className={styles.cardTitle}>{card.title}</span>
-      <span className={styles.cardMeta}>
-        <span className={styles.avatar}>{card.initials}</span>
-        <span className={styles.client}>{card.client}</span>
-        <span className={styles.metaRight}>
-          {card.files ? (
-            <span className={styles.metaItem}>
-              <HugeiconsIcon icon={Attachment01Icon} size={11} strokeWidth={2} />
-              {card.files}
-            </span>
-          ) : null}
-          <span className={styles.metaItem}>
-            <HugeiconsIcon icon={Calendar03Icon} size={11} strokeWidth={2} />
-            {card.due}
-          </span>
+    <div className={a.card}>
+      <span className={a.cardClient}>
+        <Avatar name={card.client} color={card.color} size={18} />
+        <span>{card.client}</span>
+        <span className={a.kebab}>
+          <Icon icon={MoreHorizontalIcon} />
         </span>
       </span>
+      <span className={a.cardTitle}>{card.title}</span>
+      <span className={a.fields}>
+        <span className={a.field}>
+          <Icon icon={DollarCircleIcon} />
+          <span className={ui.mono}>{money(card.amount)}</span>
+        </span>
+        <span className={a.field}>
+          <Icon icon={Calendar03Icon} />
+          {card.due}
+        </span>
+        {card.files ? (
+          <span className={a.field}>
+            <Icon icon={Attachment01Icon} />
+            {card.files}
+          </span>
+        ) : null}
+      </span>
+      <span className={a.cardPill}>
+        <Pill key={card.pill.label} family={card.pill.family} flip>
+          {card.pill.label}
+        </Pill>
+      </span>
+      <span className={a.next}>
+        <i className={a[card.next.tone]} />
+        <span className={a.nextWhen}>{card.next.when}</span>
+        <span key={card.next.task} className={a.nextTask}>
+          {card.next.task}
+        </span>
+      </span>
+      {cursor}
     </div>
   );
 }
 
-function Column({ title, count, children, className }: { title: string; count: number; children: React.ReactNode; className?: string }) {
+function Column({
+  title,
+  dot,
+  count,
+  total,
+  children,
+  className,
+}: {
+  title: string;
+  dot: string;
+  count: number;
+  total: number;
+  children: React.ReactNode;
+  className?: string;
+}) {
   return (
-    <div className={`${styles.column} ${className ?? ""}`}>
-      <div className={styles.columnHead}>
-        <span className={styles.columnTitle}>{title}</span>
-        <span className={styles.count}>{count}</span>
-        <span className={styles.add}>
-          <HugeiconsIcon icon={Add01Icon} size={12} strokeWidth={2} />
+    <div className={cx(a.column, className)}>
+      <div className={a.columnHead}>
+        <i className={a.stageDot} style={{ background: dot }} />
+        <span className={a.columnTitle}>{title}</span>
+        <Count>{count}</Count>
+        <span className={cx(ui.mono, a.columnTotal)}>
+          <RollingNumber value={total} format={money} />
         </span>
       </div>
-      <div className={styles.stack}>{children}</div>
+      <div className={a.stack}>{children}</div>
     </div>
   );
 }
 
 export function AppPreview() {
   const rootRef = useRef<HTMLDivElement>(null);
-  const [seen, setSeen] = useState(false);
-  const [moved, setMoved] = useState(false);
+  const reduced = usePrefersReducedMotion();
+  const inView = useInView(rootRef, 0.35);
+  const [paused, setPaused] = useState(false);
+  const playing = !reduced && inView && !paused;
+  const sequence = useSequence(DURATIONS, { playing, start: STILL_FRAME });
+  const step = reduced ? STILL_FRAME : sequence;
 
-  useEffect(() => {
-    const el = rootRef.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const t = window.setTimeout(() => {
-        setSeen(true);
-        setMoved(true);
-      }, 0);
-      return () => window.clearTimeout(t);
-    }
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setSeen(true);
-          io.disconnect();
-        }
-      },
-      { threshold: 0.45 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
+  const moved = step >= 4;
+  const lifted = step === 2 || step === 3;
+  const dragged = step === 3;
+  const cursorShown = step >= 1 && step <= 3;
+  const toastShown = step === 4 || step === 5;
+  const portalShown = step === 5;
+  const resetting = step === 6;
 
-  useEffect(() => {
-    if (!seen || moved) return;
-    const t = window.setTimeout(() => setMoved(true), 1300);
-    return () => window.clearTimeout(t);
-  }, [seen, moved]);
+  const cursor = (
+    <Cursor x={cursorShown ? 132 : 190} y={cursorShown ? 34 : 150} shown={cursorShown} pressed={lifted} className={a.cursor} />
+  );
+
+  const mover = (
+    <div className={cx(a.mover, step === 1 && a.hover, lifted && a.lifted, dragged && a.dragged)}>
+      <CardView card={moved ? MITCHELL_AFTER : MITCHELL_BEFORE} cursor={moved ? null : cursor} />
+    </div>
+  );
 
   return (
-    <div
-      ref={rootRef}
-      className={`${styles.root} ${moved ? styles.moved : ""}`}
-      role="img"
-      aria-label="A project board for a renovation company with columns for inquiries, work in progress and finished jobs. When a deposit is paid, the kitchen remodel moves from Inquiry to In progress on its own."
-    >
-      <div className={styles.window} aria-hidden="true">
-        <div className={styles.topbar}>
-          <span className={styles.logo}>R</span>
-          <span className={styles.appName}>Reed Renovations</span>
-          <span className={styles.crumb}>Projects</span>
-          <span className={styles.views}>
-            <span className={styles.viewActive}>Board</span>
-            <span>Calendar</span>
-            <span className={styles.viewHide}>Invoices</span>
+    <div ref={rootRef} className={cx(ui.ui, a.root)}>
+      <p className={ui.srOnly}>{SUMMARY}</p>
+      <div className={cx(a.scene, paused && ui.paused)} aria-hidden="true">
+        <Window className={a.window}>
+          <WindowBar
+            className={a.bar}
+            brand={
+              <IconTile solid size={20} className={a.brand}>
+                R
+              </IconTile>
+            }
+            crumbs={["Reed Renovations", "Projects"]}
+            right={
+              <>
+                <span className={a.people}>
+                  <AvatarStack
+                    people={[
+                      { name: "Dana Reed", color: "indigo" },
+                      { name: "Luis Ortiz", color: "teal" },
+                    ]}
+                    more={3}
+                  />
+                </span>
+                <UiButton variant="primary" icon={Add01Icon}>
+                  <span className={a.newLabel}>New project</span>
+                </UiButton>
+              </>
+            }
+          />
+          <div className={a.toolbar}>
+            <span className={a.views}>
+              <Chip icon={LayoutGridIcon} active>
+                Board
+              </Chip>
+              <Chip icon={Table01Icon}>Table</Chip>
+              <Chip icon={Calendar03Icon} className={a.hideSm}>
+                Calendar
+              </Chip>
+            </span>
+            <span className={a.filters}>
+              <Chip icon={ArrowUpDownIcon}>Sorted by Due date</Chip>
+              <Chip icon={UserIcon}>Owner: Anyone</Chip>
+              <Chip icon={Add01Icon} dashed />
+            </span>
+          </div>
+          <div className={a.body}>
+            <Rail items={RAIL} active="Projects" className={a.rail} />
+            <div className={cx(a.board, resetting && a.resetting)}>
+              <Column title="Quote sent" dot="#F5A300" count={moved ? 1 : 2} total={moved ? 12900 : 31300}>
+                {moved ? null : mover}
+                <CardView card={CHEN} />
+              </Column>
+              <Column title="In progress" dot="#8B5CF6" count={moved ? 2 : 1} total={moved ? 28000 : 9600}>
+                {moved ? mover : null}
+                <CardView card={ORTEGA} />
+              </Column>
+              <Column title="Done" dot="#19B77A" count={DONE.length} total={9600} className={a.doneColumn}>
+                {DONE.map((card) => (
+                  <CardView key={card.id} card={card} />
+                ))}
+              </Column>
+              <span className={cx(a.toast, !toastShown && a.toastHidden)}>
+                <span className={a.toastCheck}>
+                  <Icon icon={Tick02Icon} size={12} />
+                </span>
+                Deposit paid, moved to In progress
+              </span>
+            </div>
+          </div>
+        </Window>
+        <FloatingCard shown={portalShown} className={a.portal}>
+          <span className={a.portalHead}>
+            <Avatar name="Mitchell family" color="teal" size={20} />
+            <span>
+              Client portal <i>·</i> Mitchell
+            </span>
           </span>
-        </div>
-        <div className={styles.board}>
-          <Column title="Inquiry" count={moved ? 2 : 3}>
-            {INQUIRY.map((c) => (
-              <CardView key={c.id} card={c} />
-            ))}
-            <CardView card={{ ...MOVER, tag: "Awaiting deposit", tone: "amber" }} className={styles.leaving} />
-          </Column>
-          <Column title="In progress" count={moved ? 2 : 1}>
-            <CardView card={MOVER} className={styles.arriving} />
-            {PROGRESS.map((c) => (
-              <CardView key={c.id} card={c} />
-            ))}
-          </Column>
-          <Column title="Done" count={DONE.length} className={styles.doneColumn}>
-            {DONE.map((c) => (
-              <CardView key={c.id} card={c} />
-            ))}
-          </Column>
-        </div>
-        <div className={styles.toast}>
-          <span className={styles.toastIcon}>
-            <HugeiconsIcon icon={Tick02Icon} size={11} strokeWidth={2.6} />
+          <span className={a.portalRow}>
+            <IconTile brand="stripe" size={24} />
+            <span>Invoice #1042 paid</span>
           </span>
-          Deposit paid, so Kitchen remodel moved to In progress
-        </div>
+          <span className={a.portalAmount}>
+            <b className={ui.num}>$4,600.00</b>
+            <Pill state="completed">Paid</Pill>
+          </span>
+          <span className={a.portalAge}>Kitchen remodel deposit · just now</span>
+        </FloatingCard>
       </div>
+      {reduced ? null : (
+        <PauseButton paused={paused} onToggle={() => setPaused((value) => !value)} />
+      )}
     </div>
   );
 }

@@ -242,10 +242,7 @@
 .heroBand {
   position: relative;
   margin-top: clamp(3rem, 6vw, 4.5rem);
-  padding: clamp(2.5rem, 7vw, 6.5rem) clamp(0.75rem, 3.5vw, 2.5rem) clamp(4rem, 15vw, 14rem);
-  background:
-    radial-gradient(ellipse 70% 50% at 50% 46%, rgba(190, 198, 255, 0.55) 0%, rgba(222, 226, 255, 0.3) 55%, rgba(255, 255, 255, 0) 100%),
-    linear-gradient(180deg, #ffffff 0%, #e9ebff 30%, #f4f5ff 70%, #ffffff 100%);
+  padding: 0 clamp(0.75rem, 3.5vw, 2.5rem) clamp(4rem, 9vw, 7rem);
 }
 
 .appWindow {
@@ -846,7 +843,7 @@
   display: block;
   padding: 0.375rem 0 0.375rem 1rem;
   border-left: 1px solid transparent;
-  color: #717a88;
+  color: #6b7280;
   font-size: 0.9375rem;
   font-weight: 500;
   transition: color 0.2s, border-color 0.2s;
@@ -958,15 +955,7 @@
 }
 
 .miniStage {
-  display: grid;
-  place-items: center;
-  height: 11rem;
   margin-top: 1.75rem;
-}
-
-.miniStage > * {
-  width: 100%;
-  max-width: 18rem;
 }
 
 .miniPill {
@@ -1515,7 +1504,7 @@
   font-size: clamp(2.75rem, 8vw, 6rem);
   font-weight: 500;
   line-height: 1;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.025em;
 }
 
 .statement span {
@@ -1712,12 +1701,15 @@
   transform: scale(1.02);
 }
 
+.workUi > :first-child {
+  aspect-ratio: 16 / 10;
+  min-height: 0;
+}
+
 .workTitle {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.25rem 1rem;
+  flex-direction: column;
+  gap: 0.125rem;
   margin-top: 1rem;
   font-size: 0.9375rem;
   font-weight: 500;
@@ -1773,6 +1765,13 @@
 
 .aboutStatement span {
   color: var(--cx-heading-soft);
+}
+
+.aboutBody {
+  max-width: 34rem;
+  color: var(--cx-muted);
+  font-size: 1.0625rem;
+  line-height: 1.55;
 }
 
 .aboutMeta {

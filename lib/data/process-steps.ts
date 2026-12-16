@@ -14,7 +14,7 @@ export type ProcessStep = {
 export const PROCESS_STEPS: ProcessStep[] = [
   {
     title: "Scoping call",
-    description: "Thirty minutes on what’s slowing you down. Free.",
+    description: "Thirty minutes on what’s slowing you down.",
     iconName: "scopingCall",
   },
   {
@@ -29,7 +29,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
   },
   {
     title: "Launch",
-    description: "Live on your own accounts. You own the code and data.",
+    description: "Live for your team and customers, with a person to call when something needs changing.",
     iconName: "launch",
   },
   {

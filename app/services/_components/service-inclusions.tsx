@@ -8,7 +8,7 @@ export function ServiceInclusions({ service }: { service: Service }) {
       <SectionHeading
         id="inclusions-heading"
         title="What’s included"
-        intro="Everything you get at launch, and you own all of it."
+        intro="Everything you get at launch."
       />
       <InclusionsGrid inclusions={service.inclusions} />
     </section>

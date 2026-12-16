@@ -106,7 +106,7 @@ const SERVICE_ENTRIES: ServiceEntry[] = [
       {
         question: "Do I have to switch tools?",
         answer:
-          "No. I add AI to the tools your team already uses, such as your inbox, CRM, WhatsApp or shared drive.",
+          "No. I add AI to the tools your team already uses, such as your inbox, CRM, phone system or shared drive.",
       },
       {
         question: "Where do we start?",
@@ -114,10 +114,10 @@ const SERVICE_ENTRIES: ServiceEntry[] = [
           "With a map of how each department works today. We pick the first workflows together, and a written plan sets out the scope, timeline and cost before any work starts.",
       },
     ],
-    metaTitle: "AI Enablement & AI Automation for Businesses",
+    metaTitle: "AI Enablement Services for US Businesses",
     metaDescription:
-      "AI enablement for US businesses: every department’s processes mapped, then rebuilt with AI inside the tools your team already uses, with people approving what goes out.",
-    dates: { publishedOn: "2026-04-04", updatedOn: "2026-10-22" },
+      "AI enablement for US businesses: every department’s SOPs mapped, then its workflows rebuilt with AI in the tools your team already uses, with people approving.",
+    dates: { publishedOn: "2026-04-04", updatedOn: "2026-12-16" },
   },
   {
     slug: "systems-automations",
@@ -144,7 +144,7 @@ const SERVICE_ENTRIES: ServiceEntry[] = [
       {
         title: "Replies jump the queue",
         description:
-          "A WhatsApp reply stops the follow-ups, moves the lead up and alerts sales.",
+          "A text reply stops the follow-ups, moves the lead up and alerts sales.",
       },
       {
         title: "Ads that learn which leads became sales",
@@ -158,16 +158,16 @@ const SERVICE_ENTRIES: ServiceEntry[] = [
         caseStudySlug: "convoflow",
       },
       {
-        title: "Bookings, calls and WhatsApp in one place",
+        title: "Bookings, calls and texts in one place",
         description:
-          "Bookings, phone calls and WhatsApp chats land in one CRM, so nothing gets missed.",
+          "Bookings, phone calls and text messages land in one CRM, so nothing gets missed.",
       },
     ],
     faqs: [
       {
         question: "Which tools can you connect?",
         answer:
-          "Most tools that allow connections, which covers the common CRMs, calendars, inboxes, WhatsApp, payments, forms and ad platforms. If one of yours can’t be connected, I’ll tell you on the call.",
+          "Most tools that allow connections, which covers the common CRMs, calendars, inboxes, SMS, payments, forms and ad platforms. If one of yours can’t be connected, I’ll tell you on the call.",
       },
       {
         question: "Do I need to replace my CRM?",
@@ -185,10 +185,10 @@ const SERVICE_ENTRIES: ServiceEntry[] = [
           "You do. They run on your own accounts, and you keep the logins, the code and the data.",
       },
     ],
-    metaTitle: "Business Automation, CRM & WhatsApp Integration",
+    metaTitle: "Business Automation & CRM Integration Services",
     metaDescription:
-      "Connect your CRM, calendar, WhatsApp and inbox so leads, bookings and follow-ups move on their own. Workflow automation for US businesses.",
-    dates: { publishedOn: "2026-04-04", updatedOn: "2026-10-22" },
+      "Connect your CRM, calendar, inbox and phone so leads, bookings and follow-ups move on their own. Workflow automation and integrations for US businesses.",
+    dates: { publishedOn: "2026-04-04", updatedOn: "2026-12-16" },
   },
   {
     slug: "web-design",
@@ -250,15 +250,15 @@ const SERVICE_ENTRIES: ServiceEntry[] = [
     showsWebsiteShowcase: true,
     metaTitle: "Custom Web Design for US Businesses",
     metaDescription:
-      "Custom web design for US businesses: brand-led, mobile-first sites built to turn visits into inquiries, which you can edit yourself.",
-    dates: { publishedOn: "2026-04-04", updatedOn: "2026-10-22" },
+      "Custom web design for US businesses: brand-led, mobile-first websites built to turn visits into inquiries, with pages your team can edit itself.",
+    dates: { publishedOn: "2026-04-04", updatedOn: "2026-12-16" },
   },
   {
     slug: "custom-web-applications",
     title: "Custom Web Applications",
     description:
       "Portals, dashboards and booking systems built around how your business actually runs.",
-    lead: "Portals, dashboards and booking systems built around how your business runs. You own the code and the data.",
+    lead: "Portals, dashboards and booking systems built around how your business runs, replacing spreadsheets and a stack of subscriptions.",
     sceneLabel:
       "A custom dashboard updating live: bookings and revenue counting up, a chart drawing, and views changing for admin, staff and client roles",
     inclusions: [
@@ -308,10 +308,10 @@ const SERVICE_ENTRIES: ServiceEntry[] = [
         answer: "I stay on for fixes and new features as your business grows.",
       },
     ],
-    metaTitle: "Custom Web Application Development",
+    metaTitle: "Custom Web App Development for US Businesses",
     metaDescription:
-      "Client portals, dashboards, booking systems and membership platforms built around how your business runs. You own the code and the data.",
-    dates: { publishedOn: "2026-04-04", updatedOn: "2026-10-22" },
+      "Client portals, dashboards, booking systems and internal tools built around how your business runs, replacing spreadsheets and stacks of subscriptions.",
+    dates: { publishedOn: "2026-04-04", updatedOn: "2026-12-16" },
   },
 ];
 

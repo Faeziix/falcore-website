@@ -2,13 +2,13 @@ import { CONTACT_EMAIL } from "@/lib/site-config";
 
 export const CONTACT_PATH = "/contact";
 
-export const CONTACT_TITLE = "Contact: Book a Consultation Call";
+export const CONTACT_TITLE = "Contact: Book a 30-Minute Call";
 
 export const CONTACT_DESCRIPTION =
-  "Book a free 30-minute call about your website, custom app, automation or AI project. Calls happen online, with US businesses.";
+  "Book a 30-minute call about AI enablement, automations, a new website or a custom web app. Online, on US hours, with a written plan and quote to follow.";
 
 export const CONTACT_LEAD =
-  "Thirty minutes on what’s slowing your team down. No commitment and no jargon.";
+  "Thirty minutes, on US hours. A written plan and quote follow.";
 
 export type ContactDetail = {
   label: string;
@@ -19,5 +19,5 @@ export type ContactDetail = {
 export const CONTACT_DETAILS: ContactDetail[] = [
   { label: "Email", value: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` },
   { label: "Replies", value: "Most emails get a reply within 24 hours." },
-  { label: "Calls", value: "Online, 30 minutes, free." },
+  { label: "Calls", value: "Online, 30 minutes, on US hours." },
 ];

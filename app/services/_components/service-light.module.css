@@ -9,13 +9,13 @@
   display: grid;
   place-items: center;
   width: 100%;
-  max-width: 40rem;
+  max-width: 62rem;
   min-width: 0;
   margin-inline: auto;
 }
 
 .heroVisualWide {
-  max-width: 50rem;
+  max-width: 66rem;
 }
 
 .head {
@@ -208,14 +208,21 @@
   }
 }
 
+.caseMediaPanel:has(> .caseUi) {
+  padding: 0;
+}
+
 .caseUi {
   width: 100%;
   height: 100%;
-  padding: 0;
+}
+
+.caseUi > * {
+  height: 100%;
+  min-height: 0;
+  aspect-ratio: auto;
   border: 0;
   border-radius: 0;
-  background: transparent;
-  zoom: 0.72;
 }
 
 .srOnly {
@@ -505,13 +512,8 @@ a.case:hover .caseMedia img {
 
 .servicePanel {
   display: grid;
-  place-items: center;
-  min-height: 17rem;
-  padding: 2.5rem var(--cx-pad);
+  padding: 1rem;
   border-bottom: 1px solid var(--cx-line);
-  background-color: var(--cx-panel);
-  background-image: radial-gradient(circle at 1px 1px, #e3e3e8 1px, transparent 0);
-  background-size: 16px 16px;
 }
 
 .servicePanel > * {
@@ -779,5 +781,31 @@ a.case:hover .caseMedia img {
   .caseMedia img,
   .servicePanel > * {
     transition: none;
+  }
+}
+
+@media (min-width: 64rem) {
+  .darkInner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+    column-gap: clamp(3rem, 6vw, 6rem);
+    align-items: start;
+  }
+
+  .darkInner .statement {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .darkInner .guards {
+    grid-column: 2;
+    grid-row: 1;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+    margin-top: 0;
+  }
+
+  .darkInner .tools {
+    grid-column: 1 / -1;
   }
 }

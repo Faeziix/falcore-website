@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     title: `${ABOUT_TITLE} | Falcore`,
     description: ABOUT_DESCRIPTION,
     path: ABOUT_PATH,
-    image: generatedShareCard("about", "About Falcore: you talk directly to the person who builds it"),
+    image: generatedShareCard("about", "About Falcore: map how the business runs, then rebuild it with AI"),
   }),
 };
 

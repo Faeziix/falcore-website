@@ -7,8 +7,8 @@
   --cx-line-strong: #dcdcdf;
   --cx-ink: #17181a;
   --cx-muted: #656a73;
-  --cx-soft-ink: #717a88;
-  --cx-heading-soft: #717a88;
+  --cx-soft-ink: #6b7280;
+  --cx-heading-soft: #6b7280;
   --cx-lead: #6b7482;
   --cx-chip-bg: #f1f2f4;
   --cx-solid-bg: #17181a;
@@ -488,6 +488,11 @@
   padding: clamp(4rem, 9vw, 7.5rem) var(--cx-pad) clamp(3.5rem, 7vw, 6rem);
 }
 
+.pageHero:has(+ .pageHeroVisual) {
+  padding-top: clamp(3.5rem, 7vw, 5.5rem);
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+}
+
 .pageHeroCenter {
   align-items: center;
   text-align: center;
@@ -533,7 +538,7 @@
 
 .pageHeroVisual {
   position: relative;
-  padding: clamp(2rem, 5vw, 4.5rem) clamp(0.75rem, 3.5vw, 2.5rem) clamp(3rem, 8vw, 6rem);
+  padding: clamp(1.5rem, 3vw, 2.5rem) clamp(0.75rem, 3.5vw, 2.5rem) clamp(3rem, 8vw, 6rem);
   background:
     radial-gradient(ellipse 70% 50% at 50% 46%, rgba(190, 198, 255, 0.55) 0%, rgba(222, 226, 255, 0.3) 55%, rgba(255, 255, 255, 0) 100%),
     linear-gradient(180deg, #ffffff 0%, #e9ebff 30%, #f4f5ff 70%, #ffffff 100%);

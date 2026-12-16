@@ -141,7 +141,7 @@
 }
 
 .softwareUi {
-  border-color: #262626;
+  min-width: 0;
 }
 
 @media (min-width: 40rem) {

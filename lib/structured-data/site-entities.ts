@@ -14,19 +14,21 @@ import { SERVICES } from "@/lib/data/services";
 import { FOUNDER_ID, ORGANIZATION_ID, WEBSITE_ID, serviceId } from "./entity-ids";
 
 const SITE_DESCRIPTION =
-  "Falcore builds websites, custom web applications, business automations and AI systems for US businesses.";
+  "Falcore helps US businesses roll out AI across every department: each team's SOPs mapped, then its workflows rebuilt with AI. It also builds business automations, websites and custom web applications.";
 
 const FOUNDER_DESCRIPTION =
-  "Full-stack developer and AI automation engineer based in Dubai. Builds websites, custom web applications, business automations and AI agents for US businesses.";
+  "Full-stack developer and AI automation engineer. Maps how US businesses run, then rebuilds their workflows with AI, and builds the automations, websites and custom web applications around them.";
 
 const AREAS_OF_EXPERTISE = [
-  "Web design",
-  "Custom web applications",
-  "Business process automation",
-  "CRM integration",
-  "WhatsApp automation",
+  "AI enablement",
   "AI agents",
   "AI integration",
+  "Standard operating procedures",
+  "Workflow automation",
+  "Business process automation",
+  "CRM integration",
+  "Web design",
+  "Custom web applications",
 ];
 
 export const SERVED_COUNTRIES = SERVED_MARKETS.map((market) => ({

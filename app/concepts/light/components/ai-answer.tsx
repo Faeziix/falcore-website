@@ -18,7 +18,7 @@ type Bullet = {
 const BULLETS: readonly Bullet[] = [
   { text: "The quote went out by email and is waiting on a reply from Sarah Mitchell.", source: "Email", tone: "red", brand: "gmail" },
   { text: "On the site visit she asked to swap the quartz counters for butcher block and add an island.", source: "Meeting", tone: "blue", brand: "meet" },
-  { text: "Sarah confirmed on WhatsApp that the start date can move to April.", source: "WhatsApp", tone: "green", brand: "whatsapp" },
+  { text: "Sarah confirmed by text that the start date can move to April.", source: "SMS", tone: "green", brand: "sms" },
   { text: "Butcher block is priced per linear foot, so the quote needs a revision before it goes back.", source: "Price list", tone: "amber", brand: "sheets" },
 ];
 
@@ -154,8 +154,8 @@ export function AiAnswer() {
           <div className={styles.approvalHead}>
             <span className={styles.approvalTitle}>Needs your approval</span>
             <span className={styles.channel}>
-              <BrandIcon name="whatsapp" size={12} />
-              WhatsApp to Sarah Mitchell
+              <BrandIcon name="sms" size={12} />
+              Text to Sarah Mitchell
             </span>
           </div>
           {editing ? (
@@ -187,7 +187,7 @@ export function AiAnswer() {
               </button>
             ) : null}
             <span className={styles.note} data-visible={decision === "approved"} role="status">
-              {decision === "approved" ? "Sent on WhatsApp" : ""}
+              {decision === "approved" ? "Sent by text" : ""}
             </span>
           </div>
         </div>

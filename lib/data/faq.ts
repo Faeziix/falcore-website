@@ -12,7 +12,7 @@ export const FAQ_ITEMS: FrequentlyAskedQuestion[] = [
   {
     question: "How long does a typical project take?",
     answer:
-      "It depends on the scope, and you get a timeline in the written plan before any work starts. For a sense of scale, one company’s CRM, phone menu and WhatsApp automation took three weeks.",
+      "It depends on the scope, and you get a timeline in the written plan before any work starts. For a sense of scale, one company’s CRM, phone menu and text message automation took three weeks.",
   },
   {
     question: "How much does it cost?",
@@ -32,7 +32,7 @@ export const FAQ_ITEMS: FrequentlyAskedQuestion[] = [
   {
     question: "How do I get started?",
     answer:
-      "Book a consultation call. It’s 30 minutes and free: we talk through what’s slowing you down and whether I’m the right person to fix it.",
+      "Book a consultation call. It’s 30 minutes, online: we talk through what’s slowing you down and whether I’m the right person to fix it.",
   },
   {
     question: "Do you handle hosting and domains?",

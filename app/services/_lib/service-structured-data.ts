@@ -17,7 +17,7 @@ function serviceNode(service: Service): ServiceNode {
     "@type": "Service",
     "@id": serviceId(service.slug),
     name: service.title,
-    serviceType: service.metaTitle,
+    serviceType: service.title,
     description: service.metaDescription,
     url: pageUrl,
     provider: organizationReference,

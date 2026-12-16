@@ -8,10 +8,10 @@ import { breadcrumbNode, collectionPageNode } from "@/lib/structured-data/page-n
 import { SERVICES_INDEX_PATH, servicePath } from "./_lib/service-structured-data";
 import { ServicesIndex } from "./_components/services-index";
 
-const SERVICES_INDEX_TITLE = "Services: Web Design, Custom Apps, Automation & AI";
+const SERVICES_INDEX_TITLE = "Services: AI, Automation, Web Design & Web Apps";
 
 const SERVICES_INDEX_DESCRIPTION =
-  "AI enablement for every department, automations that connect your tools, websites that win inquiries and custom apps, for US businesses.";
+  "AI enablement across every department, automations that connect your tools, websites that win inquiries and custom web apps, all for US businesses.";
 
 export const metadata: Metadata = {
   title: SERVICES_INDEX_TITLE,
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     title: `${SERVICES_INDEX_TITLE} | Falcore`,
     description: SERVICES_INDEX_DESCRIPTION,
     path: SERVICES_INDEX_PATH,
-    image: generatedShareCard("services", "Falcore services: four ways I take manual work off your team"),
+    image: generatedShareCard("services", "Falcore services: four ways to take manual work off your team"),
   }),
 };
 

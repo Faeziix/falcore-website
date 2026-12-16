@@ -34,12 +34,14 @@ function buildLlmsText() {
   return [
     `# ${BUSINESS_NAME}`,
     `> ${SITE_DESCRIPTION}`,
-    `${BUSINESS_NAME} is run by ${FOUNDER_NAME}, a full-stack developer and AI automation engineer. ${SERVED_MARKETS_SENTENCE} Clients work with him directly, own their code and data, and get a written plan with scope, timeline and cost before any work starts.`,
+    `${BUSINESS_NAME} is run by ${FOUNDER_NAME}, a full-stack developer and AI automation engineer. ${SERVED_MARKETS_SENTENCE}`,
+    `AI Enablement is the lead service: every department's standard operating procedures are mapped first, then its workflows are rebuilt with AI inside the tools the team already uses, with people approving what goes out. Systems & Automations, Web Design and Custom Web Applications cover the integrations, websites and software around that work. Every project starts with a written plan that sets out scope, timeline and cost.`,
+    `A company operating system ${FOUNDER_NAME} built for a creative agency saves it $30,000 a year in software subscriptions.`,
     ...groupedSections,
     ["## How a project runs", ...PROCESS_STEPS.map((step, index) => `${index + 1}. ${step.title}: ${step.description}`)].join("\n"),
     ["## Common questions", ...FAQ_ITEMS.map((item) => `- ${item.question} ${item.answer}`)].join("\n"),
     ["## Pages", ...pages.filter((page) => page.group === "main").map(pageLink)].join("\n"),
-    ["## Contact", `- Email: ${CONTACT_EMAIL}`, `- Book a consultation call: ${BOOKING_URL}`, `- Website: ${SITE_URL}`].join("\n"),
+    ["## Contact", `- Email: ${CONTACT_EMAIL}`, `- Book a call: ${BOOKING_URL}`, `- Website: ${SITE_URL}`].join("\n"),
   ].join("\n\n");
 }
 

@@ -15,7 +15,7 @@ import styles from "./work.module.css";
 const WORK_INDEX_TITLE = "Work: Websites, Apps & AI Systems I've Built";
 
 const WORK_INDEX_DESCRIPTION =
-  "Case studies: the websites, apps and AI systems I designed and built for real businesses, and what each one changed.";
+  "Case studies of the websites, apps and AI systems I've built, including a company operating system that saves $30,000 a year in software subscriptions.";
 
 export const metadata: Metadata = {
   title: WORK_INDEX_TITLE,
@@ -73,9 +73,24 @@ export default function WorkIndexPage() {
       <JsonLd nodes={workIndexStructuredData} />
       <PageHero
         title="Work."
-        soft="Websites and software for real businesses."
+        soft="Software, automations and websites for real businesses."
         actions={false}
       />
+
+      {software ? (
+        <Frame tone="dark" aria-labelledby="software-title">
+          <div className={styles.software}>
+            <div className={styles.softwareText}>
+              <TwoTone id="software-title" soft="$30,000 a year saved in software subscriptions.">
+                Launchpad, a company operating system.
+              </TwoTone>
+              <p className={styles.softwareBody}>{software.soft}</p>
+              <ButtonLink href={caseStudyPath(software.slug)}>Read the case study</ButtonLink>
+            </div>
+            {software.heroUi ? <CaseUi name={software.heroUi} className={styles.softwareUi} dark /> : null}
+          </div>
+        </Frame>
+      ) : null}
 
       {featured ? (
         <Frame aria-label={featured.name}>
@@ -120,21 +135,6 @@ export default function WorkIndexPage() {
           ))}
         </div>
       </Frame>
-
-      {software ? (
-        <Frame tone="dark" aria-labelledby="software-title">
-          <div className={styles.software}>
-            <div className={styles.softwareText}>
-              <TwoTone id="software-title" soft="A company operating system with AI agents.">
-                Software, too.
-              </TwoTone>
-              <p className={styles.softwareBody}>{software.soft}</p>
-              <ButtonLink href={caseStudyPath(software.slug)}>Read the case study</ButtonLink>
-            </div>
-            {software.heroUi ? <CaseUi name={software.heroUi} className={styles.softwareUi} /> : null}
-          </div>
-        </Frame>
-      ) : null}
 
       <ClosingCta title="Your business could be next." />
     </SiteShell>

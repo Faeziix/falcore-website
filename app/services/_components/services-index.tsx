@@ -22,7 +22,7 @@ function FlowNode({ slug }: { slug: string }) {
         <span className={styles.flowCard}>
           <span className={styles.flowIcons}>
             <BrandIcon name="hubspot" size={14} />
-            <BrandIcon name="whatsapp" size={14} />
+            <BrandIcon name="sms" size={14} />
           </span>
           <span>Logged in HubSpot, reply sent</span>
         </span>
@@ -56,7 +56,7 @@ export function ServicesIndex() {
       <PageHero
         title="Four things I build."
         soft="Pick one, or combine them into one system."
-        lead="Each one starts from how your business already runs, and you own everything I build."
+        lead="Each one starts from how your business already runs."
         align="center"
       />
 

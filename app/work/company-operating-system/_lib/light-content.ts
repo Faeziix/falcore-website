@@ -19,6 +19,7 @@ export const companyOperatingSystemLight: LightCaseStudy = {
     "Client knowledge was scattered across meetings, chats, WhatsApp and PDFs, and projects, sales and production each lived in a different tool.",
   built:
     "One system with sourced answers about any client, AI agents that ask before they act, projects, meeting notes and a shared WhatsApp inbox.",
+  result: "$30,000 a year saved in software subscriptions",
   outcome: "Anyone on the team gets an answer with its sources, and the AI does the busywork only after someone approves it.",
   gallery: [
     {
@@ -46,13 +47,13 @@ export const companyOperatingSystemLight: LightCaseStudy = {
       kind: "ui",
       ui: "inbox",
       title: "Sales and WhatsApp in one inbox.",
-      text: "The company’s WhatsApp number is a shared inbox for the sales team. A message from a new number becomes a lead on its own.",
+      text: "The agency runs its sales on WhatsApp, so its number is a shared inbox for the sales team. A message from a new number becomes a lead on its own.",
     },
   ],
   outcomes: [
+    { title: "$30,000 a year saved.", text: "One system replaced the software subscriptions the agency used to pay for." },
     { title: "Answers with sources.", text: "Every answer shows where each fact came from, and leaves out what that person can’t see." },
     { title: "AI that waits for a yes.", text: "Every change the assistant proposes sits on an Approve button first." },
     { title: "Meetings become tasks.", text: "Calls turn into decisions and action items with owners, without anyone typing notes." },
-    { title: "One inbox for sales.", text: "New WhatsApp conversations turn into leads on their own." },
   ],
 };

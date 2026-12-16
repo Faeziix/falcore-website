@@ -17,10 +17,10 @@ export const SERVED_MARKETS = [
   { name: "United States", code: "US" },
 ] as const;
 
-export const HOMEPAGE_TITLE = "Falcore | Web Design, Custom Apps & AI for US Businesses";
+export const HOMEPAGE_TITLE = "Falcore | AI Enablement & Automation for US Businesses";
 
 export const SITE_DESCRIPTION =
-  "I build websites, custom web apps, business automations and AI systems for US businesses. Book a consultation call.";
+  "Falcore maps how every department works, then rebuilds its workflows with AI. Plus automations, websites and custom web apps for US businesses. Book a call.";
 
 export const SERVED_MARKETS_SENTENCE = "Works with US businesses on US hours. Based in Dubai.";
 

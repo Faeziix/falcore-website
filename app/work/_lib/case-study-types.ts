@@ -12,6 +12,7 @@ export type CaseStudySummary = {
   clientName: string;
   seoTitle: string;
   headline: string;
+  metaDescription: string;
   summary: string;
   year: string;
   services: string[];

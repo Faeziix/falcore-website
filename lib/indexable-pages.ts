@@ -17,10 +17,10 @@ export function listIndexablePages(): IndexablePage[] {
   const blogPosts = publishedBlogPosts();
 
   return [
-    { path: "/", title: "Home", description: "What I build and how a project runs.", dates: STATIC_PAGE_DATES.home, group: "main" },
+    { path: "/", title: "Home", description: "AI enablement for US businesses, plus the automations, websites and apps around it.", dates: STATIC_PAGE_DATES.home, group: "main" },
     { path: "/about", title: "About Faez Ansari", description: "Who builds your project and how I work.", dates: STATIC_PAGE_DATES.about, group: "main" },
-    { path: "/contact", title: "Contact", description: "Book a consultation call or send an email.", dates: STATIC_PAGE_DATES.contact, group: "main" },
-    { path: "/services", title: "Services", description: "All four services.", dates: STATIC_PAGE_DATES.services, group: "main" },
+    { path: "/contact", title: "Contact", description: "Book a call or send an email.", dates: STATIC_PAGE_DATES.contact, group: "main" },
+    { path: "/services", title: "Services", description: "AI Enablement, Systems & Automations, Web Design and Custom Web Applications.", dates: STATIC_PAGE_DATES.services, group: "main" },
     ...SERVICES.map((service) => ({
       path: `/services/${service.slug}`,
       title: service.title,
@@ -32,7 +32,7 @@ export function listIndexablePages(): IndexablePage[] {
     ...CASE_STUDIES.map((caseStudy) => ({
       path: caseStudyPath(caseStudy.slug),
       title: caseStudy.seoTitle,
-      description: caseStudy.headline,
+      description: caseStudy.metaDescription,
       dates: caseStudy.dates,
       group: "caseStudy" as const,
     })),

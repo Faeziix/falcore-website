@@ -31,7 +31,7 @@ export function SiteFooter({ homeHref = "/" }: { homeHref?: string }) {
             <Link href={homeHref} className={styles.brand}>
               falcore
             </Link>
-            <p className={styles.footerTagline}>Websites, custom apps and AI automations for US businesses.</p>
+            <p className={styles.footerTagline}>AI enablement, automations, websites and custom web apps for US businesses.</p>
           </div>
           <nav className={styles.footerColumns} aria-label="Footer">
             <FooterColumn title="Services" links={serviceLinks()} />

@@ -20,7 +20,7 @@ const MONO = {
   quickbooks: siQuickbooks,
 } as const;
 
-export type BrandName = keyof typeof MONO | "gmail" | "form";
+export type BrandName = keyof typeof MONO | "gmail" | "form" | "sms";
 
 type BrandIconProps = {
   name: BrandName;
@@ -38,6 +38,15 @@ function Glyph({ name }: { name: BrandName }) {
           <path fill="#FBBC04" d="M18.545 4.91v6.55L24 7.37V5.728c0-2.02-2.307-3.173-3.927-1.96z" />
           <path fill="#EA4335" d="M5.455 11.46V4.91L12 9.82l6.545-4.91v6.55L12 16.37z" />
           <path fill="#C5221F" d="M0 5.728V7.37l5.455 4.09V4.91L3.927 3.768C2.307 2.555 0 3.708 0 5.728z" />
+        </>
+      );
+    case "sms":
+      return (
+        <>
+          <path fill="#34C759" d="M12 2.5C6.2 2.5 1.5 6.4 1.5 11.2c0 2.6 1.4 5 3.6 6.6l-.9 3.7 4.2-2.1c1.1.3 2.4.5 3.6.5 5.8 0 10.5-3.9 10.5-8.7S17.8 2.5 12 2.5z" />
+          <circle cx="7.6" cy="11.2" r="1.35" fill="#ffffff" />
+          <circle cx="12" cy="11.2" r="1.35" fill="#ffffff" />
+          <circle cx="16.4" cy="11.2" r="1.35" fill="#ffffff" />
         </>
       );
     case "form":

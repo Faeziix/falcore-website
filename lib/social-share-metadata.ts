@@ -19,7 +19,7 @@ type SocialShareMetadataInput = {
 
 const GENERATED_SHARE_CARD_WIDTH = 1200;
 const GENERATED_SHARE_CARD_HEIGHT = 630;
-const GENERATED_SHARE_CARD_REVISION = 2;
+const GENERATED_SHARE_CARD_REVISION = 4;
 
 export function generatedShareCard(cardName: string, alt: string): ShareCardImage {
   return {

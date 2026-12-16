@@ -22,7 +22,7 @@ export const corpofinoLight: LightCaseStudy = {
   soft: "A bilingual spa site built from the spa’s own documents.",
   host: "Corpofino",
   hero: englishHomeFrame,
-  card: { src: "/showcase/corpofino-v1-desktop.jpg", alt: "", width: 2560, height: 1600 },
+  card: { src: "/work/corpofino/price-list-menu-slimming-en-desktop-band.webp", alt: "", width: 2880, height: 1652 },
   problem:
     "The old site was already gone. The spa had a price sheet and a folder of treatment documents in English and Arabic, and no treatment photos.",
   built:

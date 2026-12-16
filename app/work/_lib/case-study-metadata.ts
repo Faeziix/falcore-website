@@ -7,13 +7,13 @@ export function buildCaseStudyMetadata(caseStudy: CaseStudySummary): Metadata {
   const path = caseStudyPath(caseStudy.slug);
   return {
     title: caseStudy.seoTitle,
-    description: caseStudy.headline,
+    description: caseStudy.metaDescription,
     alternates: { canonical: path },
     ...buildSocialShareMetadata({
       title: `${caseStudy.seoTitle} | Falcore`,
-      description: caseStudy.headline,
+      description: caseStudy.metaDescription,
       path,
-      image: generatedShareCard(`work/${caseStudy.slug}`, caseStudy.coverImage.alt),
+      image: generatedShareCard(`work/${caseStudy.slug}`, `${caseStudy.seoTitle}, a Falcore case study`),
       articleDates: caseStudy.dates,
     }),
   };

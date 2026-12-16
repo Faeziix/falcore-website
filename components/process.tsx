@@ -7,7 +7,7 @@ const steps = [
     number: "01",
     title: "Discovery",
     description:
-      "We talk about your business, your customers, and what you need. Free, no pressure.",
+      "We talk about your business, your customers, and what you need. No pressure.",
   },
   {
     number: "02",

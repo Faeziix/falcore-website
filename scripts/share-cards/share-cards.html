@@ -8,34 +8,21 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400&family=Oxanium:wght@500;700&family=Source+Code+Pro:wght@500&display=block"
+      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600&family=Inter:wght@400;500&display=block"
     />
     <style>
       :root {
-        --palette-hangar: #15171a;
-        --palette-tarmac: #0f1012;
-        --palette-rivet: #33383f;
-        --palette-haze: #8d949c;
-        --palette-mist: #b9bec4;
-        --palette-contrail: #e8eaec;
-        --palette-falcon: #e53935;
+        --ink: #17181a;
+        --heading-soft: #6b7280;
+        --muted: #5d636d;
+        --line: #e2e4ee;
 
-        --font-display: "Oxanium", system-ui, sans-serif;
-        --font-sans: "Instrument Sans", system-ui, sans-serif;
-        --font-mono: "Source Code Pro", ui-monospace, monospace;
+        --font-display: "Inter Tight", system-ui, sans-serif;
+        --font-text: "Inter", system-ui, sans-serif;
 
         --share-card-width: 1200px;
         --share-card-height: 630px;
-        --share-card-gutter: 64px;
-        --share-card-background: #1e1b21;
-        --share-card-wordmark: var(--palette-contrail);
-        --share-card-eyebrow: color-mix(in srgb, var(--palette-falcon) 72%, var(--palette-hangar));
-        --share-card-headline: var(--palette-contrail);
-        --share-card-footer: var(--palette-haze);
-
-        --preview-page-background: var(--palette-tarmac);
-        --preview-label: var(--palette-mist);
-        --preview-card-outline: var(--palette-rivet);
+        --share-card-gutter: 72px;
       }
 
       * {
@@ -44,9 +31,9 @@
       }
 
       body {
-        background: var(--preview-page-background);
-        color: var(--preview-label);
-        font-family: var(--font-sans);
+        background: #f2f3f6;
+        color: var(--muted);
+        font-family: var(--font-text);
         padding: 48px 24px;
       }
 
@@ -57,11 +44,6 @@
         line-height: 1.6;
       }
 
-      .preview-intro code {
-        font-family: var(--font-mono);
-        font-size: 13px;
-      }
-
       .preview-list {
         display: grid;
         gap: 56px;
@@ -69,7 +51,6 @@
       }
 
       .preview-label {
-        font-family: var(--font-mono);
         font-size: 13px;
         margin-bottom: 12px;
       }
@@ -80,90 +61,135 @@
         flex-direction: column;
         width: var(--share-card-width);
         height: var(--share-card-height);
-        padding: 48px var(--share-card-gutter) 44px;
-        background-color: var(--share-card-background);
-        background-size: cover;
-        background-position: center;
-        outline: 1px solid var(--preview-card-outline);
+        padding: 56px var(--share-card-gutter) 64px;
+        overflow: hidden;
+        color: var(--ink);
+        background:
+          radial-gradient(ellipse 72% 58% at 50% 62%, rgba(190, 198, 255, 0.55) 0%, rgba(222, 226, 255, 0.3) 55%, rgba(255, 255, 255, 0) 100%),
+          linear-gradient(180deg, #ffffff 0%, #e9ebff 42%, #f4f5ff 78%, #ffffff 100%);
       }
 
-      .share-card-brand {
+      .share-card-top {
         display: flex;
         align-items: center;
-        gap: 14px;
-      }
-
-      .share-card-brand img {
-        height: 46px;
-        width: auto;
+        justify-content: space-between;
       }
 
       .share-card-wordmark {
         font-family: var(--font-display);
-        font-weight: 700;
-        font-size: 38px;
-        letter-spacing: -0.03em;
-        color: var(--share-card-wordmark);
+        font-weight: 600;
+        font-size: 40px;
+        line-height: 1;
+        letter-spacing: -0.045em;
+        color: var(--ink);
+      }
+
+      .share-card-domain {
+        font-size: 22px;
+        color: var(--muted);
       }
 
       .share-card-message {
         flex: 1;
         display: flex;
         flex-direction: column;
-        justify-content: center;
-        max-width: 800px;
+        justify-content: flex-end;
+        max-width: 960px;
       }
 
       .share-card-eyebrow {
-        font-family: var(--font-mono);
         font-weight: 500;
         font-size: 22px;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-        color: var(--share-card-eyebrow);
-        margin-bottom: 14px;
+        color: var(--muted);
+        margin-bottom: 22px;
       }
 
-      .share-card-headline {
+      .share-card-title {
         font-family: var(--font-display);
-        font-weight: 500;
-        font-size: 70px;
-        line-height: 1.08;
-        letter-spacing: -0.01em;
-        color: var(--share-card-headline);
+        font-weight: 600;
+        font-size: 76px;
+        line-height: 1.02;
+        letter-spacing: -0.026em;
         text-wrap: balance;
       }
 
-      .share-card[data-headline-size="large"] .share-card-headline {
-        font-size: 88px;
+      .share-card-title span {
+        color: var(--heading-soft);
+      }
+
+      .share-card-subtitle {
+        max-width: 860px;
+        margin-top: 28px;
+        font-size: 27px;
+        line-height: 1.4;
+        color: var(--muted);
+        text-wrap: pretty;
+      }
+
+      .share-card[data-layout="case-study"] .share-card-message {
+        max-width: 520px;
+      }
+
+      .share-card[data-layout="case-study"] .share-card-title {
+        font-size: 62px;
         line-height: 1.04;
       }
 
-      .share-card-footer {
-        display: flex;
-        justify-content: space-between;
+      .share-card[data-layout="case-study"] .share-card-subtitle {
+        margin-top: 22px;
+        font-size: 23px;
       }
 
-      .share-card-footer,
-      .share-card-service-list {
-        display: flex;
-        gap: 14px;
-        font-family: var(--font-sans);
-        font-size: 22px;
-        color: var(--share-card-footer);
+      .share-card-shot {
+        position: absolute;
+        top: 148px;
+        left: 640px;
+        width: 640px;
+        aspect-ratio: 2752 / 1536;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: #ffffff;
+        box-shadow:
+          0 1px 2px rgba(23, 24, 26, 0.05),
+          0 24px 60px -18px rgba(53, 61, 140, 0.28);
       }
 
-      [contenteditable]:focus {
-        outline: 1px dashed var(--palette-haze);
-        outline-offset: 4px;
+      .share-card[data-layout="shot"] .share-card-message {
+        max-width: 540px;
+      }
+      .share-card[data-layout="shot"] .share-card-title {
+        font-size: 60px;
+        line-height: 1.04;
+      }
+      .share-card[data-layout="shot"] .share-card-subtitle {
+        margin-top: 22px;
+        font-size: 23px;
+      }
+      .share-card[data-layout="shot"] .share-card-shot {
+        top: 132px;
+        left: 650px;
+        width: 640px;
+        height: 430px;
+        aspect-ratio: auto;
+        mask-image: linear-gradient(to bottom, #000 70%, transparent 100%);
+      }
+      .share-card[data-layout="shot"] .share-card-shot img {
+        object-position: left top;
+      }
+      .share-card-shot img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
       }
     </style>
   </head>
   <body>
     <p class="preview-intro">
-      Share cards for falcoretech.com. Edit the copy in <code>SHARE_CARDS</code> at the bottom of this file, then run
-      <code>bun scripts/render-share-cards.ts</code> to export them to <code>public/og/</code>. Text is also editable in
-      place here for a quick look, but those edits are not saved.
+      Share cards for falcoretech.com. Page cards live in SHARE_CARDS at the bottom of this file; case-study cards are
+      added by scripts/render-share-cards.ts from the case-study index. Run bun run share-cards to export them to
+      public/og/.
     </p>
     <main class="preview-list" id="share-card-list"></main>
 
@@ -171,21 +197,15 @@
       <section>
         <p class="preview-label"></p>
         <article class="share-card" data-share-card>
-          <header class="share-card-brand">
-            <img src="falcon-mark.png" alt="" />
-            <span class="share-card-wordmark">FALCORE</span>
+          <header class="share-card-top">
+            <span class="share-card-wordmark">falcore</span>
+            <span class="share-card-domain">falcoretech.com</span>
           </header>
           <div class="share-card-message">
-            <p class="share-card-eyebrow" contenteditable="plaintext-only"></p>
-            <h1 class="share-card-headline" contenteditable="plaintext-only"></h1>
+            <p class="share-card-eyebrow"></p>
+            <h1 class="share-card-title"></h1>
+            <p class="share-card-subtitle"></p>
           </div>
-          <footer class="share-card-footer">
-            <span class="share-card-service-list">
-              <span>Websites</span><span aria-hidden="true">·</span><span>Custom apps</span
-              ><span aria-hidden="true">·</span><span>AI systems</span>
-            </span>
-            <span>falcoretech.com</span>
-          </footer>
         </article>
       </section>
     </template>
@@ -194,54 +214,91 @@
       const SHARE_CARDS = [
         {
           name: "default",
-          headline: "The technical arm your business is missing.",
-          headlineSize: "large",
+          image: "shots/default.png",
+          layout: "shot",
+          title: "The technical arm",
+          soft: "your business is missing.",
+          subtitle: "AI enablement, automations, websites and custom apps for US businesses.",
         },
         {
           name: "services",
           eyebrow: "Services",
-          headline: "Four ways I take manual work off your team.",
+          title: "Four things I build.",
+          soft: "Pick one, or combine them into one system.",
+          subtitle: "AI Enablement, Systems & Automations, Web Design and Custom Web Applications.",
         },
         {
           name: "ai-enablement",
+          image: "shots/ai-enablement.png",
+          layout: "shot",
           eyebrow: "AI Enablement",
-          headline: "AI that does real work in your business.",
+          title: "Every department mapped,",
+          soft: "then rebuilt with AI.",
+          subtitle: "Each team’s SOPs written down first, then its workflows rebuilt inside the tools it already uses.",
         },
         {
           name: "systems-automations",
+          image: "shots/systems-automations.png",
+          layout: "shot",
           eyebrow: "Systems & Automations",
-          headline: "Your tools connected, so leads and follow-ups move on their own.",
+          title: "Your tools connected.",
+          soft: "Leads and follow-ups move on their own.",
+          subtitle: "CRM, calendar, inbox and texts working as one system.",
         },
         {
           name: "web-design",
+          image: "shots/web-design.png",
+          layout: "shot",
           eyebrow: "Web Design",
-          headline: "A site built to turn visits into enquiries.",
+          title: "A website built",
+          soft: "to turn visits into inquiries.",
+          subtitle: "Custom, mobile-first sites for US businesses, which your team can edit.",
         },
         {
           name: "custom-web-applications",
+          image: "shots/custom-web-applications.png",
+          layout: "shot",
           eyebrow: "Custom Web Applications",
-          headline: "Software built around how your business runs.",
+          title: "Software built around",
+          soft: "how your business runs.",
+          subtitle: "Client portals, dashboards, booking systems and internal tools.",
         },
         {
           name: "work",
+          image: "shots/company-operating-system.png",
+          layout: "shot",
           eyebrow: "Work",
-          headline: "Websites, apps and AI systems, and what they changed.",
+          title: "Software, automations and websites,",
+          soft: "and what they changed.",
+          subtitle: "Launchpad saves an agency $30,000 a year in software subscriptions.",
         },
         {
           name: "about",
           eyebrow: "About",
-          headline: "You talk directly to the person who builds it.",
+          title: "Map how the business runs,",
+          soft: "then rebuild it with AI.",
+          subtitle: "Faez Ansari, full-stack developer and AI automation engineer. Works US hours.",
         },
         {
           name: "contact",
           eyebrow: "Contact",
-          headline: "Let's talk about your project.",
+          title: "Book a call.",
+          soft: "Thirty minutes, on US hours.",
+          subtitle: "Talk through what’s slowing your team down, then get a written plan with scope, timeline and cost.",
         },
         {
           name: "blog",
           eyebrow: "Blog",
-          headline: "Notes from the projects I build.",
-          background: "work",
+          title: "Notes from",
+          soft: "the projects I build.",
+          subtitle: "Websites, automations and AI systems, and what I learned building them.",
+        },
+        {
+          name: "privacy",
+          eyebrow: "Privacy policy",
+          title: "What I collect,",
+          soft: "and how to have it deleted.",
+          subtitle: "No tracking cookies. Nothing sold or shared.",
         },
       ];
 
@@ -250,27 +307,54 @@
           if (!textPart.includes("-")) return textPart;
           const unbreakableWord = document.createElement("span");
           unbreakableWord.style.whiteSpace = "nowrap";
+          unbreakableWord.style.color = "inherit";
           unbreakableWord.textContent = textPart;
           return unbreakableWord;
         });
       }
 
-      function renderShareCard({ name, eyebrow, headline, headlineSize = "regular", background = name }) {
+      function renderShareCard({ name, eyebrow, title, soft, subtitle, image, layout = "page" }) {
         const cardSection = document.getElementById("share-card-template").content.cloneNode(true);
         const card = cardSection.querySelector("[data-share-card]");
         card.dataset.shareCard = name;
-        card.dataset.headlineSize = headlineSize;
-        card.style.backgroundImage = `url("backgrounds/${background}.jpg")`;
-        cardSection.querySelector(".preview-label").textContent = `${name} · public/og/${name}.png`;
+        card.dataset.layout = layout;
+        cardSection.querySelector(".preview-label").textContent = `${name} · public/og/${name}.jpg`;
+
         const eyebrowElement = cardSection.querySelector(".share-card-eyebrow");
         if (eyebrow) eyebrowElement.textContent = eyebrow;
         else eyebrowElement.remove();
-        cardSection.querySelector(".share-card-headline").append(...keepHyphenatedWordsTogether(headline));
+
+        const titleElement = cardSection.querySelector(".share-card-title");
+        titleElement.append(...keepHyphenatedWordsTogether(title));
+        if (soft) {
+          const softElement = document.createElement("span");
+          softElement.append(...keepHyphenatedWordsTogether(soft));
+          titleElement.append(" ", softElement);
+        }
+
+        const subtitleElement = cardSection.querySelector(".share-card-subtitle");
+        if (subtitle) subtitleElement.textContent = subtitle;
+        else subtitleElement.remove();
+
+        if (image) {
+          const shot = document.createElement("figure");
+          shot.className = "share-card-shot";
+          const shotImage = document.createElement("img");
+          shotImage.src = image;
+          shotImage.alt = "";
+          shot.append(shotImage);
+          card.append(shot);
+        }
         return cardSection;
       }
 
       const shareCardList = document.getElementById("share-card-list");
-      SHARE_CARDS.forEach((shareCard) => shareCardList.append(renderShareCard(shareCard)));
+
+      window.addShareCards = (shareCards) => {
+        shareCards.forEach((shareCard) => shareCardList.append(renderShareCard(shareCard)));
+      };
+
+      window.addShareCards(SHARE_CARDS);
     </script>
   </body>
 </html>

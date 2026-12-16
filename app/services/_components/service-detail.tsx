@@ -12,7 +12,6 @@ import {
   Search01Icon,
   SmartPhone01Icon,
   SourceCodeIcon,
-  SparklesIcon,
 } from "@hugeicons/core-free-icons";
 import { BrandIcon, ButtonLink, ClosingCta, Frame, PageHero, TwoTone } from "@/components/site-light";
 import { SERVICES, type Service } from "@/lib/data/services";
@@ -196,16 +195,16 @@ export function ServiceDetail({ service }: { service: Service }) {
             ))}
             {content.extraCase ? (
               <li>
-                <div className={styles.case}>
+                <Link href="/work/company-operating-system" className={styles.case}>
                   <div className={`${styles.caseMedia} ${styles.caseMediaPanel} ${styles.caseStat}`}>
                     <span className={styles.caseValue}>{content.extraCase.value}</span>
-                    <span className={styles.caseValueLabel}>cut from the platform bill</span>
+                    <span className={styles.caseValueLabel}>saved a year in software subscriptions</span>
                   </div>
-                  <p className={styles.caseClient}>Coaching company</p>
+                  <p className={styles.caseClient}>Creative and growth agency</p>
                   <h3 className={styles.caseTitle}>
                     {content.extraCase.title}. <span>{content.extraCase.text}</span>
                   </h3>
-                </div>
+                </Link>
               </li>
             ) : null}
           </ul>

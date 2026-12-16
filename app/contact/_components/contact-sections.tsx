@@ -9,7 +9,6 @@ import {
   Frame,
   SectionHead,
   TwoTone,
-  cx,
   siteStyles,
 } from "@/components/site-light";
 import { FAQ_ITEMS } from "@/lib/data/faq";
@@ -45,30 +44,29 @@ function BookingCard() {
             </span>
           </span>
         </span>
-        <span className={styles.free}>Free</span>
       </div>
-      <a href={BOOKING_URL} className={styles.picker} tabIndex={-1} aria-hidden>
-        <span className={styles.zone}>Times shown in Eastern Time (ET)</span>
+      <div className={styles.picker} aria-hidden>
+        <span className={styles.zone}>Typical open times, Eastern Time (ET)</span>
         <div className={styles.days}>
           {DAYS.map((day) => (
-            <span key={day} className={cx(styles.day, day === "Thu" && styles.daySelected)}>
+            <span key={day} className={styles.day}>
               {day}
             </span>
           ))}
         </div>
         <div className={styles.slots}>
           {SLOTS.map((slot) => (
-            <span key={slot} className={cx(styles.slot, slot === "10:00 AM" && styles.slotSelected)}>
+            <span key={slot} className={styles.slot}>
               {slot}
             </span>
           ))}
         </div>
-      </a>
+      </div>
       <div className={styles.bookingFoot}>
         <ButtonLink href={BOOKING_URL} large className={styles.bookingButton}>
           Book a call
         </ButtonLink>
-        <p>Pick any open time. You get a calendar invite right away.</p>
+        <p>Pick a time on the booking page. You get a calendar invite right away.</p>
       </div>
     </div>
   );

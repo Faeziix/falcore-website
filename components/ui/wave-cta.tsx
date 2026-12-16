@@ -28,7 +28,7 @@ export function WaveCTA() {
           className="reveal-rise text-foreground-soft text-lead max-w-2xl mb-10"
           style={revealOrder(closingHeadlineStepCount + 2)}
         >
-          A free 30-minute call to talk through what&apos;s slowing your
+          A 30-minute call to talk through what&apos;s slowing your
           business down and whether I&apos;m the right person to fix it.
         </p>
 

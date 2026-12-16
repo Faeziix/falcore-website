@@ -1,9 +1,9 @@
 export const ABOUT_PATH = "/about";
 
-export const ABOUT_TITLE = "Faez Ansari, Developer & AI Automation Engineer";
+export const ABOUT_TITLE = "About Faez Ansari, AI Automation Engineer";
 
 export const ABOUT_DESCRIPTION =
-  "Faez Ansari is a full-stack developer and AI automation engineer building websites, custom apps, automations and AI systems for US businesses. You talk directly to the person who builds it.";
+  "Faez Ansari builds AI systems, automations, websites and custom web apps for US businesses, starting with a map of how each department actually works.";
 
 export const ABOUT_LEAD =
   "Websites, custom apps, automations and AI enablement for US businesses. Works US hours, ET to PT.";
@@ -40,8 +40,8 @@ export const WORKING_PRINCIPLES: WorkingPrinciple[] = [
   },
   {
     icon: "ownership",
-    title: "You own everything",
-    description: "Code, data and accounts are yours, on your own servers.",
+    title: "Fewer tools to pay for",
+    description: "Launchpad replaced an agency’s rented software and saves $30,000 a year.",
   },
 ];
 
