@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { SiteNavigation } from "@/components/site-navigation";
-import { PageClosing } from "@/components/page-closing";
+import { ClosingCta, Frame, PageHero, SiteShell, TwoTone } from "@/components/site-light";
 import { buildSocialShareMetadata, generatedShareCard } from "@/lib/social-share-metadata";
 import { JsonLd } from "@/lib/structured-data/json-ld";
 import { BLOG_INDEX_DESCRIPTION, BLOG_INDEX_TITLE, BLOG_SHARE_CARD_ALT } from "./_lib/blog-content";
 import { BLOG_INDEX_PATH, publishedBlogPosts } from "./_lib/blog-posts";
 import { blogIndexStructuredDataNodes } from "./_lib/blog-structured-data";
 import { BlogPostList } from "./_components/blog-post-list";
+import { FeaturedPost } from "./_components/featured-post";
+import styles from "./_components/blog.module.css";
 
 export const metadata: Metadata = {
   title: BLOG_INDEX_TITLE,
@@ -24,21 +25,37 @@ export const metadata: Metadata = {
 export default function BlogIndexPage() {
   const posts = publishedBlogPosts();
   if (posts.length === 0) notFound();
+  const [featured, ...earlier] = posts;
 
   return (
     <>
       <JsonLd nodes={blogIndexStructuredDataNodes(posts)} />
-      <SiteNavigation />
-      <main className="pt-28 md:pt-32">
-        <div className="page-container pb-(--section-space)">
-          <h1 className="max-w-5xl text-display-xl font-medium text-foreground animate-rise-in">Blog</h1>
-          <p className="mt-5 max-w-2xl text-balance text-lead text-foreground-soft animate-rise-in [animation-delay:120ms]">
-            Notes from projects I’ve built, and what I learned building them.
-          </p>
-          <BlogPostList posts={posts} />
-        </div>
-      </main>
-      <PageClosing />
+      <SiteShell>
+        <PageHero
+          title="Blog."
+          soft="Notes from projects I’ve built."
+          lead="What worked, what didn’t, and what I’d do again for the next client."
+          actions={false}
+        />
+        <Frame tone="soft" aria-label="Latest post">
+          <div className={styles.featuredWrap}>
+            <FeaturedPost post={featured} />
+          </div>
+        </Frame>
+        {earlier.length > 0 ? (
+          <Frame aria-labelledby="earlier-posts">
+            <div className={styles.listHead}>
+              <TwoTone id="earlier-posts" size="small">
+                Earlier posts
+              </TwoTone>
+            </div>
+            <div className={styles.listWrap}>
+              <BlogPostList posts={earlier} />
+            </div>
+          </Frame>
+        ) : null}
+        <ClosingCta />
+      </SiteShell>
     </>
   );
 }

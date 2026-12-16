@@ -352,7 +352,7 @@ export function DitheringShader({
   const programRef = useRef<WebGLProgram | null>(null)
   const glRef = useRef<WebGL2RenderingContext | null>(null)
   const uniformLocationsRef = useRef<Record<string, WebGLUniformLocation | null>>({})
-  const startTimeRef = useRef<number>(Date.now())
+  const startTimeRef = useRef<number | null>(null)
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -398,6 +398,7 @@ export function DitheringShader({
     gl.viewport(0, 0, width, height)
 
     const render = () => {
+      startTimeRef.current ??= Date.now()
       const currentTime = (Date.now() - startTimeRef.current) * 0.001 * speed
 
       const context = glRef.current

@@ -1,15 +1,10 @@
 import type { Metadata } from "next";
-import { SiteNavigation } from "@/components/site-navigation";
-import { PageClosing } from "@/components/page-closing";
+import { ClosingCta, SiteShell } from "@/components/site-light";
 import { buildSocialShareMetadata, generatedShareCard } from "@/lib/social-share-metadata";
 import { JsonLd } from "@/lib/structured-data/json-ld";
 import { ABOUT_DESCRIPTION, ABOUT_PATH, ABOUT_TITLE } from "./_lib/about-content";
 import { aboutStructuredData } from "./_lib/about-structured-data";
-import { AboutHero } from "./_components/about-hero";
-import { WorkingPrinciples } from "./_components/working-principles";
-import { RecentWork } from "./_components/recent-work";
-import { ClientLogoBand } from "./_components/client-logo-band";
-import { StackToolLogos } from "./_components/stack-tool-logos";
+import { AboutClients, AboutHero, AboutStory, AboutValues } from "./_components/about-sections";
 
 export const metadata: Metadata = {
   title: ABOUT_TITLE,
@@ -25,21 +20,13 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <>
+    <SiteShell>
       <JsonLd nodes={aboutStructuredData} />
-      <SiteNavigation />
-      <main className="pt-28 md:pt-32">
-        <div className="page-container">
-          <AboutHero />
-        </div>
-        <ClientLogoBand />
-        <div className="page-container">
-          <WorkingPrinciples />
-          <StackToolLogos />
-          <RecentWork />
-        </div>
-      </main>
-      <PageClosing />
-    </>
+      <AboutHero />
+      <AboutStory />
+      <AboutValues />
+      <AboutClients />
+      <ClosingCta />
+    </SiteShell>
   );
 }

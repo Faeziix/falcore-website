@@ -77,7 +77,7 @@ export default function Hero() {
           </motion.p>
           <motion.div variants={fadeInUp} className="flex gap-4 mt-10">
             <MagneticButton href="#contact" variant="primary">
-              Book a Free Call
+              Book a Call
             </MagneticButton>
             <MagneticButton href="#work" variant="secondary">
               See Our Work

@@ -6,7 +6,7 @@ export const xmaAgencyCaseStudySummary: CaseStudySummary = {
   seoTitle: "XMA Media: Website for an AI Video Agency",
   headline:
     "I built XMA Media's website, now the agency's main site, around its ad films and a booking calendar.",
-  summary: "AI video and ad production, Dubai",
+  summary: "AI video and ad production",
   year: "2026",
   services: ["Web design", "Development", "Content studio", "Analytics"],
   serviceSlugs: ["web-design"],

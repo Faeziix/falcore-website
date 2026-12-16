@@ -22,28 +22,28 @@ export const coupeAndLariatCover = diaMariaImage(
 
 export const pinkRadiantRawShoot = diaMariaImage(
   "before-pink-radiant-ring-raw-shoot.webp",
-  "The untouched studio frame: a pink radiant-cut ring sits small and soft in the middle of a wide blue-grey backdrop",
+  "The untouched studio frame: a pink radiant-cut ring sits small and soft in the middle of a wide blue-gray backdrop",
   3200,
   2133
 );
 
 export const lariatPhonePhoto = diaMariaImage(
   "before-lariat-necklace-client-phone-photo.webp",
-  "A phone photo of the lariat on a grey velvet display bust: the marquise diamond at the neck, the drop chain running out of frame",
+  "A phone photo of the lariat on a gray velvet display bust: the marquise diamond at the neck, the drop chain running out of frame",
   960,
   1280
 );
 
 export const emeraldCutRawShoot = diaMariaImage(
   "before-emerald-cut-ring-raw-shoot.webp",
-  "The untouched studio frame: an emerald-cut diamond ring with tapered baguettes, small on a blue-grey backdrop",
+  "The untouched studio frame: an emerald-cut diamond ring with tapered baguettes, small on a blue-gray backdrop",
   3200,
   2133
 );
 
 export const emeraldCutRawShootDetail = diaMariaImage(
   "before-emerald-cut-ring-raw-shoot-detail.webp",
-  "A close crop of the raw studio frame: the emerald-cut ring on the blue-grey backdrop, soft and flat in the grey light",
+  "A close crop of the raw studio frame: the emerald-cut ring on the blue-gray backdrop, soft and flat in the gray light",
   1200,
   1200
 );
@@ -70,7 +70,7 @@ export const matchedPackshots: CaseStudyImage[] = [
   ),
   diaMariaImage(
     "after-blue-heart-necklace-packshot.webp",
-    "Packshot of a diamond tennis necklace laid in a long loop on pure white, a blue heart-shaped stone hanging at its centre",
+    "Packshot of a diamond tennis necklace laid in a long loop on pure white, a blue heart-shaped stone hanging at its center",
     2000,
     2000
   ),
@@ -84,14 +84,14 @@ export const matchedPackshots: CaseStudyImage[] = [
 
 export const blueHeartRawShoot = diaMariaImage(
   "before-blue-heart-necklace-raw-shoot.webp",
-  "The raw studio frame: the blue heart tennis necklace lying in a loose, uneven loop on the blue-grey backdrop",
+  "The raw studio frame: the blue heart tennis necklace lying in a loose, uneven loop on the blue-gray backdrop",
   3200,
   2133
 );
 
 export const blueHeartPackshot = diaMariaImage(
   "after-blue-heart-necklace-packshot.webp",
-  "The finished packshot: the same necklace laid in an even loop on pure white, the blue heart centred",
+  "The finished packshot: the same necklace laid in an even loop on pure white, the blue heart centered",
   2000,
   2000
 );
@@ -105,7 +105,7 @@ export const blueHeartWorn = diaMariaImage(
 
 export const olympicCollectionPieces = diaMariaImage(
   "site-collection-olympic-grid-desktop-pieces.webp",
-  "The Olympic collection page on diamaria.com: four interlocking five-ring pendants on the same white ground, one in yellow gold with coloured stones, then three in white gold: all white diamonds, blue and red stones, and blue and black stones",
+  "The Olympic collection page on diamaria.com: four interlocking five-ring pendants on the same white ground, one in yellow gold with colored stones, then three in white gold: all white diamonds, blue and red stones, and blue and black stones",
   2880,
   1010
 );
@@ -133,14 +133,14 @@ export const pinkRadiantProductPageMobile = diaMariaImage(
 
 export const bespokeDrawingScene = diaMariaImage(
   "scene-bespoke-collection-hand-at-drawing.webp",
-  "A hand painting an emerald necklace design in watercolour, the other hand wearing a diamond butterfly ring",
+  "A hand painting an emerald necklace design in watercolor, the other hand wearing a diamond butterfly ring",
   1792,
   2400
 );
 
 export const olympicColourScene = diaMariaImage(
   "scene-olympic-collection-colour-macro.webp",
-  "The coloured Olympic pendant on pink stone in a raking shaft of sunlight, its rings casting long shadows",
+  "The colored Olympic pendant on pink stone in a raking shaft of sunlight, its rings casting long shadows",
   1792,
   2400
 );

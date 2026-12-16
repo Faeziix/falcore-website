@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { SiteNavigation } from "@/components/site-navigation";
-import { PageClosing } from "@/components/page-closing";
+import { SiteShell } from "@/components/site-light";
+import { JsonLd } from "@/lib/structured-data/json-ld";
 import { SERVICES, getServiceBySlug } from "@/lib/data/services";
 import { buildSocialShareMetadata, generatedShareCard } from "@/lib/social-share-metadata";
-import ServicePage from "../_components/service-page";
+import { ServiceDetail } from "../_components/service-detail";
+import { serviceStructuredDataNodes } from "../_lib/service-structured-data";
 
 type ServiceRouteProps = {
   params: Promise<{ slug: string }>;
@@ -43,11 +44,10 @@ export default async function ServiceRoute({ params }: ServiceRouteProps) {
 
   return (
     <>
-      <SiteNavigation />
-      <main className="pt-32">
-        <ServicePage service={service} />
-      </main>
-      <PageClosing />
+      <JsonLd nodes={serviceStructuredDataNodes(service)} />
+      <SiteShell>
+        <ServiceDetail service={service} />
+      </SiteShell>
     </>
   );
 }

@@ -6,7 +6,7 @@ export const sanaaOuahmaneCaseStudySummary: CaseStudySummary = {
   seoTitle: "Sanaa Ouahmane: Author Website She Edits Herself",
   headline:
     "Six weeks after the first line of code, her site was sending readers to Amazon to buy her book, and she can edit every page herself.",
-  summary: "Strategic advisor, board member, speaker and author of Inner Armor, based in Dubai",
+  summary: "Strategic advisor, board member, speaker and author of Inner Armor",
   year: "2026",
   services: ["Art direction", "Design and build", "Self-editing setup"],
   serviceSlugs: ["web-design"],

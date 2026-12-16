@@ -1,0 +1,250 @@
+.page {
+  min-height: 100vh;
+  background: #ffffff;
+  color: #17181a;
+  font-family: var(--cx-font-light), system-ui, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+.page *,
+.page *::before,
+.page *::after {
+  box-sizing: border-box;
+}
+
+.frame {
+  max-width: 72rem;
+  margin: 0 auto;
+  min-height: 100vh;
+  border-left: 1px solid #ebebeb;
+  border-right: 1px solid #ebebeb;
+}
+
+.header {
+  padding: clamp(3rem, 8vw, 6rem) clamp(1.25rem, 3.4vw, 2.5rem) clamp(2rem, 5vw, 3.5rem);
+  border-bottom: 1px solid #ebebeb;
+}
+
+.title {
+  font-family: inherit;
+  max-width: 44rem;
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+  line-height: 1.08;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.title span {
+  color: #80848d;
+}
+
+.intro {
+  max-width: 34rem;
+  margin: 1.25rem 0 0;
+  font-size: 1.0625rem;
+  color: #5c616a;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.sheet {
+  --s-bg: #ffffff;
+  --s-panel: #fafafa;
+  --s-line: #ebebeb;
+  --s-ink: #17181a;
+  --s-muted: #5c616a;
+  --s-btn-bg: #17181a;
+  --s-btn-ink: #ffffff;
+  --s-font: var(--cx-font-light);
+  --s-focus: #4f5bd5;
+  display: flex;
+  flex-direction: column;
+  background: var(--s-bg);
+  color: var(--s-ink);
+  font-family: var(--s-font), system-ui, sans-serif;
+  border-bottom: 1px solid var(--s-line);
+}
+
+.dark {
+  --s-bg: #14151a;
+  --s-panel: #1a1b21;
+  --s-line: #23242b;
+  --s-ink: #ececf1;
+  --s-muted: #9a9dab;
+  --s-btn-bg: #ececf1;
+  --s-btn-ink: #14151a;
+  --s-font: var(--cx-font-dark);
+  --s-focus: #9a97ff;
+}
+
+.bold {
+  --s-btn-bg: #d32f2f;
+  --s-btn-ink: #ffffff;
+  --s-font: var(--cx-font-bold);
+  --s-focus: #d32f2f;
+}
+
+.lockup {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 2.5rem 1.5rem;
+  background: var(--s-panel);
+  border-bottom: 1px solid var(--s-line);
+  min-height: 11rem;
+}
+
+.mark {
+  width: 3.5rem;
+  height: auto;
+}
+
+.wordmark {
+  font-size: 2.75rem;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.bold .wordmark {
+  font-weight: 800;
+  font-stretch: 114%;
+  font-variation-settings: "wdth" 114;
+  letter-spacing: -0.045em;
+}
+
+.dark .wordmark {
+  font-weight: 500;
+}
+
+.body {
+  padding: 1.5rem 1.5rem 1.25rem;
+}
+
+.name {
+  font-family: inherit;
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.desc {
+  margin: 0.5rem 0 0;
+  font-size: 0.9375rem;
+  color: var(--s-muted);
+}
+
+.swatches {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-top: 1px solid var(--s-line);
+}
+
+.swatch {
+  display: grid;
+  gap: 0.125rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--s-line);
+}
+
+.swatch:nth-child(odd) {
+  border-right: 1px solid var(--s-line);
+}
+
+.chip {
+  display: block;
+  height: 2.25rem;
+  margin-bottom: 0.5rem;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 1px rgba(128, 128, 140, 0.28);
+}
+
+.swatchName {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.hex {
+  font-size: 0.8125rem;
+  color: var(--s-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.typeRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--s-line);
+  font-size: 0.9375rem;
+}
+
+.typeLabel {
+  color: var(--s-muted);
+}
+
+.typeName {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.actions {
+  padding: 1.25rem 1.5rem 1.5rem;
+  margin-top: auto;
+}
+
+.open {
+  display: inline-flex;
+  align-items: center;
+  height: 2.25rem;
+  padding: 0 0.875rem;
+  border-radius: 8px;
+  background: var(--s-btn-bg);
+  color: var(--s-btn-ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: opacity 0.15s ease;
+}
+
+.open:hover {
+  opacity: 0.86;
+}
+
+.open:focus-visible {
+  outline: 2px solid var(--s-focus);
+  outline-offset: 3px;
+}
+
+@media (min-width: 64rem) {
+  .grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .sheet {
+    border-bottom: 0;
+  }
+
+  .sheet + .sheet {
+    border-left: 1px solid #ebebeb;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .open {
+    transition: none;
+  }
+}

@@ -1,17 +1,21 @@
 import type { Metadata } from "next";
-import { SiteNavigation } from "@/components/site-navigation";
-import { PageClosing } from "@/components/page-closing";
-import { CaseStudyIndexList } from "./_components/case-study-index-list";
+import Image from "next/image";
+import Link from "next/link";
+import { ButtonLink, ClosingCta, Frame, PageHero, SiteShell, TwoTone, cx } from "@/components/site-light";
 import { CASE_STUDIES, CASE_STUDY_INDEX_PATH, caseStudyPath } from "./_lib/case-study-index";
+import { lightCaseStudy } from "./_light/registry";
+import type { LightCaseStudy } from "./_light/types";
+import { CaseUi } from "./_light/case-ui";
 import { buildSocialShareMetadata, generatedShareCard } from "@/lib/social-share-metadata";
 import { STATIC_PAGE_DATES } from "@/lib/data/page-dates";
 import { JsonLd } from "@/lib/structured-data/json-ld";
 import { breadcrumbNode, collectionPageNode } from "@/lib/structured-data/page-nodes";
+import styles from "./work.module.css";
 
 const WORK_INDEX_TITLE = "Work: Websites, Apps & AI Systems I've Built";
 
 const WORK_INDEX_DESCRIPTION =
-  "Case studies: the websites, apps and AI systems I designed and built for businesses in Dubai, Abu Dhabi and beyond, and what each one changed.";
+  "Case studies: the websites, apps and AI systems I designed and built for real businesses, and what each one changed.";
 
 export const metadata: Metadata = {
   title: WORK_INDEX_TITLE,
@@ -38,23 +42,101 @@ const workIndexStructuredData = [
   breadcrumbNode(CASE_STUDY_INDEX_PATH, [{ name: "Work", path: CASE_STUDY_INDEX_PATH }]),
 ];
 
-export default function WorkIndexPage() {
+const FEATURED = "diamaria";
+const PAIR = ["sanaa-ouahmane", "timeless-touch-ceramics"];
+const TRIO = ["xma-agency", "convoflow", "corpofino"];
+const SOFTWARE = "company-operating-system";
+
+function studies(slugs: string[]) {
+  return slugs.map(lightCaseStudy).filter((study): study is LightCaseStudy => Boolean(study));
+}
+
+function WorkCard({ study, sizes, large = false }: { study: LightCaseStudy; sizes: string; large?: boolean }) {
   return (
-    <>
+    <Link href={caseStudyPath(study.slug)} className={cx(styles.card, large && styles.cardLarge)}>
+      <div className={styles.cardImage}>
+        <Image src={study.card.src} alt="" width={study.card.width} height={study.card.height} sizes={sizes} />
+      </div>
+      <p className={styles.cardLine}>{study.line}</p>
+      <h2 className={styles.cardTitle}>{study.name}</h2>
+      <p className={styles.cardSoft}>{study.soft}</p>
+    </Link>
+  );
+}
+
+export default function WorkIndexPage() {
+  const featured = lightCaseStudy(FEATURED);
+  const software = lightCaseStudy(SOFTWARE);
+
+  return (
+    <SiteShell>
       <JsonLd nodes={workIndexStructuredData} />
-      <SiteNavigation />
-      <main className="pt-28 md:pt-32">
-        <div className="page-container pb-(--section-space)">
-          <h1 className="max-w-5xl text-display-xl font-medium text-foreground animate-rise-in">
-            Work
-          </h1>
-          <p className="mt-5 max-w-2xl text-balance text-lead text-foreground-soft animate-rise-in [animation-delay:120ms]">
-            Websites, apps and AI systems I designed and built, and what they changed for each business.
-          </p>
-          <CaseStudyIndexList />
+      <PageHero
+        title="Work."
+        soft="Websites and software for real businesses."
+        actions={false}
+      />
+
+      {featured ? (
+        <Frame aria-label={featured.name}>
+          <Link href={caseStudyPath(featured.slug)} className={styles.feature}>
+            <div className={styles.featureImage}>
+              <Image
+                src={featured.card.src}
+                alt=""
+                width={featured.card.width}
+                height={featured.card.height}
+                sizes="(min-width: 64rem) 42rem, 92vw"
+                preload
+              />
+            </div>
+            <div className={styles.featureText}>
+              <p className={styles.featureLine}>{featured.line}</p>
+              <h2 className={styles.featureName}>{featured.name}</h2>
+              <p className={styles.featureSoft}>{featured.soft}</p>
+              <span className={styles.featureCta}>Read the case study</span>
+            </div>
+          </Link>
+        </Frame>
+      ) : null}
+
+      <Frame tone="soft" aria-label="More websites">
+        <div className={styles.pair}>
+          {studies(PAIR).map((study) => (
+            <WorkCard key={study.slug} study={study} large sizes="(min-width: 64rem) 34rem, 92vw" />
+          ))}
         </div>
-      </main>
-      <PageClosing />
-    </>
+      </Frame>
+
+      <Frame aria-label="Even more websites">
+        <div className={styles.trio}>
+          {studies(TRIO).map((study, index) => (
+            <WorkCard
+              key={study.slug}
+              study={study}
+              large={index === 0}
+              sizes={index === 0 ? "(min-width: 64rem) 38rem, 92vw" : "(min-width: 64rem) 26rem, (min-width: 40rem) 45vw, 92vw"}
+            />
+          ))}
+        </div>
+      </Frame>
+
+      {software ? (
+        <Frame tone="dark" aria-labelledby="software-title">
+          <div className={styles.software}>
+            <div className={styles.softwareText}>
+              <TwoTone id="software-title" soft="A company operating system with AI agents.">
+                Software, too.
+              </TwoTone>
+              <p className={styles.softwareBody}>{software.soft}</p>
+              <ButtonLink href={caseStudyPath(software.slug)}>Read the case study</ButtonLink>
+            </div>
+            {software.heroUi ? <CaseUi name={software.heroUi} className={styles.softwareUi} /> : null}
+          </div>
+        </Frame>
+      ) : null}
+
+      <ClosingCta title="Your business could be next." />
+    </SiteShell>
   );
 }

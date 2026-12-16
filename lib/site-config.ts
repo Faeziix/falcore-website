@@ -14,16 +14,15 @@ export const BUSINESS_LOCATION = {
 } as const;
 
 export const SERVED_MARKETS = [
-  { name: "United Arab Emirates", code: "AE" },
   { name: "United States", code: "US" },
 ] as const;
 
-export const HOMEPAGE_TITLE = "Falcore | Web Design, Custom Apps & AI in the UAE & US";
+export const HOMEPAGE_TITLE = "Falcore | Web Design, Custom Apps & AI for US Businesses";
 
 export const SITE_DESCRIPTION =
-  "I build websites, custom web apps, business automations and AI systems for businesses in the UAE and US. Based in Dubai. Book a consultation call.";
+  "I build websites, custom web apps, business automations and AI systems for US businesses. Book a consultation call.";
 
-export const SERVED_MARKETS_SENTENCE = "Based in Dubai, working with clients in the UAE and US.";
+export const SERVED_MARKETS_SENTENCE = "Works with US businesses on US hours. Based in Dubai.";
 
 export const SOCIAL_PROFILES = {
   linkedInCompany: "https://www.linkedin.com/company/falcoretech",

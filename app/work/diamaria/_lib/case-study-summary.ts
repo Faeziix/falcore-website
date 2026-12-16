@@ -2,11 +2,11 @@ import type { CaseStudySummary } from "@/app/work/_lib/case-study-types";
 
 export const diaMariaCaseStudySummary: CaseStudySummary = {
   slug: "diamaria",
-  clientName: "DiaMaria",
-  seoTitle: "DiaMaria: Jewellery Website Redesign",
+  clientName: "Dia Maria",
+  seoTitle: "Dia Maria: Jewelry Website Redesign",
   headline:
-    "I redesigned DiaMaria's website and turned one raw studio shoot into a matched set of product images.",
-  summary: "High jewellery house, Dubai",
+    "I redesigned Dia Maria's website and turned one raw studio shoot into a matched set of product images.",
+  summary: "High jewelry house",
   year: "2026",
   services: ["Web design", "Development", "Product imagery"],
   serviceSlugs: ["web-design"],
@@ -14,7 +14,7 @@ export const diaMariaCaseStudySummary: CaseStudySummary = {
   liveUrl: "https://www.diamaria.com",
   coverImage: {
     src: "/work/diamaria/thumbnail-v1.webp",
-    alt: "The DiaMaria website on a laptop and a phone, resting on ivory travertine beside a fold of ivory silk",
+    alt: "The Dia Maria website on a laptop and a phone, resting on ivory travertine beside a fold of ivory silk",
     width: 2752,
     height: 1536,
   },

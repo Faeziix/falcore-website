@@ -1,10 +1,13 @@
 import type { ReactNode } from "react";
+import styles from "./privacy.module.css";
 
-export function PolicySection({ heading, children }: { heading: string; children: ReactNode }) {
+export function PolicySection({ id, heading, children }: { id: string; heading: string; children: ReactNode }) {
   return (
-    <section className="space-y-3">
-      <h2 className="text-xl font-medium text-foreground">{heading}</h2>
-      {children}
+    <section id={id} aria-labelledby={`${id}-heading`} className={styles.section}>
+      <h2 id={`${id}-heading`} className={styles.sectionHeading}>
+        {heading}
+      </h2>
+      <div className={styles.sectionBody}>{children}</div>
     </section>
   );
 }

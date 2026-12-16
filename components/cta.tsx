@@ -46,7 +46,7 @@ export default function Cta() {
             </p>
             <div className="mt-8">
               <MagneticButton href="#" variant="primary">
-                Book a Free Call
+                Book a Call
               </MagneticButton>
             </div>
           </ScrollReveal>

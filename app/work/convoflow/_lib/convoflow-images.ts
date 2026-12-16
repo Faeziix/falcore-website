@@ -20,10 +20,10 @@ export const convoFlowImages = {
     height: 880,
   },
   demoBookingDesktop: {
-    src: "/work/convoflow/demo-booking-card-desktop.webp",
-    alt: "The end of the demo chat on a desktop: the AI asks for a name and phone number, above a card with a name field, a phone field with a +971 country code and a “Call Me Now” button",
+    src: "/work/convoflow/demo-booking-card-desktop-crop.webp",
+    alt: "The end of the demo chat on a desktop: the AI asks for a name and phone number so its caller can ring the visitor, above the details card",
     width: 2280,
-    height: 1030,
+    height: 580,
   },
   demoBookingMobile: {
     src: "/work/convoflow/demo-booking-card-mobile.webp",
@@ -33,7 +33,7 @@ export const convoFlowImages = {
   },
   calculatorProjection: {
     src: "/work/convoflow/calculator-example-projection.webp",
-    alt: "The revenue calculator: four sliders for leads per month, conversion rate, customer value and response time, beside a projection card showing example figures in dirhams",
+    alt: "The revenue calculator: four sliders for leads per month, conversion rate, customer value and response time, beside a projection card showing example figures",
     width: 2880,
     height: 1500,
   },
@@ -54,7 +54,7 @@ export const convoFlowMobileImages = {
   },
   calculatorProjection: {
     src: "/work/convoflow/calculator-example-projection-mobile.webp",
-    alt: "The calculator's projection on a phone: an example monthly and yearly figure in dirhams, leads recovered, time saved and a revenue comparison",
+    alt: "The calculator's projection on a phone: an example monthly and yearly figure, leads recovered, time saved and a revenue comparison",
     width: 828,
     height: 1500,
   },

@@ -46,7 +46,7 @@ export function HeroSection() {
             </div>
 
             <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
-              Based in Dubai, working with businesses in the UAE and US. You
+              Working with US businesses on US hours. You
               talk directly to the person who builds it.
             </p>
           </div>

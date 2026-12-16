@@ -116,6 +116,7 @@ export function SiteNavigation({ surface = "transparentAtTop" }: { surface?: Nav
       <header
         ref={headerRef}
         {...headerPointerHandlers}
+        data-legacy-theme
         className="fixed inset-x-0 top-0 z-50"
       >
         <div

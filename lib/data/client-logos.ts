@@ -23,6 +23,6 @@ export const CLIENT_LOGOS: ClientLogo[] = [
   { slug: "roote-bloom", name: "Rooté Bloom", src: "/client-logos/on-dark/roote-bloom.png", width: 800, height: 369 },
   { slug: "dxtreme", name: "DXtreme", src: "/client-logos/on-dark/dxtreme.png", width: 800, height: 208 },
   { slug: "4matic-car-rental", name: "4Matic Car Rental", src: "/client-logos/on-dark/4matic-car-rental.png", width: 735, height: 220 },
-  { slug: "mega-care", name: "Mega Care", src: "/client-logos/on-dark/mega-care.png", width: 800, height: 717 },
+  { slug: "mega-care", name: "Mega Care", src: "/client-logos/on-dark/mega-care.png", width: 621, height: 375 },
   { slug: "wyzrent", name: "WYZ Rent", src: "/client-logos/on-dark/wyzrent.png", width: 349, height: 54 },
 ];

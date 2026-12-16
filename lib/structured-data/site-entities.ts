@@ -14,10 +14,10 @@ import { SERVICES } from "@/lib/data/services";
 import { FOUNDER_ID, ORGANIZATION_ID, WEBSITE_ID, serviceId } from "./entity-ids";
 
 const SITE_DESCRIPTION =
-  "Falcore builds websites, custom web applications, business automations and AI systems for businesses in the UAE and US.";
+  "Falcore builds websites, custom web applications, business automations and AI systems for US businesses.";
 
 const FOUNDER_DESCRIPTION =
-  "Full-stack developer and AI automation engineer based in Dubai. Builds websites, custom web applications, business automations and AI agents for businesses in the UAE and US.";
+  "Full-stack developer and AI automation engineer based in Dubai. Builds websites, custom web applications, business automations and AI agents for US businesses.";
 
 const AREAS_OF_EXPERTISE = [
   "Web design",

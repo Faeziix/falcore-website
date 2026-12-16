@@ -1,0 +1,237 @@
+.root {
+  --gutter: 0px;
+  container: stage / inline-size;
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  font-family: inherit;
+  font-feature-settings: "cv05" 1;
+  color: #17181a;
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+  padding: var(--gutter);
+}
+
+.orbitWrap {
+  display: grid;
+  place-items: center;
+}
+
+.orbit {
+  --r1: 22;
+  --r2: 40;
+  position: relative;
+  container-type: size;
+  width: min(100%, 26rem);
+  aspect-ratio: 1;
+}
+
+.ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: 1px solid #e4e4e9;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.ringOne {
+  width: calc(var(--r1) * 2%);
+  height: calc(var(--r1) * 2%);
+  background: #f6f6f9;
+}
+
+.ringTwo {
+  width: calc(var(--r2) * 2%);
+  height: calc(var(--r2) * 2%);
+  background: #fbfbfc;
+}
+
+.ringOuter {
+  width: 98%;
+  height: 98%;
+  border-style: dashed;
+  border-color: #e9e9ee;
+}
+
+.carrier {
+  position: absolute;
+  inset: 0;
+  animation: spin 110s linear infinite;
+  animation-play-state: paused;
+}
+
+.carrierReverse {
+  animation-direction: reverse;
+  animation-duration: 140s;
+}
+
+.active .carrier,
+.active .upright,
+.active .spark {
+  animation-play-state: running;
+}
+
+.slot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(calc(var(--a) * 1deg))
+    translateX(calc(var(--r) * 1cqw)) rotate(calc(var(--a) * -1deg));
+}
+
+.upright {
+  display: block;
+  animation: spin 110s linear infinite reverse;
+  animation-play-state: paused;
+}
+
+.carrierReverse .upright {
+  animation-direction: normal;
+  animation-duration: 140s;
+}
+
+.tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  padding: 0.25rem 0.8rem 0.25rem 0.3rem;
+  background: #fff;
+  border: 1px solid #e0e0e6;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+}
+
+.toolIcon {
+  display: grid;
+  place-items: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: 50%;
+  background: #f3f3f6;
+  color: #17181a;
+}
+
+.green {
+  background: #e7f6ec;
+  color: #17703a;
+}
+
+.amber {
+  background: #fdf3dc;
+  color: #7d5200;
+}
+
+.blue {
+  background: #e8efff;
+  color: #2549b0;
+}
+
+.violet {
+  background: #f0ebff;
+  color: #5f3bb5;
+}
+
+.spark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin: -0.225rem 0 0 -0.225rem;
+  border-radius: 50%;
+  background: #8e9cf5;
+  transform: rotate(calc(var(--a) * 1deg)) translateX(calc(var(--r) * 1cqw));
+}
+
+.core {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 19%;
+  height: 19%;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid #e0e0e6;
+  box-shadow: 0 8px 18px -10px rgba(23, 24, 26, 0.35);
+  transform: translate(-50%, -50%);
+}
+
+.coreWord {
+  color: #17181a;
+  font-family: var(--cx-font), var(--cx-text), system-ui, sans-serif;
+  font-size: clamp(0.75rem, 3.1cqw, 0.8125rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+
+.toolTag {
+  padding: 0.2rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.legend {
+  display: none;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #e4e4e9;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+@container stage (max-width: 33.99rem) {
+  .tool {
+    padding: 0.25rem;
+  }
+
+  .toolLabel,
+  .toolTag {
+    display: none;
+  }
+
+  .legend {
+    display: none;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carrier,
+  .upright,
+  .spark {
+    animation: none;
+  }
+}

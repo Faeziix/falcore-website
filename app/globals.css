@@ -211,24 +211,37 @@
   html {
     position: relative;
     scroll-behavior: smooth;
-    background: var(--background);
+    background: #ffffff;
     overflow-x: clip;
   }
 
   body {
     overflow-x: clip;
+    background: #ffffff;
+    color: #17181a;
+    font-family: var(--cx-text), system-ui, sans-serif;
+    text-rendering: optimizeLegibility;
+  }
+
+  html:has(body [data-legacy-theme]) {
+    background: var(--background);
+  }
+
+  body:has([data-legacy-theme]) {
     background: var(--background);
     color: var(--foreground);
     font-family: var(--font-sans);
     font-feature-settings: "ss01", "cv11";
-    text-rendering: optimizeLegibility;
+  }
+
+  body:has([data-legacy-theme]) :is(h1, h2, h3, h4) {
+    font-family: var(--font-display);
   }
 
   h1,
   h2,
   h3,
   h4 {
-    font-family: var(--font-display);
     text-wrap: balance;
   }
 
@@ -237,11 +250,20 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--ring);
+    outline: 2px solid #4f5bd5;
     outline-offset: 3px;
   }
 
+  body:has([data-legacy-theme]) :focus-visible {
+    outline-color: var(--ring);
+  }
+
   ::selection {
+    background: #dfe4fd;
+    color: #17181a;
+  }
+
+  body:has([data-legacy-theme]) ::selection {
     background: var(--primary);
     color: var(--primary-foreground);
   }

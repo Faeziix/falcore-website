@@ -34,7 +34,7 @@ export const treatmentPagePhoneFrame: CaseStudyImage = {
 
 export const priceMenuFrame: CaseStudyImage = {
   src: `${CORPOFINO_IMAGE_ROOT}/price-list-menu-slimming-en-desktop-band.webp`,
-  alt: "The price list set like a printed spa menu: under the Slimming heading, treatments sit in two columns, each name joined to its “From” price in AED by a dotted leader, with a bar of department colour dots along the top.",
+  alt: "The price list set like a printed spa menu: under the Slimming heading, treatments sit in two columns, each name joined to its “From” price by a dotted leader, with a bar of department color dots along the top.",
   width: 2880,
   height: 1652,
 };

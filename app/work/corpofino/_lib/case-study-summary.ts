@@ -5,13 +5,12 @@ export const corpofinoCaseStudySummary: CaseStudySummary = {
   clientName: "Corpofino",
   seoTitle: "Corpofino: Bilingual Spa Website, English & Arabic",
   headline:
-    "The spa’s own spreadsheets and documents became a site with 138 treatment pages, in English and Arabic.",
-  summary: "Women’s spa and slimming lounge, Abu Dhabi",
+    "The spa’s own spreadsheets and documents became a bilingual website, with a page for every treatment in English and Arabic.",
+  summary: "Women’s spa and slimming lounge",
   year: "2026",
   services: ["Web design", "Development", "Content migration", "Image art direction"],
   serviceSlugs: ["web-design"],
   dates: { publishedOn: "2026-10-19", updatedOn: "2026-10-19" },
-  liveUrl: "https://corpofino-web.vercel.app/en",
   coverImage: {
     src: "/work/corpofino/thumbnail-v1.webp",
     alt: "The Corpofino website on a laptop and a phone, on a folded linen spa towel with pale stones and a copper dish",

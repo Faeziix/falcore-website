@@ -30,7 +30,7 @@ export const projectTimelineImage: CaseStudyImage = {
 
 export const projectGanttImage: CaseStudyImage = {
   src: "/work/company-os/v2/project-gantt.webp",
-  alt: "The same project as a Gantt chart: a table of tasks with start dates, due dates and the tasks blocking them, beside bars coloured by section with dependency lines.",
+  alt: "The same project as a Gantt chart: a table of tasks with start dates, due dates and the tasks blocking them, beside bars colored by section with dependency lines.",
   ...FULL_CAPTURE_SIZE,
 };
 
@@ -139,7 +139,7 @@ export const projectTimelinePhoneImage: CaseStudyImage = {
 
 export const projectGanttPhoneImage: CaseStudyImage = {
   src: "/work/company-operating-system/project-gantt-phone.webp",
-  alt: "The same project as a Gantt chart: start and due dates, the task blocking each one, and coloured bars joined by dependency lines.",
+  alt: "The same project as a Gantt chart: start and due dates, the task blocking each one, and colored bars joined by dependency lines.",
   ...PHONE_PROJECT_CROP_SIZE,
 };
 

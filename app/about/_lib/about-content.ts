@@ -3,17 +3,17 @@ export const ABOUT_PATH = "/about";
 export const ABOUT_TITLE = "Faez Ansari, Developer & AI Automation Engineer";
 
 export const ABOUT_DESCRIPTION =
-  "Faez Ansari is a full-stack developer and AI automation engineer in Dubai, building websites, apps and automations for businesses in the UAE and US.";
+  "Faez Ansari is a full-stack developer and AI automation engineer building websites, custom apps, automations and AI systems for US businesses. You talk directly to the person who builds it.";
 
 export const ABOUT_LEAD =
-  "I build websites, custom apps and AI automations for businesses in the UAE and US.";
+  "Websites, custom apps, automations and AI enablement for US businesses. Works US hours, ET to PT.";
 
 export type AboutFactIconName = "location" | "experience" | "craft";
 
 export type AboutFact = { icon: AboutFactIconName; label: string };
 
 export const ABOUT_FACTS: AboutFact[] = [
-  { icon: "location", label: "Based in Dubai" },
+  { icon: "location", label: "Based in Dubai, works US hours" },
   { icon: "experience", label: "6 years building for agencies and clients" },
   { icon: "craft", label: "Full-stack developer and AI automation engineer" },
 ];
@@ -25,8 +25,8 @@ export type WorkingPrinciple = { icon: WorkingPrincipleIconName; title: string; 
 export const WORKING_PRINCIPLES: WorkingPrinciple[] = [
   {
     icon: "directContact",
-    title: "You talk to the person building it",
-    description: "No account managers. The person on the call writes the code.",
+    title: "Your process, mapped first",
+    description: "Every department’s workflow written down before anything is built.",
   },
   {
     icon: "writtenPlan",

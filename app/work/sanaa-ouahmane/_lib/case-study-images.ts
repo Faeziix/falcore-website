@@ -29,13 +29,13 @@ export const portraitsAsShot: CaseStudyImage[] = [
   ),
   sanaaOuahmaneImage(
     "portrait-armchair-crimson-suit.jpg",
-    "Sanaa Ouahmane in a crimson trouser suit, seated in a white armchair against a pale grey studio wall.",
+    "Sanaa Ouahmane in a crimson trouser suit, seated in a white armchair against a pale gray studio wall.",
     1023,
     1537
   ),
   sanaaOuahmaneImage(
     "portrait-stool-grey-check-suit.jpg",
-    "Sanaa Ouahmane in a grey check suit and white blouse, seated on a stool against a light grey studio wall.",
+    "Sanaa Ouahmane in a gray check suit and white blouse, seated on a stool against a light gray studio wall.",
     1023,
     1537
   ),

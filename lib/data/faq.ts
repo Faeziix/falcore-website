@@ -7,7 +7,7 @@ export const FAQ_ITEMS: FrequentlyAskedQuestion[] = [
   {
     question: "What types of businesses do you work with?",
     answer:
-      "Small and growing businesses in any industry, from spas and jewellers to agencies and logistics companies. If manual work is slowing your team down, I can probably help.",
+      "Small and growing businesses in any industry, from spas and jewelers to agencies and logistics companies. If manual work is slowing your team down, I can probably help.",
   },
   {
     question: "How long does a typical project take?",

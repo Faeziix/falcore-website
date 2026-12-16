@@ -23,7 +23,7 @@ export const mediaHomePhone: CaseStudyImage = {
 
 export const filmsByProductDesktop: CaseStudyImage = {
   src: xmaAgencyImagePath("media-home-desktop-1640.jpg"),
-  alt: "The section “The work, by what you sell”: filter pills for fragrance, jewellery, skincare, food, filmed and CGI above a row of ad films",
+  alt: "The section “The work, by what you sell”: filter pills for fragrance, jewelry, skincare, food, filmed and CGI above a row of ad films",
   ...DESKTOP_CAPTURE_SIZE,
 };
 
@@ -35,7 +35,7 @@ export const marketPageDesktop: CaseStudyImage = {
 
 export const filmsByProductPhone: CaseStudyImage = {
   src: xmaAgencyImagePath("media-films-by-product-mobile.jpg"),
-  alt: "The section “The work, by what you sell” on a phone: filter pills for fragrance, jewellery and more above the first ad film",
+  alt: "The section “The work, by what you sell” on a phone: filter pills for fragrance, jewelry and more above the first ad film",
   width: PHONE_CAPTURE_SIZE.width,
   height: 1735,
 };

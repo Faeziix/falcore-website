@@ -6,7 +6,7 @@ export const convoFlowCaseStudySummary: CaseStudySummary = {
   seoTitle: "ConvoFlow: Lead Generation Website & CRM Forms",
   headline:
     "A website that shows cold ad traffic what ConvoFlow does, lets visitors try it, and sends every form straight to the client's CRM.",
-  summary: "AI lead follow-up service, Dubai",
+  summary: "AI lead follow-up service",
   year: "2025–26",
   services: ["Web design", "Development", "Lead capture"],
   serviceSlugs: ["web-design", "systems-automations"],

@@ -5,8 +5,8 @@ export const companyOperatingSystemCaseStudySummary: CaseStudySummary = {
   clientName: "A company operating system",
   seoTitle: "Company Operating System with AI Agents",
   headline:
-    "One login where a Dubai agency's team gets sourced answers about any client, runs every project and has AI do the work they approve.",
-  summary: "A Dubai creative and growth agency",
+    "One login where a creative agency's team gets sourced answers about any client, runs every project and has AI do the work they approve.",
+  summary: "A creative and growth agency",
   year: "2026",
   services: ["Product design", "Development", "AI agents"],
   serviceSlugs: ["custom-web-applications", "ai-enablement", "systems-automations"],

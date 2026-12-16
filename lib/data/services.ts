@@ -51,8 +51,8 @@ const SERVICE_ENTRIES: ServiceEntry[] = [
     slug: "ai-enablement",
     title: "AI Enablement",
     description:
-      "AI that answers, sorts and drafts inside the tools your team already uses.",
-    lead: "AI that does real work in your business. It reads your records, drafts the next step and waits for your OK before anything goes out.",
+      "I map how every department works, then rebuild those workflows with AI.",
+    lead: "I map how each department really works, then rebuild those workflows with AI. Your team keeps the judgment calls.",
     sceneLabel:
       "An AI agent working through a task: it reads your records, drafts 14 renewal quotes, waits for your approval before emailing, then books the calls",
     inclusions: [
@@ -77,18 +77,18 @@ const SERVICE_ENTRIES: ServiceEntry[] = [
       {
         title: "Meetings filed to the right client",
         description:
-          "It filed 34 of 43 test meetings with none wrong, and asks when unsure.",
+          "Each call lands under the right client, and the AI asks when it isn’t sure.",
       },
       {
         title: "An assistant that acts with your approval",
         description:
-          "Over 140 actions across the business, each one waiting for your approval.",
+          "It drafts, books and updates records, and each action waits for your OK.",
         caseStudySlug: "company-operating-system",
       },
       {
-        title: "A product catalogue read by AI",
+        title: "A product catalog read by AI",
         description:
-          "AI read a ceramics catalogue and proposed 69 tiles. I checked them before launch.",
+          "AI read a ceramics maker’s PDF catalogs and drafted the product pages for review.",
         caseStudySlug: "timeless-touch-ceramics",
       },
     ],
@@ -111,12 +111,12 @@ const SERVICE_ENTRIES: ServiceEntry[] = [
       {
         question: "Where do we start?",
         answer:
-          "With one repetitive job that eats your team’s time. We pick it together on the call, and a written plan sets out the scope, timeline and cost before any work starts.",
+          "With a map of how each department works today. We pick the first workflows together, and a written plan sets out the scope, timeline and cost before any work starts.",
       },
     ],
-    metaTitle: "AI Agents & AI Automation for Businesses",
+    metaTitle: "AI Enablement & AI Automation for Businesses",
     metaDescription:
-      "AI agents that do real work inside your business: answers with sources, tasks written from meetings and drafts you approve. For businesses in the UAE and US.",
+      "AI enablement for US businesses: every department’s processes mapped, then rebuilt with AI inside the tools your team already uses, with people approving what goes out.",
     dates: { publishedOn: "2026-04-04", updatedOn: "2026-10-22" },
   },
   {
@@ -126,7 +126,7 @@ const SERVICE_ENTRIES: ServiceEntry[] = [
       "Your tools connected, so information moves on its own instead of by copy and paste.",
     lead: "Your tools connected, so leads, bookings and follow-ups move on their own. Your team stops copying data between apps.",
     sceneLabel:
-      "A new enquiry filling in a form, getting scored, then flowing on its own into the CRM, the calendar and a welcome email",
+      "A new inquiry filling in a form, getting scored, then flowing on its own into the CRM, the calendar and a welcome email",
     inclusions: [
       { label: "A CRM set up around how you sell", icon: "crmRecord" },
       { label: "Workflows that run across your tools", icon: "toolLoop" },
@@ -154,13 +154,13 @@ const SERVICE_ENTRIES: ServiceEntry[] = [
       {
         title: "Every form feeds the CRM",
         description:
-          "The popup, contact form and demo send every enquiry straight to the CRM.",
+          "The popup, contact form and demo send every inquiry straight to the CRM.",
         caseStudySlug: "convoflow",
       },
       {
         title: "Bookings, calls and WhatsApp in one place",
         description:
-          "CRM, phone menu and WhatsApp for a Dubai baggage company, in three weeks.",
+          "Bookings, phone calls and WhatsApp chats land in one CRM, so nothing gets missed.",
       },
     ],
     faqs: [
@@ -187,21 +187,21 @@ const SERVICE_ENTRIES: ServiceEntry[] = [
     ],
     metaTitle: "Business Automation, CRM & WhatsApp Integration",
     metaDescription:
-      "Connect your CRM, calendar, WhatsApp and inbox so leads, bookings and follow-ups move on their own. Workflow automation for businesses in the UAE and US.",
+      "Connect your CRM, calendar, WhatsApp and inbox so leads, bookings and follow-ups move on their own. Workflow automation for US businesses.",
     dates: { publishedOn: "2026-04-04", updatedOn: "2026-10-22" },
   },
   {
     slug: "web-design",
     title: "Web Design",
     description:
-      "Websites designed around your brand and your customers, built to turn visits into enquiries.",
-    lead: "A site designed around your brand and your customers, built to turn visits into enquiries. You can edit every page yourself.",
+      "Websites designed around your brand and your customers, built to turn visits into inquiries.",
+    lead: "A site designed around your brand and your customers, built to turn visits into inquiries. You can edit every page yourself.",
     sceneLabel:
-      "A website being designed: layout guides, a headline typing in, a typeface and colour being chosen, then the site going live",
+      "A website being designed: layout guides, a headline typing in, a typeface and color being chosen, then the site going live",
     inclusions: [
       { label: "A design made for your brand", icon: "brandedInterface" },
       { label: "Built for phones first", icon: "responsiveScreens" },
-      { label: "Pages structured to win enquiries", icon: "conversionPage" },
+      { label: "Pages structured to win inquiries", icon: "conversionPage" },
       { label: "Your identity carried through every page", icon: "brandMark" },
       { label: "First designs within days of the call", icon: "stopwatch" },
     ],
@@ -209,7 +209,7 @@ const SERVICE_ENTRIES: ServiceEntry[] = [
       {
         title: "A spa’s spreadsheets became a website",
         description:
-          "138 treatment pages in English and Arabic, built from the spa’s spreadsheets.",
+          "Every treatment, price and booking path online, from the spa’s own spreadsheets.",
         caseStudySlug: "corpofino",
       },
       {
@@ -219,7 +219,7 @@ const SERVICE_ENTRIES: ServiceEntry[] = [
         caseStudySlug: "sanaa-ouahmane",
       },
       {
-        title: "A jewellery site with matched product images",
+        title: "A jewelry site with matched product images",
         description:
           "A redesign, plus one raw photo shoot turned into matching product images.",
         caseStudySlug: "diamaria",
@@ -248,9 +248,9 @@ const SERVICE_ENTRIES: ServiceEntry[] = [
       },
     ],
     showsWebsiteShowcase: true,
-    metaTitle: "Custom Web Design for UAE & US Businesses",
+    metaTitle: "Custom Web Design for US Businesses",
     metaDescription:
-      "Custom web design for businesses in the UAE and US: brand-led, mobile-first sites built to turn visits into enquiries, which you can edit yourself.",
+      "Custom web design for US businesses: brand-led, mobile-first sites built to turn visits into inquiries, which you can edit yourself.",
     dates: { publishedOn: "2026-04-04", updatedOn: "2026-10-22" },
   },
   {
@@ -272,18 +272,18 @@ const SERVICE_ENTRIES: ServiceEntry[] = [
       {
         title: "One system instead of a dozen tools",
         description:
-          "215 screens for projects, meetings, sales and a client portal.",
+          "Projects, meetings, sales and a client portal in one login for the whole team.",
         caseStudySlug: "company-operating-system",
       },
       {
         title: "A membership platform that cut software costs",
         description:
-          "Courses, events and payments for a coaching company, cutting its platform bill by about 70%.",
+          "Courses, events and payments for a coaching company, in one platform it owns.",
       },
       {
-        title: "An online showroom of 345 surfaces",
+        title: "An online showroom the team runs itself",
         description:
-          "PDF catalogues became a filterable showroom with its own built-in editor.",
+          "PDF catalogs became a filterable showroom with its own built-in editor.",
         caseStudySlug: "timeless-touch-ceramics",
       },
     ],

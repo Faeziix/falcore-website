@@ -55,28 +55,28 @@ export const OPERATION_SCENARIOS: OperationScenario[] = [
     steps: [
       {
         nodeId: "website",
-        time: "09:41:07",
+        time: "9:41 AM",
         message: "New enquiry from the website form",
       },
       {
         nodeId: "crm",
-        time: "09:41:08",
+        time: "9:41 AM",
         message: "Saved to the CRM and tagged “kitchen remodel”",
       },
       {
         nodeId: "assistant",
-        time: "09:41:21",
+        time: "9:41 AM",
         message: "AI assistant drafts a reply using your price list",
       },
       {
         nodeId: "whatsapp",
-        time: "09:41:45",
+        time: "9:41 AM",
         message: "WhatsApp reply sent, 38 seconds after the enquiry",
       },
       {
         nodeId: "calendar",
-        time: "09:47:12",
-        message: "Site visit booked for Thursday at 10:00",
+        time: "9:47 AM",
+        message: "Site visit booked for Thursday at 10:00 AM",
       },
     ],
   },
@@ -86,28 +86,28 @@ export const OPERATION_SCENARIOS: OperationScenario[] = [
     steps: [
       {
         nodeId: "phone",
-        time: "21:14:02",
+        time: "9:14 PM",
         message: "Call comes in after you have closed",
       },
       {
         nodeId: "assistant",
-        time: "21:14:09",
+        time: "9:14 PM",
         message: "AI assistant answers and takes down the details",
       },
       {
         nodeId: "crm",
-        time: "21:16:31",
+        time: "9:16 PM",
         message: "Call summary and a follow-up task added to the CRM",
       },
       {
         nodeId: "whatsapp",
-        time: "21:16:33",
+        time: "9:16 PM",
         message: "Caller gets a WhatsApp with your booking link",
       },
       {
         nodeId: "calendar",
-        time: "21:20:47",
-        message: "They book the first slot tomorrow, 8:30 am",
+        time: "9:20 PM",
+        message: "They book the first slot tomorrow, 8:30 AM",
       },
     ],
   },
@@ -117,27 +117,27 @@ export const OPERATION_SCENARIOS: OperationScenario[] = [
     steps: [
       {
         nodeId: "invoices",
-        time: "10:00:00",
+        time: "10:00 AM",
         message: "Invoice #1042 is now 7 days overdue",
       },
       {
         nodeId: "crm",
-        time: "10:00:01",
+        time: "10:00 AM",
         message: "CRM checks the account: good history, first late payment",
       },
       {
         nodeId: "assistant",
-        time: "10:00:04",
+        time: "10:00 AM",
         message: "AI assistant writes a friendly reminder in your tone",
       },
       {
         nodeId: "whatsapp",
-        time: "10:00:05",
+        time: "10:00 AM",
         message: "Reminder sent on WhatsApp with a payment link",
       },
       {
         nodeId: "crm",
-        time: "14:32:18",
+        time: "2:32 PM",
         message: "Paid. The CRM and your books update themselves",
       },
     ],

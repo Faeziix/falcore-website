@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { SiteNavigation } from "@/components/site-navigation";
-import { PageClosing } from "@/components/page-closing";
-import { textLinkVariants } from "@/components/ui/text-link";
+import { ClosingCta, Frame, SiteShell, siteStyles } from "@/components/site-light";
 import { buildSocialShareMetadata, generatedShareCard } from "@/lib/social-share-metadata";
 import { JsonLd } from "@/lib/structured-data/json-ld";
 import { BLOG_SHARE_CARD_ALT } from "../_lib/blog-content";
@@ -11,6 +9,8 @@ import { BLOG_INDEX_PATH, blogPostPath, findPublishedBlogPost, publishedBlogPost
 import { blogPostStructuredDataNodes } from "../_lib/blog-structured-data";
 import { PostByline } from "../_components/post-byline";
 import { PostRelatedLinks } from "../_components/post-related-links";
+import styles from "../_components/blog.module.css";
+import proseStyles from "../_components/prose.module.css";
 
 type BlogPostRouteProps = {
   params: Promise<{ slug: string }>;
@@ -52,29 +52,29 @@ export default async function BlogPostRoute({ params }: BlogPostRouteProps) {
   return (
     <>
       <JsonLd nodes={blogPostStructuredDataNodes(post)} />
-      <SiteNavigation />
-      <main className="pt-28 md:pt-32">
-        <article className="page-container pb-(--section-space)">
-          <div className="mx-auto max-w-3xl">
-            <Link
-              href={BLOG_INDEX_PATH}
-              className={textLinkVariants({ tone: "muted", size: "sm", underline: "hover", className: "animate-rise-in" })}
-            >
-              All posts
+      <SiteShell>
+        <Frame as="article" flush aria-labelledby="post-title">
+          <header className={styles.postHead}>
+            <Link href={BLOG_INDEX_PATH} className={siteStyles.crumb}>
+              Blog
             </Link>
-            <h1 className="mt-6 text-balance text-display-lg font-medium text-foreground">{post.title}</h1>
-            <p className="mt-6 text-balance text-lead text-foreground-soft">{post.description}</p>
-            <div className="mt-8 border-t border-border pt-5">
+            <h1 id="post-title" className={styles.postTitle}>
+              {post.title}
+            </h1>
+            <p className={styles.postLead}>{post.description}</p>
+            <div className={styles.postByline}>
               <PostByline dates={post.dates} />
             </div>
-            <div className="mt-6">
+          </header>
+          <div className={styles.postBody}>
+            <div className={proseStyles.prose}>
               <PostContent />
             </div>
             <PostRelatedLinks post={post} />
           </div>
-        </article>
-      </main>
-      <PageClosing />
+        </Frame>
+        <ClosingCta />
+      </SiteShell>
     </>
   );
 }

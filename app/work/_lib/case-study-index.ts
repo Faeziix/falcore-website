@@ -10,13 +10,13 @@ import type { CaseStudySummary } from "./case-study-types";
 export const CASE_STUDY_INDEX_PATH = "/work";
 
 export const CASE_STUDIES: CaseStudySummary[] = [
-  companyOperatingSystemCaseStudySummary,
   diaMariaCaseStudySummary,
+  sanaaOuahmaneCaseStudySummary,
+  timelessTouchCeramicsCaseStudySummary,
   xmaAgencyCaseStudySummary,
   convoFlowCaseStudySummary,
-  timelessTouchCeramicsCaseStudySummary,
-  sanaaOuahmaneCaseStudySummary,
   corpofinoCaseStudySummary,
+  companyOperatingSystemCaseStudySummary,
 ];
 
 export function caseStudyPath(slug: string) {

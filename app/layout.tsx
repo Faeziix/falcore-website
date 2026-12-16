@@ -1,6 +1,6 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
-import { Instrument_Sans, Oxanium, Source_Code_Pro } from "next/font/google";
+import { Instrument_Sans, Inter, Inter_Tight, Oxanium, Source_Code_Pro } from "next/font/google";
 import "./globals.css";
 import { buildSocialShareMetadata, generatedShareCard } from "@/lib/social-share-metadata";
 import {
@@ -13,6 +13,18 @@ import {
 } from "@/lib/site-config";
 import { JsonLd } from "@/lib/structured-data/json-ld";
 import { founderNode, organizationNode } from "@/lib/structured-data/site-entities";
+
+const interTight = Inter_Tight({
+  variable: "--cx-font",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const inter = Inter({
+  variable: "--cx-text",
+  subsets: ["latin"],
+  display: "swap",
+});
 
 const oxanium = Oxanium({
   variable: "--font-oxanium",
@@ -70,7 +82,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${oxanium.variable} ${instrumentSans.variable} ${sourceCodePro.variable} dark antialiased`}
+      className={`${interTight.variable} ${inter.variable} ${oxanium.variable} ${instrumentSans.variable} ${sourceCodePro.variable} antialiased`}
     >
       <head>
         <JsonLd nodes={[organizationNode, founderNode]} />

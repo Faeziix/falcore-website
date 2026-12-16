@@ -25,7 +25,7 @@ export const eliteNeroSlabImage: CaseStudyImage = {
 
 export const eliteNeroCataloguePageImage: CaseStudyImage = {
   src: `${IMAGE_DIRECTORY}/catalogue-page-elite-nero.webp`,
-  alt: "A page from the client’s porcelain tile catalogue PDF: Elite Nero, code 105 at 60x120 cm glossy and code 6078 at 60x60 cm matt.",
+  alt: "A page from the client’s porcelain tile catalog PDF: Elite Nero, code 105 at 60x120 cm glossy and code 6078 at 60x60 cm matt.",
   width: 2880,
   height: 2058,
 };
@@ -46,14 +46,14 @@ export const eliteNeroProductPhoneImage: CaseStudyImage = {
 
 export const productListingImage: CaseStudyImage = {
   src: `${IMAGE_DIRECTORY}/products-desktop-0.jpg`,
-  alt: "The products page showing 345 products, a catalogue filter with a count beside each option, a sort menu and room-scene product cards.",
+  alt: "The products page showing 345 products, a catalog filter with a count beside each option, a sort menu and room-scene product cards.",
   width: 2880,
   height: 1800,
 };
 
 export const productListingPhoneImage: CaseStudyImage = {
   src: `${IMAGE_DIRECTORY}/products-filters-sheet-phone.jpg`,
-  alt: "The filters sheet on a phone: eleven catalogues, each with a count of its products beside it, above the closed Product Type, Design Style and Finish filters.",
+  alt: "The filters sheet on a phone: eleven catalogs, each with a count of its products beside it, above the closed Product Type, Design Style and Finish filters.",
   width: 828,
   height: 1240,
 };

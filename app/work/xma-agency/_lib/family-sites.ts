@@ -23,7 +23,7 @@ export const FAMILY_SITES: FamilySite[] = [
   {
     id: "group",
     name: "XMA",
-    job: "Growth solutions, Dubai",
+    job: "Growth solutions",
     address: "xma.ae",
     ...familySiteCaptures.xma,
   },
