@@ -11,6 +11,7 @@ import { Chevron, MegaNav, isCurrentPath } from "./site-mega-nav";
 import type { NavItem, NavMenu } from "./site-nav-data";
 import styles from "./site.module.css";
 import nav from "./site-nav.module.css";
+import { Wordmark } from "./wordmark";
 
 type SiteHeaderBarProps = {
   items: NavItem[];
@@ -190,7 +191,7 @@ export function SiteHeaderBar({ items, homeHref, bookingUrl, emailHref, mark }: 
       <div ref={innerRef} className={styles.headerInner}>
         <Link href={homeHref} className={styles.brand} aria-label="Falcore home" onClick={close}>
           {mark ? <span className={styles.brandMark}>{mark}</span> : null}
-          falcore
+          <Wordmark height={19} />
         </Link>
         <MegaNav items={items} pathname={pathname} bookingUrl={bookingUrl} containerRef={innerRef} />
         <div className={styles.headerActions}>

@@ -2,6 +2,7 @@ import { FalconMark } from "./falcon-mark";
 import Link from "next/link";
 import styles from "./site.module.css";
 import { CONTACT_LINKS, companyLinks, isExternalHref, serviceLinks, type SiteLink } from "./site-links";
+import { Wordmark } from "./wordmark";
 
 function FooterLink({ link }: { link: SiteLink }) {
   if (isExternalHref(link.href)) return <a href={link.href}>{link.label}</a>;
@@ -33,7 +34,7 @@ export function SiteFooter({ homeHref = "/" }: { homeHref?: string }) {
               <span className={styles.brandMark}>
                 <FalconMark size={26} />
               </span>
-              falcore
+              <Wordmark height={19} />
             </Link>
             <p className={styles.footerTagline}>AI enablement, automations, websites and custom web apps for US businesses.</p>
           </div>
