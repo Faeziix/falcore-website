@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import {
+  DashboardSquare01Icon,
   Calendar03Icon,
   File01Icon,
   Folder01Icon,
@@ -42,12 +43,8 @@ import styles from "./case-ui.module.css";
 
 export type CaseUiName = "answer" | "approvals" | "views" | "meeting" | "inbox";
 
-function Launchpad({ dark }: { dark?: boolean }) {
-  return (
-    <IconTile solid size={20} className={dark ? styles.tileOnDark : undefined}>
-      <span className={styles.mark}>L</span>
-    </IconTile>
-  );
+function WorkspaceMark({ dark }: { dark?: boolean }) {
+  return <IconTile solid size={20} icon={DashboardSquare01Icon} className={dark ? styles.tileOnDark : undefined} />;
 }
 
 const TEAM = [
@@ -66,7 +63,7 @@ function AnswerUi({ dark }: { dark?: boolean }) {
     <>
       <StageMock top={40} left={40} width="max(68%, min(calc(100% - 24px), 560px))" fadeAt="58%">
         <Window dark={dark} className={styles.tall}>
-          <WindowBar brand={<Launchpad dark={dark} />} crumbs={["Launchpad", "Ask"]} right={<AvatarStack people={TEAM} more={2} />} />
+          <WindowBar brand={<WorkspaceMark dark={dark} />} crumbs={["Workspace", "Ask"]} right={<AvatarStack people={TEAM} more={2} />} />
           <div className={styles.body}>
             <div className={styles.question}>
               <Avatar name="Sam Kim" color="indigo" size={22} />
@@ -125,7 +122,7 @@ function ApprovalsUi({ dark }: { dark?: boolean }) {
     <>
       <StageMock top={40} left={40} width="calc(100% - 24px)" fadeAt="74%">
         <Window dark={dark}>
-          <WindowBar brand={<Launchpad dark={dark} />} crumbs={["Launchpad", "Assistant"]} right={<Pill family="violet" icon={<Sparkle size={12} />}>Agent</Pill>} />
+          <WindowBar brand={<WorkspaceMark dark={dark} />} crumbs={["Workspace", "Assistant"]} right={<Pill family="violet" icon={<Sparkle size={12} />}>Agent</Pill>} />
           <div className={styles.body}>
             <div className={styles.question}>
               <Avatar name="Sam Kim" color="indigo" size={22} />
@@ -189,7 +186,7 @@ function ViewsUi({ dark }: { dark?: boolean }) {
     <>
       <StageMock top={40} left={40} width="max(640px, calc(100% - 24px))" fadeAt="76%">
         <Window dark={dark} className={styles.tall}>
-          <WindowBar brand={<Launchpad dark={dark} />} crumbs={["Projects", "Lumen Coffee spring campaign"]} right={<AvatarStack people={TEAM} more={1} />} />
+          <WindowBar brand={<WorkspaceMark dark={dark} />} crumbs={["Projects", "Lumen Coffee spring campaign"]} right={<AvatarStack people={TEAM} more={1} />} />
           <WindowTabs tabs={[{ label: "Timeline" }, { label: "Board" }, { label: "Files", count: 8 }]} active="Timeline" />
           <div className={styles.gantt}>
             <div className={styles.weeks}>

@@ -1,11 +1,14 @@
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { SparklesIcon, Tick02Icon } from "@hugeicons/core-free-icons";
-import { BrandIcon, ClosingCta, Frame, PageHero, TwoTone } from "@/components/site-light";
+import { BrowserIcon, SparklesIcon, Tick02Icon } from "@hugeicons/core-free-icons";
+import { ClosingCta, Frame, PageHero, TwoTone } from "@/components/site-light";
+import { MotionGate } from "@/components/illustrations/motion-gate";
+import { MonoBrandGlyph } from "@/components/illustrations";
 import { SERVICES } from "@/lib/data/services";
 import { serviceContent } from "../_lib/service-content";
 import { servicePath } from "../_lib/service-structured-data";
-import { Mini } from "./minis";
+import { ServiceArt } from "./service-art";
 import styles from "./service-light.module.css";
 
 function FlowNode({ slug }: { slug: string }) {
@@ -13,7 +16,7 @@ function FlowNode({ slug }: { slug: string }) {
     case "web-design":
       return (
         <span className={styles.flowCard}>
-          <BrandIcon name="form" size={16} />
+          <HugeiconsIcon icon={BrowserIcon} size={16} strokeWidth={1.8} className={styles.flowIcon} />
           <span>Inquiry from your website</span>
         </span>
       );
@@ -21,16 +24,16 @@ function FlowNode({ slug }: { slug: string }) {
       return (
         <span className={styles.flowCard}>
           <span className={styles.flowIcons}>
-            <BrandIcon name="hubspot" size={14} />
-            <BrandIcon name="sms" size={14} />
+            <MonoBrandGlyph name="hubspot" size={14} className={styles.flowIcon} />
+            <MonoBrandGlyph name="sms" size={14} className={styles.flowIcon} />
           </span>
-          <span>Logged in HubSpot, reply sent</span>
+          <span>Logged, reply sent</span>
         </span>
       );
     case "ai-enablement":
       return (
         <span className={styles.flowCard}>
-          <HugeiconsIcon icon={SparklesIcon} size={16} strokeWidth={1.8} className={styles.flowSpark} />
+          <HugeiconsIcon icon={SparklesIcon} size={16} strokeWidth={1.8} className={styles.flowIcon} />
           <span>Quote drafted for your OK</span>
         </span>
       );
@@ -38,7 +41,7 @@ function FlowNode({ slug }: { slug: string }) {
       return (
         <span className={styles.flowCard}>
           <HugeiconsIcon icon={Tick02Icon} size={16} strokeWidth={2.2} className={styles.flowTick} />
-          <span>Job tracked in the client portal</span>
+          <span>Tracked in the client portal</span>
         </span>
       );
   }
@@ -62,24 +65,21 @@ export function ServicesIndex() {
 
       <Frame aria-label="Services">
         <ul className={styles.serviceGrid}>
-          {SERVICES.map((service) => {
-            const content = serviceContent(service.slug);
-            return (
-              <li key={service.slug}>
-                <Link href={servicePath(service)} className={styles.serviceCard}>
-                  <div className={styles.servicePanel}>
-                    <Mini name={content.cardMini} />
-                  </div>
-                  <div className={styles.serviceBody}>
-                    <h2 className={styles.serviceTitle}>
-                      {service.title}. <span>{service.description}</span>
-                    </h2>
-                    <span className={styles.serviceMore}>More on {service.title}</span>
-                  </div>
-                </Link>
-              </li>
-            );
-          })}
+          {SERVICES.map((service) => (
+            <li key={service.slug}>
+              <Link href={servicePath(service)} className={styles.serviceCard} data-il-host>
+                <div className={styles.servicePanel}>
+                  <ServiceArt slug={service.slug} placement="card" />
+                </div>
+                <div className={styles.serviceBody}>
+                  <h2 className={styles.serviceTitle}>
+                    {service.title}. <span>{service.description}</span>
+                  </h2>
+                  <span className={styles.serviceMore}>More on {service.title}</span>
+                </div>
+              </Link>
+            </li>
+          ))}
         </ul>
       </Frame>
 
@@ -109,14 +109,17 @@ export function ServicesIndex() {
           <TwoTone id="together-title" size="large" soft="One inquiry, start to finish." className={styles.statement}>
             Better together.
           </TwoTone>
-          <ol className={styles.flow}>
-            {flow.map((service) => (
-              <li key={service.slug} className={styles.flowStep}>
-                <span className={styles.flowLabel}>{service.title}</span>
-                <FlowNode slug={service.slug} />
-              </li>
-            ))}
-          </ol>
+          <MotionGate className={styles.flowGate} hidden={false}>
+            <ol className={styles.flow}>
+              {flow.map((service, index) => (
+                <li key={service.slug} className={styles.flowStep} style={{ "--col": index + 1, "--i": index } as CSSProperties}>
+                  <span className={styles.flowNode} aria-hidden />
+                  <span className={styles.flowLabel}>{service.title}</span>
+                  <FlowNode slug={service.slug} />
+                </li>
+              ))}
+            </ol>
+          </MotionGate>
         </div>
       </Frame>
 

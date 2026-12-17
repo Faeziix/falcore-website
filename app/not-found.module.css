@@ -16,3 +16,20 @@
   justify-content: center;
   margin-top: 0.5rem;
 }
+
+@media (max-width: 39.99rem) {
+  .wrap {
+    align-items: flex-start;
+    padding-block: 5rem 6rem;
+    text-align: left;
+  }
+
+  .wrap > h1,
+  .wrap > p {
+    margin-inline: 0;
+  }
+
+  .wrap > div {
+    justify-content: flex-start;
+  }
+}

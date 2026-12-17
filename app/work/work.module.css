@@ -183,3 +183,59 @@
     transform: none;
   }
 }
+
+@media (max-width: 39.99rem) {
+  .feature {
+    gap: 1.5rem;
+    padding-top: 2.5rem;
+  }
+
+  .featureName {
+    font-size: 2rem;
+  }
+
+  .featureSoft {
+    font-size: 1.0625rem;
+  }
+
+  .featureCta {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    margin-top: 0;
+    padding-bottom: 0;
+    border-bottom: 0;
+    text-decoration: underline;
+    text-decoration-color: var(--cx-line-strong);
+    text-underline-offset: 0.3em;
+  }
+
+  .pair,
+  .trio {
+    gap: 2.5rem;
+  }
+
+  .cardTitle {
+    font-family: var(--cx-display);
+    font-size: 1.25rem;
+    letter-spacing: -0.01em;
+  }
+
+  .software {
+    gap: 2rem;
+  }
+}
+
+@media (min-width: 30rem) and (max-width: 47.99rem) {
+  .trio {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .trio > :first-child {
+    grid-column: 1 / -1;
+  }
+
+  .trio > :not(:first-child) .cardTitle {
+    font-size: 1.0625rem;
+  }
+}

@@ -62,17 +62,17 @@ import h from "./live-system.module.css";
 type Frame = { ms: number; p: number; cursor?: "move" | "press"; reset?: boolean };
 
 const FRAMES: readonly Frame[] = [
-  { ms: 600, p: 0 },
-  { ms: 1100, p: 1 },
-  { ms: 1100, p: 2 },
-  { ms: 1100, p: 3 },
-  { ms: 1500, p: 4 },
-  { ms: 900, p: 4, cursor: "move" },
-  { ms: 380, p: 4, cursor: "press" },
-  { ms: 800, p: 5 },
-  { ms: 1000, p: 6 },
-  { ms: 2400, p: 7 },
-  { ms: 360, p: 7, reset: true },
+  { ms: 400, p: 0 },
+  { ms: 650, p: 1 },
+  { ms: 650, p: 2 },
+  { ms: 650, p: 3 },
+  { ms: 1100, p: 4 },
+  { ms: 550, p: 4, cursor: "move" },
+  { ms: 280, p: 4, cursor: "press" },
+  { ms: 450, p: 5 },
+  { ms: 550, p: 6 },
+  { ms: 1400, p: 7 },
+  { ms: 260, p: 7, reset: true },
 ];
 
 const DURATIONS = FRAMES.map((frame) => frame.ms);
@@ -275,7 +275,7 @@ export function LiveSystem() {
     <div className={cx(ui.ui, h.root)} ref={rootRef} data-hero-run>
       <p className={ui.srOnly}>{SUMMARY}</p>
       <Stage tone="accent" className={h.stage}>
-        <div className={cx(h.reset, frame.reset && h.resetting, paused && ui.paused)} aria-hidden="true">
+        <div className={cx((paused || !inView) && ui.paused)} aria-hidden="true">
           <div className={h.desk}>
             <StageMock top={48} left={48} width="calc(100% - 24px)" fadeAt="78%">
               <Window className={h.window}>
@@ -297,7 +297,7 @@ export function LiveSystem() {
                         Re-run
                       </UiButton>
                     </div>
-                    <CanvasLayer width={600} height={840} y={CAMERA[p]} className={h.layer}>
+                    <CanvasLayer width={600} height={840} y={CAMERA[p]} className={cx(h.layer, frame.reset && h.resetting)}>
                       <Edges width={600} height={840}>
                         <Edge points={DESK_EDGES.agent} state={state("agent") === "idle" ? "idle" : "done"} />
                         <Edge points={DESK_EDGES.hubspot} state={state("hubspot") === "idle" ? "idle" : "done"} />
@@ -425,7 +425,7 @@ export function LiveSystem() {
                 <Bar compact />
                 <WindowTabs tabs={TABS} active="Runs" />
                 <Canvas style={{ height: 408 }}>
-                  <CanvasLayer width={300} height={408}>
+                  <CanvasLayer width={300} height={408} className={cx(frame.reset && h.resetting)}>
                     <Edges width={300} height={408}>
                       <Edge
                         points={[

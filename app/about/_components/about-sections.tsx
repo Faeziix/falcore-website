@@ -1,17 +1,6 @@
-import type { ReactNode } from "react";
 import Image from "next/image";
-import { HugeiconsIcon } from "@hugeicons/react";
-import {
-  Briefcase01Icon,
-  CustomerSupportIcon,
-  Megaphone01Icon,
-  Money03Icon,
-  Note01Icon,
-  Settings02Icon,
-  SparklesIcon,
-  Tick02Icon,
-} from "@hugeicons/core-free-icons";
-import { ButtonLink, ContactActions, Frame, SectionHead, TwoTone, cx, siteStyles } from "@/components/site-light";
+import { IllustrationStage, Orbit, Spot, type SpotName } from "@/components/illustrations";
+import { ButtonLink, ContactActions, Frame, SectionHead, TwoTone, siteStyles } from "@/components/site-light";
 import { CLIENT_LOGOS } from "@/lib/data/client-logos";
 import { FOUNDER_NAME } from "@/lib/site-config";
 import { ABOUT_LEAD, WORKING_PRINCIPLES, type WorkingPrincipleIconName } from "../_lib/about-content";
@@ -37,14 +26,6 @@ const LOGO_HEIGHT_REM: Record<string, number> = {
   "mega-care": 1.75,
   wyzrent: 1,
 };
-
-const ROSTER = [
-  { icon: Briefcase01Icon, role: "Sales", sops: 6, state: "Rebuilt with AI", done: true },
-  { icon: Money03Icon, role: "Finance", sops: 5, state: "Rebuilt with AI", done: true },
-  { icon: Settings02Icon, role: "Operations", sops: 7, state: "In progress", done: false },
-  { icon: CustomerSupportIcon, role: "Support", sops: 4, state: "Mapped", done: false },
-  { icon: Megaphone01Icon, role: "Marketing", sops: 3, state: "Mapped", done: false },
-];
 
 export function AboutHero() {
   return (
@@ -88,143 +69,35 @@ export function AboutStory() {
             Every department mapped, then AI, automations and software built in, by one partner instead of four agencies.
           </p>
         </div>
-        <div className={styles.rosterStage} aria-hidden>
-          <div className={styles.roster}>
-            <div className={styles.rosterHead}>
-              <b>Departments</b>
-              <span className={styles.pill}>25 SOPs mapped</span>
-            </div>
-            <ul>
-              {ROSTER.map((row) => (
-                <li key={row.role}>
-                  <span className={styles.rosterIcon}>
-                    <HugeiconsIcon icon={row.icon} size={15} strokeWidth={1.8} />
-                  </span>
-                  <span className={styles.rosterRole}>
-                    {row.role}
-                    <i className={styles.rosterMeta}>{row.sops} SOPs</i>
-                  </span>
-                  <span className={cx(styles.pill, row.done && styles.pillGreen)}>{row.state}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+        <IllustrationStage tone="white" aspect="16 / 10" padding="1rem" className={styles.storyArt}>
+          <Orbit
+            chips={[{ label: "Sales", ai: true }, { label: "Operations" }, { label: "Finance", ai: true }, { label: "Support" }, { label: "Marketing" }]}
+            centerLabel="Your AI layer"
+            className={styles.storyOrbit}
+          />
+        </IllustrationStage>
       </div>
     </Frame>
   );
 }
 
-function planMini() {
-  return (
-    <div className={styles.card}>
-      <div className={styles.cardRow}>
-        <span className={styles.iconTile}>
-          <HugeiconsIcon icon={Note01Icon} size={15} strokeWidth={1.8} />
-        </span>
-        <span className={styles.cardText}>
-          <b>Project plan</b>
-          <i>Signed off before work starts</i>
-        </span>
-      </div>
-      <ul className={styles.checks}>
-        {["Scope", "Timeline", "Cost"].map((item) => (
-          <li key={item}>
-            {item}
-            <span className={cx(styles.pill, styles.pillGreen)}>
-              <HugeiconsIcon icon={Tick02Icon} size={11} strokeWidth={2.4} />
-              Agreed
-            </span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-function processMini() {
-  const steps: [string, boolean][] = [
-    ["Site visit", false],
-    ["Measure and price the job", true],
-    ["Send the quote", true],
-  ];
-  return (
-    <div className={styles.card}>
-      <div className={styles.cardRow}>
-        <span className={cx(styles.iconTile, styles.iconTileBlue)}>
-          <HugeiconsIcon icon={Settings02Icon} size={15} strokeWidth={1.8} />
-        </span>
-        <span className={styles.cardText}>
-          <b>How you quote a job</b>
-          <i>Mapped from your team</i>
-        </span>
-      </div>
-      <ol className={styles.steps}>
-        {steps.map(([text, ai], index) => (
-          <li key={text}>
-            <i>{index + 1}</i>
-            {text}
-            {ai ? (
-              <b>
-                <HugeiconsIcon icon={SparklesIcon} size={11} strokeWidth={2} />
-                AI
-              </b>
-            ) : null}
-          </li>
-        ))}
-      </ol>
-    </div>
-  );
-}
-
-function spendMini() {
-  const rows = [
-    { icon: Briefcase01Icon, name: "Project management" },
-    { icon: Note01Icon, name: "Meeting notes" },
-    { icon: CustomerSupportIcon, name: "Sales inbox" },
-  ];
-  return (
-    <div className={styles.card}>
-      <div className={styles.cardRow}>
-        <span className={styles.cardText}>
-          <b>$30,000 a year</b>
-          <i>Saved in software subscriptions</i>
-        </span>
-      </div>
-      <ul className={styles.accounts}>
-        {rows.map((row) => (
-          <li key={row.name}>
-            <span className={styles.iconTile}>
-              <HugeiconsIcon icon={row.icon} size={14} strokeWidth={1.8} />
-            </span>
-            <span className={styles.accountName}>{row.name}</span>
-            <span className={cx(styles.pill, styles.pillGreen)}>In Launchpad</span>
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}
-
-const VALUE_MINIS: Partial<Record<WorkingPrincipleIconName, () => ReactNode>> = {
-  writtenPlan: planMini,
-  yourProcess: processMini,
-  ownership: spendMini,
+const VALUE_SPOTS: Partial<Record<WorkingPrincipleIconName, SpotName>> = {
+  writtenPlan: "plan",
+  yourProcess: "sop",
+  ownership: "merge",
 };
 
 export function AboutValues() {
-  const values = WORKING_PRINCIPLES.filter((principle) => VALUE_MINIS[principle.icon]);
+  const values = WORKING_PRINCIPLES.filter((principle) => VALUE_SPOTS[principle.icon]);
   return (
     <Frame tone="soft" aria-labelledby="values-title">
       <SectionHead id="values-title" title="How I work." soft="The same on every project." align="center" />
       <ul className={styles.values}>
         {values.map((value) => {
-          const mini = VALUE_MINIS[value.icon];
+          const spot = VALUE_SPOTS[value.icon];
           return (
             <li key={value.icon} className={styles.value}>
-              <div className={styles.valueStage} aria-hidden>
-                {mini ? mini() : null}
-              </div>
+              <div className={styles.valueStage}>{spot ? <Spot name={spot} /> : null}</div>
               <h3 className={styles.valueTitle}>
                 {value.title}. <span>{value.description}</span>
               </h3>

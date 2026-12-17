@@ -7,6 +7,7 @@ export const companyOperatingSystemLight: LightCaseStudy = {
   slug: "company-operating-system",
   name: "Company operating system",
   line: "Creative and growth agency",
+  navLine: "Operating system for an agency",
   soft: "One login for client answers, projects and AI that asks first.",
   host: WORKSPACE_HOST,
   hero: {

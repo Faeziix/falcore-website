@@ -529,3 +529,14 @@
     transform: none;
   }
 }
+
+@media (max-width: 39.99rem) {
+  .blockHeadCenter {
+    justify-items: start;
+    text-align: left;
+  }
+
+  .blockHead {
+    padding-bottom: 2rem;
+  }
+}

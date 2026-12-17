@@ -8,10 +8,6 @@
   height: 600px;
 }
 
-.reset {
-  transition: opacity 340ms ease;
-}
-
 .resetting {
   opacity: 0;
 }
@@ -193,7 +189,15 @@
   }
 
   .layer {
-    left: calc(50cqw - 424px);
+    left: calc(34cqw - 424px);
+  }
+}
+
+@media (min-width: 40.01rem) and (max-width: 55.9rem) {
+  .approval {
+    right: 24px;
+    left: auto;
+    width: min(320px, 46%);
   }
 }
 

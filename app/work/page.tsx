@@ -82,7 +82,7 @@ export default function WorkIndexPage() {
           <div className={styles.software}>
             <div className={styles.softwareText}>
               <TwoTone id="software-title" soft="$30,000 a year saved in software subscriptions.">
-                Launchpad, a company operating system.
+                A company operating system.
               </TwoTone>
               <p className={styles.softwareBody}>{software.soft}</p>
               <ButtonLink href={caseStudyPath(software.slug)}>Read the case study</ButtonLink>

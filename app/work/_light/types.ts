@@ -32,6 +32,7 @@ export type LightCaseStudy = {
   slug: string;
   name: string;
   line: string;
+  navLine?: string;
   soft: string;
   host?: string;
   hero: CaseStudyImage;

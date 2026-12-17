@@ -12,6 +12,7 @@ export const sanaaOuahmaneLight: LightCaseStudy = {
   slug: "sanaa-ouahmane",
   name: "Sanaa Ouahmane",
   line: "Author and speaker",
+  navLine: "Book launch site for an author",
   soft: "An author site that sells her book, and that she edits herself.",
   hero: {
     src: "/showcase/sanaa-v2-desktop.jpg",

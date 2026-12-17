@@ -13,13 +13,14 @@ import {
   SmartPhone01Icon,
   SourceCodeIcon,
 } from "@hugeicons/core-free-icons";
-import { BrandIcon, ButtonLink, ClosingCta, Frame, PageHero, TwoTone } from "@/components/site-light";
+import { ButtonLink, ClosingCta, Frame, PageHero, TwoTone } from "@/components/site-light";
+import { IllustrationStage, MonoBrandGlyph, Spot } from "@/components/illustrations";
 import { SERVICES, type Service } from "@/lib/data/services";
 import { CASE_STUDIES, caseStudyPath } from "@/app/work/_lib/case-study-index";
 import { serviceContent, type GuardIconName } from "../_lib/service-content";
 import { servicePath } from "../_lib/service-structured-data";
-import { HeroVisual } from "./hero-visual";
 import { Mini } from "./minis";
+import { ServiceArt, ServiceDarkArt } from "./service-art";
 import { CaseUi, type CaseUiName } from "@/app/work/_light/case-ui";
 import { lightCaseStudy } from "@/app/work/_light/registry";
 import styles from "./service-light.module.css";
@@ -84,7 +85,11 @@ export function ServiceDetail({ service }: { service: Service }) {
         soft={content.heroSoft}
         lead={service.lead}
         align="center"
-        visual={<HeroVisual name={content.visual} />}
+        visual={
+          <div className={styles.heroVisual}>
+            <ServiceArt slug={service.slug} placement="hero" />
+          </div>
+        }
       />
 
       <Frame aria-labelledby="outcomes-title">
@@ -99,7 +104,13 @@ export function ServiceDetail({ service }: { service: Service }) {
               <h3 className={styles.cellTitle}>
                 {outcome.title} <span>{outcome.soft}</span>
               </h3>
-              <Mini name={outcome.mini} />
+              {outcome.spot ? (
+                <IllustrationStage className={styles.spotStage} padding="0">
+                  <Spot name={outcome.spot} />
+                </IllustrationStage>
+              ) : (
+                <Mini name={outcome.mini} />
+              )}
             </li>
           ))}
         </ul>
@@ -134,6 +145,9 @@ export function ServiceDetail({ service }: { service: Service }) {
           <TwoTone id="statement-title" size="large" soft={content.statementSoft} className={styles.statement}>
             {content.statement}
           </TwoTone>
+          <div className={styles.darkArt}>
+            <ServiceDarkArt slug={service.slug} />
+          </div>
           <ul className={styles.guards}>
             {content.guards.map((guard) => (
               <li key={guard.title} className={styles.guard}>
@@ -150,7 +164,7 @@ export function ServiceDetail({ service }: { service: Service }) {
             <ul className={styles.toolList}>
               {content.tools.map((tool) => (
                 <li key={tool.label} title={tool.label}>
-                  <BrandIcon name={tool.icon} size={20} />
+                  <MonoBrandGlyph name={tool.icon} size={20} />
                   <span className={styles.srOnly}>{tool.label}</span>
                 </li>
               ))}

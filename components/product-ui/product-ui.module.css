@@ -211,7 +211,7 @@
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: shimmer 1.6s linear infinite;
+  animation: shimmer 1.2s linear infinite;
 }
 
 .tile {
@@ -813,7 +813,7 @@
   border-radius: inherit;
   background: var(--f-ink, var(--m-accent));
   transform-origin: left center;
-  transition: transform 600ms var(--ease-out);
+  transition: transform 400ms var(--ease-out);
 }
 
 .stepCard {
@@ -949,7 +949,7 @@
   position: absolute;
   top: 0;
   left: 0;
-  transition: transform 700ms var(--ease-out);
+  transition: transform 450ms var(--ease-out), opacity 200ms var(--ease-out);
 }
 
 .edges {
@@ -980,7 +980,7 @@
   stroke-linejoin: round;
   stroke-dasharray: 1 1;
   stroke-dashoffset: 1;
-  transition: stroke-dashoffset 420ms var(--ease-out);
+  transition: stroke-dashoffset 320ms var(--ease-out);
 }
 
 .edgeDone .edgeFlow {
@@ -993,7 +993,7 @@
   stroke-width: 1.5;
   stroke-linecap: round;
   stroke-linejoin: round;
-  transition: stroke 160ms 300ms;
+  transition: stroke 160ms 220ms;
 }
 
 .edgeDone .edgeArrow {
@@ -1114,7 +1114,7 @@
 }
 
 .nodeRing {
-  animation: ring 900ms ease-out;
+  animation: ring 600ms ease-out;
 }
 
 .outputs {
@@ -1251,7 +1251,7 @@
   height: 18px;
   filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.24));
   pointer-events: none;
-  transition: transform 800ms cubic-bezier(0.45, 0, 0.2, 1), opacity 240ms;
+  transition: transform 480ms cubic-bezier(0.3, 0.7, 0.2, 1), opacity 180ms;
 }
 
 .cursorHidden {
@@ -1282,7 +1282,7 @@
 .rollDigit > span {
   display: flex;
   flex-direction: column;
-  transition: transform 600ms var(--ease-out);
+  transition: transform 400ms var(--ease-out);
 }
 
 .rollDigit > span > span {
@@ -1408,4 +1408,17 @@
 
 .pauseButtonDark:focus-visible {
   outline-color: #aab6fa;
+}
+
+@media (pointer: coarse) {
+  .pauseButton::after,
+  button.chip::after {
+    content: "";
+    position: absolute;
+    inset: -8px;
+  }
+
+  button.chip {
+    position: relative;
+  }
 }

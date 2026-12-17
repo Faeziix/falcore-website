@@ -1,0 +1,359 @@
+@property --tiles-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.tiles {
+  --u: calc(100cqw / 640);
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.lit {
+  fill: none;
+  stroke: var(--il-accent);
+  stroke-width: 1.25;
+  vector-effect: non-scaling-stroke;
+  opacity: 0;
+}
+
+.tiles .inbound path {
+  stroke: color-mix(in srgb, var(--il-accent) 55%, var(--il-line-4));
+}
+
+.tiles.dark .inbound path {
+  stroke: #9a9aa2;
+}
+
+.tiles .outbound path {
+  stroke: var(--il-accent);
+}
+
+.tile::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border: 1.5px solid var(--il-accent);
+  border-radius: 30%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.colorFull,
+.color {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.color {
+  filter: saturate(0.7);
+}
+
+.colorFull {
+  opacity: 0;
+}
+
+.port {
+  position: absolute;
+  top: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 1.5px;
+  background: var(--il-raise);
+  box-shadow: inset 0 0 0 1px var(--il-line-4);
+  translate: 0 -50%;
+}
+
+.port::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: var(--il-accent);
+  opacity: 0;
+}
+
+.portRight {
+  right: -3px;
+}
+
+.portLeft {
+  left: -3px;
+}
+
+.event {
+  --ex: -50%;
+
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.eventOuterL {
+  --ex: -72%;
+}
+
+.eventOuterR {
+  --ex: -28%;
+}
+
+.eventInner {
+  position: absolute;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.3em 0.65em 0.3em 0.5em;
+  border-radius: 7px;
+  background: var(--il-raise);
+  box-shadow: var(--il-tile-shadow);
+  color: var(--il-ink);
+  font-size: clamp(0.6875rem, calc(var(--u) * 13), 0.8125rem);
+  font-weight: 550;
+  letter-spacing: -0.005em;
+  line-height: 1.3;
+  white-space: nowrap;
+  translate: var(--ex) 0;
+}
+
+.eventGlyph {
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+}
+
+.dark .eventInner {
+  background: linear-gradient(180deg, #1f1f22, #18181a);
+}
+
+.eventAbove .eventInner {
+  bottom: calc(var(--tile) / 2 + 10px);
+}
+
+.eventBelow .eventInner {
+  top: calc(var(--tile) / 2 + 10px);
+}
+
+.hub {
+  isolation: isolate;
+}
+
+.hubSpin {
+  --tiles-angle: 30deg;
+
+  position: absolute;
+  inset: -14%;
+  z-index: -1;
+  padding: 1.5px;
+  border-radius: 30%;
+  background: conic-gradient(
+    from var(--tiles-angle),
+    transparent 0 58%,
+    color-mix(in srgb, var(--il-accent) 20%, transparent) 78%,
+    color-mix(in srgb, var(--il-accent) 60%, transparent) 94%,
+    transparent 100%
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+.hubHit {
+  position: absolute;
+  inset: -14%;
+  border: 1.5px solid var(--il-accent);
+  border-radius: 30%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hubTile {
+  position: relative;
+}
+
+.hubLabel {
+  gap: 0.4em;
+}
+
+.liveDot {
+  position: relative;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--il-ok);
+}
+
+.liveDot::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: var(--il-ok);
+  opacity: 0;
+}
+
+@keyframes tiles-angle {
+  to {
+    --tiles-angle: 390deg;
+  }
+}
+
+@keyframes tiles-lit {
+  0% {
+    opacity: 0;
+  }
+  3%,
+  19% {
+    opacity: 0.55;
+  }
+  27%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes tiles-hit {
+  0% {
+    opacity: 0.9;
+    scale: 1;
+  }
+  14%,
+  100% {
+    opacity: 0;
+    scale: 1.16;
+  }
+}
+
+@keyframes tiles-color {
+  0%,
+  30% {
+    opacity: 1;
+  }
+  40%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes tiles-press {
+  0% {
+    scale: 1;
+  }
+  4% {
+    scale: 0.9;
+  }
+  11%,
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes tiles-port {
+  0% {
+    opacity: 1;
+    scale: 1.4;
+  }
+  20%,
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+}
+
+@keyframes tiles-event {
+  0% {
+    opacity: 0;
+    translate: var(--ex) 5px;
+    scale: 0.94;
+  }
+  4% {
+    opacity: 1;
+    translate: var(--ex) 0;
+    scale: 1;
+  }
+  28% {
+    opacity: 1;
+    translate: var(--ex) 0;
+  }
+  34%,
+  100% {
+    opacity: 0;
+    translate: var(--ex) -4px;
+  }
+}
+
+@keyframes tiles-live {
+  0% {
+    opacity: 0.5;
+    scale: 0.6;
+  }
+  70%,
+  100% {
+    opacity: 0;
+    scale: 1.7;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .eventInner {
+    opacity: 0;
+  }
+
+  .hubSpin {
+    animation: tiles-angle 6s linear infinite;
+  }
+
+  .liveDot::after {
+    animation: tiles-live 1.4s ease-out infinite;
+  }
+
+  .tiles[data-in] .lit {
+    animation: tiles-lit var(--period) linear var(--at) infinite;
+  }
+
+  .tiles[data-in] .hubHit {
+    animation: tiles-hit var(--hit-period) var(--ease) var(--hit-at) infinite;
+  }
+
+  .tiles[data-in] .live::after {
+    animation: tiles-hit var(--period) var(--ease) var(--arrive) infinite;
+  }
+
+  .tiles[data-in] .live .colorFull {
+    animation: tiles-color var(--period) ease-out var(--arrive) infinite;
+  }
+
+  .tiles[data-in] .live .color > * {
+    animation: tiles-press var(--period) var(--ease) var(--send) infinite;
+  }
+
+  .tiles[data-in] .live .port::after {
+    animation: tiles-port var(--period) ease-out var(--send) infinite;
+  }
+
+  .tiles[data-in] .eventInner {
+    animation: tiles-event var(--period) var(--ease) var(--arrive) infinite;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .event:not(.eventStill),
+  .hubSpin {
+    display: none;
+  }
+
+  .tiles > span:nth-child(2) .colorFull,
+  .tiles > span:nth-child(5) .colorFull {
+    opacity: 1;
+  }
+}
+
+@container (max-width: 26rem) {
+  .hubLabel {
+    display: none;
+  }
+}

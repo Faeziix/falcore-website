@@ -1,0 +1,1643 @@
+@property --il-run {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.root {
+  --il-plane: var(--il-stage-bg, #ffffff);
+  --il-font: var(--cx-text), "Inter", system-ui, sans-serif;
+  --il-display: var(--cx-font), var(--cx-text), "Inter", system-ui, sans-serif;
+
+  position: relative;
+  width: 100%;
+  container-type: inline-size;
+  contain: layout style;
+  color: var(--il-ink);
+  font-family: var(--il-font);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+.light {
+  --il-line-1: #e6e8eb;
+  --il-line-2: #d5d8dd;
+  --il-line-3: #bcc1c9;
+  --il-line-4: #9ca2ab;
+  --il-ink: #17181a;
+  --il-ink-soft: #3a3c40;
+  --il-muted: #8a8f98;
+  --il-node: #b3b8c0;
+  --il-surface: #ffffff;
+  --il-raise: #ffffff;
+  --il-accent: #4f5bd5;
+  --il-accent-soft: #aab6fa;
+  --il-comet: #4f5bd5;
+  --il-hatch: #cfd2d8;
+  --il-head: #a1a1aa;
+  --il-glyph: #52525b;
+  --il-ok: #1f9d55;
+  --il-alert: #d9480f;
+  --il-shadow: 0 0 0 1px rgba(10, 12, 20, 0.05), 0 1px 2px rgba(10, 12, 20, 0.04), 0 8px 24px -6px rgba(10, 22, 62, 0.1);
+  --il-tile-shadow: 0 0 0 1px rgba(10, 12, 20, 0.06), 0 1px 2px rgba(10, 12, 20, 0.05), 0 6px 16px -6px rgba(10, 22, 62, 0.12);
+
+  --t-green-bg: #e8fbf1;
+  --t-green-line: #c9f2dd;
+  --t-green-ink: #0b7a52;
+  --t-amber-bg: #fff6d9;
+  --t-amber-line: #fbe6a6;
+  --t-amber-ink: #85520a;
+  --t-blue-bg: #eaf1ff;
+  --t-blue-line: #d3e1ff;
+  --t-blue-ink: #2457b8;
+  --t-violet-bg: #f4efff;
+  --t-violet-line: #e3d8fd;
+  --t-violet-ink: #6a3fcc;
+  --t-pink-bg: #fdeefc;
+  --t-pink-line: #f6d3f3;
+  --t-pink-ink: #9b1d8f;
+  --t-cyan-bg: #e3f6fc;
+  --t-cyan-line: #c3e9f5;
+  --t-cyan-ink: #0d5c72;
+  --t-neutral-bg: #ffffff;
+  --t-neutral-line: #e4e6ea;
+  --t-neutral-ink: #4b5059;
+}
+
+.dark {
+  --il-line-1: #1f1f21;
+  --il-line-2: #2c2c2f;
+  --il-line-3: #3d3d41;
+  --il-line-4: #5c5c62;
+  --il-ink: #f4f4f5;
+  --il-ink-soft: #c9c9ce;
+  --il-muted: #8b8b93;
+  --il-node: #5a5a61;
+  --il-surface: #151516;
+  --il-raise: #19191b;
+  --il-accent: #aab6fa;
+  --il-accent-soft: #6d78d9;
+  --il-comet: #ffffff;
+  --il-hatch: #36363a;
+  --il-head: #5c5c62;
+  --il-glyph: #a1a1aa;
+  --il-ok: #6ee7a8;
+  --il-alert: #fb923c;
+  --il-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 0 0 1px rgba(255, 255, 255, 0.08), 0 16px 40px -8px rgba(0, 0, 0, 0.6);
+  --il-tile-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 0 0 1px rgba(255, 255, 255, 0.07), 0 10px 24px -8px rgba(0, 0, 0, 0.6);
+
+  --t-green-bg: rgba(34, 197, 94, 0.12);
+  --t-green-line: rgba(34, 197, 94, 0.22);
+  --t-green-ink: #6ee7a8;
+  --t-amber-bg: rgba(245, 158, 11, 0.12);
+  --t-amber-line: rgba(245, 158, 11, 0.22);
+  --t-amber-ink: #fcd06b;
+  --t-blue-bg: rgba(59, 130, 246, 0.14);
+  --t-blue-line: rgba(59, 130, 246, 0.26);
+  --t-blue-ink: #9cc0ff;
+  --t-violet-bg: rgba(139, 92, 246, 0.15);
+  --t-violet-line: rgba(139, 92, 246, 0.28);
+  --t-violet-ink: #c8b6ff;
+  --t-pink-bg: rgba(236, 72, 153, 0.13);
+  --t-pink-line: rgba(236, 72, 153, 0.24);
+  --t-pink-ink: #f7b0d8;
+  --t-cyan-bg: rgba(6, 182, 212, 0.13);
+  --t-cyan-line: rgba(6, 182, 212, 0.24);
+  --t-cyan-ink: #7fe6f7;
+  --t-neutral-bg: #18181a;
+  --t-neutral-line: rgba(255, 255, 255, 0.09);
+  --t-neutral-ink: #c9c9ce;
+}
+
+.root[data-paused] *,
+.root[data-paused] *::before,
+.root[data-paused] *::after {
+  animation-play-state: paused !important;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.hair {
+  fill: none;
+  stroke: var(--il-line-2);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.faint {
+  stroke: var(--il-line-1);
+}
+
+.strong {
+  stroke: var(--il-line-3);
+}
+
+.stronger {
+  stroke: var(--il-line-4);
+}
+
+.accentStroke {
+  stroke: var(--il-accent);
+}
+
+.dashed {
+  stroke-dasharray: 3 5;
+}
+
+.dashedFine {
+  stroke-dasharray: 2 4;
+}
+
+.dot {
+  fill: var(--il-node);
+}
+
+.dotStrong {
+  fill: var(--il-line-4);
+}
+
+.node {
+  fill: var(--il-node);
+}
+
+.nodeAccent {
+  fill: var(--il-accent);
+}
+
+.planeFill {
+  fill: var(--il-plane);
+}
+
+.surfaceFill {
+  fill: var(--il-surface);
+}
+
+.glowStop {
+  stop-color: var(--il-accent);
+}
+
+.mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: var(--il-ink);
+  line-height: 1;
+}
+
+.mark > :is(svg, img) {
+  width: var(--mark-w, 46%);
+  height: auto;
+}
+
+.markFalcon {
+  display: grid;
+  place-items: center;
+}
+
+.mark.markFalcon > svg,
+.markTile .mark.markFalcon > svg,
+.orbitCenter .mark.markFalcon > svg {
+  grid-area: 1 / 1;
+  width: var(--falcon-w, 66%);
+}
+
+.dark .falconLight,
+.light .falconDark {
+  display: none;
+}
+
+.markGlyph {
+  display: block;
+  font-family: var(--il-display);
+  font-size: var(--mark-size, 2.5rem);
+  font-weight: 600;
+  letter-spacing: -0.05em;
+  line-height: 1;
+  transform: translateY(-0.04em);
+}
+
+.chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3125rem;
+  padding: 0.25rem 0.5625rem;
+  border: 1px solid var(--chip-line);
+  border-radius: 6px;
+  background: var(--chip-bg);
+  color: var(--chip-ink);
+  font-size: clamp(0.6875rem, 0.55rem + 0.8cqw, 0.8125rem);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+}
+
+.spark {
+  width: 0.85em;
+  height: 0.85em;
+  flex: none;
+}
+
+.markTile {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 24%;
+  background: var(--il-raise);
+  box-shadow: inset 0 0 0 1px var(--il-line-2), 0 1px 2px rgba(10, 12, 20, 0.04), 0 10px 24px -10px rgba(10, 22, 62, 0.16);
+  color: var(--il-ink);
+}
+
+.dark .markTile {
+  background: linear-gradient(180deg, #1f1f22, #151517);
+  box-shadow: inset 0 0 0 1px var(--il-line-3), 0 12px 28px -10px rgba(0, 0, 0, 0.7);
+}
+
+.markTile .mark > :is(svg, img) {
+  width: 44%;
+}
+
+.chip-green {
+  --chip-bg: var(--t-green-bg);
+  --chip-line: var(--t-green-line);
+  --chip-ink: var(--t-green-ink);
+}
+
+.chip-amber {
+  --chip-bg: var(--t-amber-bg);
+  --chip-line: var(--t-amber-line);
+  --chip-ink: var(--t-amber-ink);
+}
+
+.chip-blue {
+  --chip-bg: var(--t-blue-bg);
+  --chip-line: var(--t-blue-line);
+  --chip-ink: var(--t-blue-ink);
+}
+
+.chip-violet {
+  --chip-bg: var(--t-violet-bg);
+  --chip-line: var(--t-violet-line);
+  --chip-ink: var(--t-violet-ink);
+}
+
+.chip-pink {
+  --chip-bg: var(--t-pink-bg);
+  --chip-line: var(--t-pink-line);
+  --chip-ink: var(--t-pink-ink);
+}
+
+.chip-cyan {
+  --chip-bg: var(--t-cyan-bg);
+  --chip-line: var(--t-cyan-line);
+  --chip-ink: var(--t-cyan-ink);
+}
+
+.chip-neutral {
+  --chip-bg: var(--t-neutral-bg);
+  --chip-line: var(--t-neutral-line);
+  --chip-ink: var(--t-neutral-ink);
+}
+
+.placed {
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+.comet path {
+  fill: none;
+  stroke: var(--il-comet);
+  stroke-linecap: round;
+  --il-run: calc(var(--rest) / (1 + var(--tail)));
+
+  stroke-dashoffset: calc(var(--l) - var(--il-run) * (1 + var(--tail)));
+}
+
+@keyframes il-comet {
+  0% {
+    --il-run: 0;
+  }
+  70%,
+  100% {
+    --il-run: 1;
+  }
+}
+
+@keyframes il-comet-leg {
+  0% {
+    --il-run: 0;
+  }
+  20%,
+  100% {
+    --il-run: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .comet path {
+    animation: il-comet var(--dur) linear var(--delay) infinite;
+  }
+
+  .cometLeg path {
+    animation-name: il-comet-leg;
+    animation-timing-function: cubic-bezier(0.45, 0.05, 0.35, 1);
+  }
+
+  .comet {
+    transition: opacity 0.3s ease 0.5s;
+  }
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .root:not([data-in]) .comet {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .comet {
+    display: none;
+  }
+}
+
+.orbit {
+  aspect-ratio: 480 / 340;
+}
+
+.orbit .svg {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+
+.orbitTrack {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+.orbitTrackSpin {
+  position: absolute;
+  inset: 0;
+}
+
+.orbitDot {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--il-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--il-accent) 16%, transparent), 0 0 12px color-mix(in srgb, var(--il-accent) 60%, transparent);
+  translate: -50% -50%;
+}
+
+.orbitCenter {
+  --mark-size: clamp(1.5rem, 7.5cqw, 3rem);
+
+  position: absolute;
+  display: grid;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+
+.orbitCenter .mark > :is(svg, img) {
+  width: 42%;
+}
+
+.orbitHalo {
+  position: absolute;
+  inset: -32%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--il-accent) 12%, transparent), transparent);
+  opacity: 0.7;
+  transition: opacity 0.18s ease-out, scale 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.orbitChip::after,
+.tileArrive::after,
+.tileHubPulse::after,
+.followDone::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 1px solid var(--il-accent);
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.followDone::after {
+  border-color: var(--t-green-ink);
+}
+
+@keyframes il-spin-track {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@keyframes il-visit {
+  0%,
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+  2% {
+    opacity: 0.55;
+    scale: 1;
+  }
+  9% {
+    opacity: 0;
+    scale: 1.12;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .orbitTrackSpin {
+    animation: il-spin-track var(--orbit-period) linear infinite;
+  }
+
+  .orbitChip::after {
+    animation: il-visit var(--orbit-period) linear var(--visit) infinite;
+  }
+}
+
+.stage {
+  --il-stage-bg: #f3f4f6;
+  --stage-dot: #d9dce1;
+  --stage-pad: clamp(1.25rem, 4cqw, 3rem);
+
+  position: relative;
+  display: flex;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 20px;
+  background-color: var(--il-stage-bg);
+  container-type: inline-size;
+}
+
+.stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.stageDots::before {
+  background: radial-gradient(var(--stage-dot) 1px, transparent 1.2px) 0 0 / 20px 20px;
+  opacity: 0.6;
+}
+
+.stageWarm {
+  --il-stage-bg: #f5f4f3;
+}
+
+.stageWhite {
+  --il-stage-bg: #ffffff;
+}
+
+.stageAccent {
+  --il-stage-bg: #eef0ff;
+}
+
+.stageAccent::before {
+  background: repeating-linear-gradient(90deg, rgba(79, 91, 213, 0.04) 0 1px, transparent 1px 24px);
+}
+
+.stageDark {
+  --il-stage-bg: #0b0b0c;
+  --stage-dot: rgba(255, 255, 255, 0.1);
+
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.stageInner {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: var(--stage-pad);
+}
+
+.stage[data-align="end"] .stageInner {
+  align-items: flex-end;
+}
+
+.stage[data-align="start"] .stageInner {
+  align-items: flex-start;
+}
+
+.stageBleed .stageInner {
+  padding: 0;
+}
+
+.fadeBottom {
+  mask-image: linear-gradient(to bottom, #000 var(--fade-at, 70%), transparent);
+}
+
+.fadeRight {
+  mask-image: linear-gradient(to right, #000 var(--fade-at, 70%), transparent);
+}
+
+.fadeEdges {
+  mask-image: linear-gradient(to right, transparent, #000 var(--fade-at, 14%), #000 calc(100% - var(--fade-at, 14%)), transparent);
+}
+
+.fadeRadial {
+  mask-image: radial-gradient(closest-side, #000 var(--fade-at, 72%), transparent);
+}
+
+.tiles {
+  --tile: clamp(2.75rem, 11.5cqw, 4.25rem);
+
+  aspect-ratio: 640 / 360;
+}
+
+.tiles .svg {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+
+.tile,
+.tileHub {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+}
+
+.tile {
+  width: var(--tile);
+  aspect-ratio: 1;
+  border-radius: 26%;
+  background: var(--il-raise);
+  box-shadow: inset 0 0 0 1px var(--il-line-2), 0 1px 2px rgba(10, 12, 20, 0.04), 0 8px 18px -10px rgba(10, 22, 62, 0.14);
+  color: var(--il-glyph);
+}
+
+.dark .tile {
+  background: linear-gradient(180deg, #1d1d20, #141416);
+  box-shadow: inset 0 0 0 1px var(--il-line-2), 0 10px 24px -8px rgba(0, 0, 0, 0.6);
+}
+
+.tileGlyph {
+  width: 40%;
+  height: auto;
+}
+
+.tileHub {
+  --mark-size: calc(var(--tile) * 0.52);
+
+  width: calc(var(--tile) * 1.3);
+  border-radius: 24%;
+}
+
+.tileHub::before {
+  content: "";
+  position: absolute;
+  inset: -14%;
+  border-radius: 30%;
+  background: color-mix(in srgb, var(--il-accent) 7%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--il-accent) 16%, transparent);
+  transition: scale 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.tileHub > .markTile {
+  position: relative;
+}
+
+.tilesHubLabel {
+  white-space: nowrap;
+}
+
+@keyframes il-hub-hit {
+  0%,
+  26%,
+  45%,
+  76%,
+  95%,
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+  30%,
+  80% {
+    opacity: 0.6;
+    scale: 1;
+  }
+  38%,
+  88% {
+    opacity: 0;
+    scale: 1.14;
+  }
+}
+
+@keyframes il-arrive {
+  0%,
+  56%,
+  72%,
+  100% {
+    opacity: 0;
+    scale: 1;
+  }
+  60% {
+    opacity: 0.6;
+    scale: 1;
+  }
+  68% {
+    opacity: 0;
+    scale: 1.16;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tileHubPulse::after {
+    animation: il-hub-hit var(--tiles-period) linear infinite;
+  }
+
+  .tileArrive::after {
+    animation: il-arrive var(--tiles-period) linear var(--arrive) infinite;
+  }
+}
+
+.isoFace {
+  fill: var(--il-plane);
+}
+
+.isoTop {
+  fill: color-mix(in srgb, var(--il-plane) 45%, var(--il-surface));
+}
+
+.isoHatch {
+  pointer-events: none;
+}
+
+.hatchLine {
+  stroke: var(--il-hatch);
+  stroke-width: 0.8;
+}
+
+.isoEdge {
+  stroke-linejoin: round;
+}
+
+@keyframes il-lift {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  50% {
+    translate: 0 var(--lift);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .isoLift,
+  .isoLiftChip {
+    animation: il-lift 2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.6s infinite;
+  }
+}
+
+.isoLabel {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.isoLabel > .chip {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.isoLabel-above {
+  transform: translate(-50%, -50%);
+}
+
+.isoLabel-left {
+  transform: translate(-100%, -50%);
+}
+
+.isoLabel-right {
+  transform: translate(0, -50%);
+}
+
+.fill1 {
+  fill: var(--il-line-1);
+}
+
+.fill2 {
+  fill: var(--il-line-2);
+}
+
+.fill3 {
+  fill: var(--il-line-3);
+}
+
+.fillInk {
+  fill: var(--il-ink);
+}
+
+.fillInkSoft {
+  fill: var(--il-ink-soft);
+}
+
+.fillAccent {
+  fill: var(--il-accent);
+}
+
+.fillHead {
+  fill: var(--il-head);
+}
+
+.fillAccentText {
+  fill: var(--il-accent);
+  opacity: 0.75;
+}
+
+.accentSoftFill {
+  fill: color-mix(in srgb, var(--il-accent) 9%, var(--il-surface));
+}
+
+.nodeBox {
+  fill: var(--il-surface);
+  stroke: var(--il-line-4);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.fillOnAccent {
+  fill: var(--il-surface);
+  opacity: 0.85;
+}
+
+.wire {
+  aspect-ratio: 640 / 440;
+}
+
+.anchored {
+  position: absolute;
+  transform: translate(0, -50%);
+}
+
+.anchoredEnd {
+  position: absolute;
+  transform: translate(-100%, -50%);
+}
+
+.brandFill {
+  fill: color-mix(in srgb, var(--brand) 14%, var(--il-surface));
+}
+
+.brandLine {
+  fill: none;
+  stroke: var(--brand);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.brandInk {
+  fill: var(--brand);
+}
+
+.brandPaper {
+  fill: color-mix(in srgb, #f1e6d2 45%, var(--il-surface));
+}
+
+.dark .brandPaper {
+  fill: color-mix(in srgb, #f1e6d2 6%, var(--il-surface));
+}
+
+.specimen {
+  fill: var(--il-ink-soft);
+  font-family: var(--il-display);
+  font-size: 64px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.swatch {
+  stroke: var(--il-line-3);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.wireCta,
+.swatch {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.wireCta .brandFill {
+  transition: fill 0.18s ease-out;
+}
+
+.cursorPress {
+  transform-box: fill-box;
+  transform-origin: 0 0;
+}
+
+@keyframes il-cursor-in {
+  from {
+    translate: 70px 46px;
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  to {
+    translate: 0 0;
+    opacity: 1;
+  }
+}
+
+@keyframes il-press {
+  0%,
+  8%,
+  100% {
+    scale: 1;
+  }
+  4% {
+    scale: 0.86;
+  }
+}
+
+@keyframes il-click-ripple {
+  0%,
+  2% {
+    opacity: 0.7;
+    transform: scale(0.3);
+  }
+  26%,
+  100% {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cursorPress {
+    animation: il-press 2.4s ease-out 0.9s infinite;
+  }
+
+  .wireClick .ripple {
+    animation: il-click-ripple 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.95s infinite;
+  }
+
+  .wireClick .rippleLate {
+    animation-delay: 1.05s;
+  }
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .wire:not([data-in]) .cursorTravel {
+    opacity: 0;
+  }
+
+  .wire[data-in] .cursorTravel {
+    animation: il-cursor-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) 0.4s both;
+  }
+
+  .wire:not([data-in]) .wireClick {
+    opacity: 0;
+  }
+
+  .wireClick {
+    transition: opacity 0.2s ease-out 0.9s;
+  }
+}
+
+.cursor {
+  fill: var(--il-surface);
+  stroke: var(--il-ink);
+  stroke-width: 1;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.ripple {
+  fill: none;
+  stroke: var(--il-accent);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.45;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.rippleLate {
+  opacity: 0.2;
+  transform: scale(1.7);
+}
+
+@keyframes il-ripple {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.3);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ripple {
+    animation: il-ripple 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+  }
+
+  .rippleLate {
+    animation-delay: 0.2s;
+  }
+}
+
+.backdrop {
+  aspect-ratio: 800 / 480;
+  overflow: hidden;
+}
+
+.backdrop .svg {
+  height: 100%;
+}
+
+.fillParent {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  aspect-ratio: auto;
+  pointer-events: none;
+}
+
+.clip {
+  overflow: hidden;
+}
+
+.rays line {
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  opacity: 0.5;
+}
+
+.light .rays line {
+  opacity: 0.8;
+}
+
+.flow {
+  aspect-ratio: 640 / 360;
+}
+
+.flowLabel {
+  position: absolute;
+  transform: translate(-100%, -50%);
+}
+
+.flowOut {
+  --mark-size: clamp(1.25rem, 6.5cqw, 2.5rem);
+
+  position: absolute;
+  display: grid;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+
+.flowOut .spark {
+  width: 42%;
+  height: auto;
+  color: var(--il-accent);
+}
+
+.growth {
+  aspect-ratio: 640 / 320;
+}
+
+.growthHatch {
+  stroke: var(--il-accent);
+  stroke-width: 1;
+  stroke-opacity: 0.2;
+  vector-effect: non-scaling-stroke;
+}
+
+.dark .growthHatch {
+  stroke-opacity: 0.26;
+}
+
+.growthLine {
+  fill: none;
+  stroke: var(--il-accent);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.growthHalo {
+  fill: var(--il-accent);
+  opacity: 0.14;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.growthPing {
+  fill: none;
+  stroke: var(--il-accent);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  opacity: 0;
+}
+
+@keyframes il-ping {
+  0% {
+    opacity: 0.5;
+    transform: scale(0.5);
+  }
+  80%,
+  100% {
+    opacity: 0;
+    transform: scale(2.4);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .growthPing {
+    animation: il-ping 1.8s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+  }
+}
+
+.growthDot {
+  fill: var(--il-accent);
+  stroke: var(--il-plane);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.growthLabel {
+  position: absolute;
+  transform: translate(-100%, -50%);
+}
+
+.light .ring {
+  stroke: var(--il-line-3);
+}
+
+.dark .ring {
+  stroke: #333336;
+}
+
+@container (max-width: 30rem) {
+  .chip {
+    padding: 0.1875rem 0.4375rem;
+    border-radius: 5px;
+  }
+
+  .tiles .minor {
+    display: none;
+  }
+}
+
+@container (max-width: 19rem) {
+  .orbit .minor {
+    display: none;
+  }
+}
+
+.spot {
+  aspect-ratio: 320 / 200;
+}
+
+.spot .svg {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+
+.spotGlyph {
+  position: absolute;
+  display: grid;
+  color: var(--il-accent);
+  font-size: clamp(0.75rem, 3.6cqw, 1rem);
+  transform: translate(-50%, -50%);
+}
+
+.spotTile {
+  --mark-size: clamp(1.25rem, 8cqw, 2.25rem);
+
+  position: absolute;
+  display: grid;
+  transform: translate(-50%, -50%);
+}
+
+.spotTile .mark > svg {
+  width: 46%;
+  color: var(--il-ink-soft);
+}
+
+.okRing {
+  stroke: color-mix(in srgb, var(--il-ok) 45%, transparent);
+  fill: color-mix(in srgb, var(--il-ok) 8%, var(--il-surface));
+}
+
+.okCheck {
+  fill: none;
+  stroke: var(--il-ok);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sign {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.alertEdge {
+  fill: none;
+  stroke: var(--il-alert);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+}
+
+.approvalRing {
+  fill: none;
+  stroke: var(--t-amber-ink);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.caret {
+  opacity: 0.9;
+}
+
+.bell {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+}
+
+@keyframes il-blink {
+  0%,
+  49% {
+    opacity: 0.9;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes il-ring {
+  0%,
+  70%,
+  100% {
+    rotate: 0deg;
+  }
+  73% {
+    rotate: 14deg;
+  }
+  77% {
+    rotate: -12deg;
+  }
+  81% {
+    rotate: 8deg;
+  }
+  85% {
+    rotate: 0deg;
+  }
+}
+
+@keyframes il-approve {
+  0%,
+  58% {
+    opacity: 0;
+    scale: 1;
+  }
+  64% {
+    opacity: 0.7;
+    scale: 1;
+  }
+  86%,
+  100% {
+    opacity: 0;
+    scale: 1.5;
+  }
+}
+
+@keyframes il-done {
+  0%,
+  60% {
+    opacity: 0;
+    scale: 1;
+  }
+  66% {
+    opacity: 0.6;
+    scale: 1;
+  }
+  80%,
+  100% {
+    opacity: 0;
+    scale: 1.14;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .caret {
+    animation: il-blink 1s steps(1) infinite;
+  }
+
+  .bell {
+    animation: il-ring 2s ease-out 0.6s infinite;
+  }
+
+  .approvalRing {
+    animation: il-approve 1.6s ease-out infinite;
+  }
+
+  .followDone::after {
+    animation: il-done 2.2s linear infinite;
+  }
+}
+
+.draw {
+  stroke-dasharray: 2 2;
+  stroke-dashoffset: 0;
+}
+
+.fromTop {
+  transform-box: fill-box;
+  transform-origin: center;
+  rotate: -90deg;
+}
+
+.grow {
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+
+.pop {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .draw {
+    transition: stroke-dashoffset var(--dd, 0.6s) cubic-bezier(0.3, 0.7, 0.2, 1) calc(var(--d, 0) * 0.5s);
+  }
+
+  .pop {
+    transition:
+      opacity 0.25s ease-out calc(var(--d, 0) * 0.5s),
+      scale 0.4s cubic-bezier(0.2, 1.25, 0.4, 1) calc(var(--d, 0) * 0.5s),
+      translate 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--d, 0) * 0.5s);
+  }
+
+  .fadeIn {
+    transition: opacity 0.4s ease-out calc(var(--d, 0) * 0.5s);
+  }
+
+  .grow {
+    transition: scale 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--d, 0) * 0.5s);
+  }
+
+  .isoSnap {
+    transition:
+      opacity 0.25s ease-out calc(var(--d, 0) * 0.5s),
+      translate 0.45s cubic-bezier(0.25, 1.35, 0.45, 1) calc(var(--d, 0) * 0.5s);
+  }
+
+  .stackLayer {
+    transition:
+      opacity 0.3s ease-out calc(var(--d, 0) * 0.5s),
+      translate 0.5s cubic-bezier(0.2, 1.1, 0.35, 1) calc(var(--d, 0) * 0.5s);
+  }
+
+  .root:not([data-in]) .draw {
+    stroke-dashoffset: 2;
+  }
+
+  .root:not([data-in]) .pop {
+    opacity: 0;
+    scale: var(--pop-scale, 0.88);
+    translate: var(--pop-from, 0 4px);
+  }
+
+  .root:not([data-in]) .fadeIn {
+    opacity: 0;
+  }
+
+  .root:not([data-in]) .grow {
+    scale: 0 1;
+  }
+
+  .root:not([data-in]) .isoSnap {
+    opacity: 0;
+    translate: 0 -18px;
+  }
+
+  .root:not([data-in]) .isoSnapLifted {
+    translate: 0 -30px;
+  }
+
+  .root:not([data-in]) .stackLayer {
+    opacity: 0;
+    translate: var(--pop-from);
+  }
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  :global([data-il-host]):hover .orbitHalo {
+    opacity: 1;
+    scale: 1.12;
+  }
+
+  :global([data-il-host]):hover .tileHub::before {
+    scale: 1.1;
+  }
+
+  :global([data-il-host]):hover .wireCta .brandFill {
+    fill: color-mix(in srgb, var(--brand) 26%, var(--il-surface));
+  }
+}
+
+.typing circle {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.typing {
+  opacity: 0;
+}
+
+.editSun {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.editPeakB {
+  opacity: 0;
+}
+
+.editType {
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+
+.editCursor {
+  transform-box: fill-box;
+  transform-origin: 0 0;
+}
+
+.editSaved::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 1px solid var(--t-green-ink);
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes il-typing-once {
+  0% {
+    opacity: 0;
+  }
+  12%,
+  78% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes il-typing-dot {
+  0%,
+  60%,
+  100% {
+    translate: 0 0;
+  }
+  30% {
+    translate: 0 -3px;
+  }
+}
+
+@keyframes il-photo-a {
+  0%,
+  44%,
+  100% {
+    opacity: 1;
+  }
+  50%,
+  94% {
+    opacity: 0;
+  }
+}
+
+@keyframes il-photo-b {
+  0%,
+  44%,
+  100% {
+    opacity: 0;
+  }
+  50%,
+  94% {
+    opacity: 1;
+  }
+}
+
+@keyframes il-sun {
+  0%,
+  44%,
+  100% {
+    translate: 0 0;
+  }
+  50%,
+  94% {
+    translate: -40px 8px;
+  }
+}
+
+@keyframes il-type {
+  0%,
+  8% {
+    scale: 1 1;
+  }
+  12% {
+    scale: 0.08 1;
+  }
+  20% {
+    scale: 0.3 1;
+  }
+  28% {
+    scale: 0.5 1;
+  }
+  36% {
+    scale: 0.7 1;
+  }
+  44% {
+    scale: 0.85 1;
+  }
+  52%,
+  100% {
+    scale: 1 1;
+  }
+}
+
+@keyframes il-type-caret {
+  0%,
+  8% {
+    translate: 0 0;
+  }
+  12% {
+    translate: -44.2px 0;
+  }
+  20% {
+    translate: -33.6px 0;
+  }
+  28% {
+    translate: -24px 0;
+  }
+  36% {
+    translate: -14.4px 0;
+  }
+  44% {
+    translate: -7.2px 0;
+  }
+  52%,
+  100% {
+    translate: 0 0;
+  }
+}
+
+@keyframes il-click {
+  0%,
+  4%,
+  12%,
+  100% {
+    scale: 1;
+  }
+  8% {
+    scale: 0.86;
+  }
+}
+
+@keyframes il-saved {
+  0%,
+  56% {
+    opacity: 0;
+    scale: 1;
+  }
+  60% {
+    opacity: 0.6;
+    scale: 1;
+  }
+  72%,
+  100% {
+    opacity: 0;
+    scale: 1.16;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .editPeakA {
+    animation: il-photo-a 3.6s ease-in-out infinite;
+  }
+
+  .editPeakB {
+    animation: il-photo-b 3.6s ease-in-out infinite;
+  }
+
+  .editSun {
+    animation: il-sun 3.6s cubic-bezier(0.5, 0, 0.3, 1) infinite;
+  }
+
+  .editType {
+    animation: il-type 3.6s step-end infinite;
+  }
+
+  .editCaret {
+    animation:
+      il-blink 1s steps(1) infinite,
+      il-type-caret 3.6s step-end infinite;
+  }
+
+  .editCursor {
+    animation: il-click 3.6s ease-out infinite;
+  }
+
+  .editSaved::after {
+    animation: il-saved 3.6s linear infinite;
+  }
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .root[data-in] .typing {
+    animation: il-typing-once 0.7s ease-out 0.3s both;
+  }
+
+  .root[data-in] .typing circle {
+    animation: il-typing-dot 0.45s ease-in-out 0.35s 3;
+  }
+}
+
+.arcs .svg {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+
+.arcTile {
+  width: var(--arc-tile);
+  border-radius: 28%;
+}
+
+.arcTile .tileGlyph {
+  width: 38%;
+}
+
+.arcNode {
+  position: absolute;
+  width: var(--arc-node);
+  min-width: 8px;
+  aspect-ratio: 1;
+  border-radius: 3px;
+  background: var(--il-raise);
+  box-shadow: inset 0 0 0 1px var(--il-line-4);
+  transform: translate(-50%, -50%);
+}
+
+.arcLabel {
+  position: absolute;
+  color: var(--il-muted);
+  font-size: clamp(0.625rem, 0.45rem + 0.9cqw, 0.8125rem);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1;
+  white-space: nowrap;
+  transform: translate(-50%, 0);
+}
+
+.arcsNodes .tileArrive::after {
+  inset: -5px;
+  border-radius: 5px;
+}

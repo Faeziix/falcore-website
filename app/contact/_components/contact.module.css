@@ -354,3 +354,21 @@
     padding: var(--cx-sec-top) 3rem var(--cx-sec-bottom);
   }
 }
+
+@media (max-width: 39.99rem) {
+  .detailLink {
+    display: inline-block;
+    margin-block: -0.75rem;
+    padding-block: 0.75rem;
+  }
+
+  .heroStage {
+    padding: 2rem 1rem 2.5rem;
+  }
+
+  .day,
+  .slot {
+    border-color: transparent;
+    background: #f4f5f7;
+  }
+}

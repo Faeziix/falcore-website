@@ -13,6 +13,7 @@ export const xmaAgencyLight: LightCaseStudy = {
   slug: "xma-agency",
   name: "XMA Media",
   line: "AI video and ad production",
+  navLine: "Group site for an AI ad studio",
   soft: "The agency’s main site, built around its films and a booking calendar.",
   hero: mediaHomeDesktop,
   card: { src: "/showcase/xma-v3-desktop.jpg", alt: "", width: 2560, height: 1600 },

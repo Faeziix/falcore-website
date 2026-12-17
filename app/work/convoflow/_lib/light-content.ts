@@ -5,6 +5,7 @@ export const convoFlowLight: LightCaseStudy = {
   slug: "convoflow",
   name: "ConvoFlow",
   line: "AI lead follow-up service",
+  navLine: "Site and demo for a lead service",
   soft: "A site that explains a hard-to-picture service to cold ad traffic.",
   host: "ConvoFlow",
   hero: convoFlowImages.heroDesktop,

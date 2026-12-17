@@ -1,0 +1,214 @@
+.stopEdge {
+  stop-color: var(--il-line-4);
+  stop-opacity: 0.1;
+}
+
+.stopMid {
+  stop-color: var(--il-line-4);
+  stop-opacity: 0.85;
+}
+
+.talk {
+  stroke-width: 1.25;
+}
+
+.lit {
+  fill: none;
+  stroke: var(--il-accent);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  opacity: 0;
+}
+
+.packet path {
+  stroke: var(--il-comet);
+}
+
+.tile {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--il-raise) 88%, #ffffff), var(--il-raise));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 0 1px var(--il-line-2),
+    0 1px 2px rgba(0, 0, 0, 0.12),
+    0 12px 24px -10px rgba(0, 0, 0, 0.45);
+}
+
+:global(.light) .tile {
+  background: linear-gradient(180deg, #ffffff, #f7f8fa);
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 0 0 1px var(--il-line-2),
+    0 1px 2px rgba(10, 12, 20, 0.05),
+    0 10px 22px -10px rgba(10, 22, 62, 0.18);
+}
+
+.color {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  filter: saturate(0.75);
+  opacity: 0.88;
+}
+
+.boost {
+  position: absolute;
+  inset: -5px;
+  border: 1.5px solid var(--il-accent);
+  border-radius: 32%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--il-accent) 18%, transparent), transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.extraHit {
+  position: absolute;
+  inset: -5px;
+  border: 1.5px solid var(--il-accent);
+  border-radius: 5px;
+  opacity: 0;
+}
+
+.hit::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border: 1.5px solid var(--il-accent);
+  border-radius: 5px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.event {
+  position: absolute;
+  z-index: 2;
+  translate: -50% -100%;
+  pointer-events: none;
+}
+
+.eventInner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  padding: 0.3em 0.6em;
+  border-radius: 6px;
+  background: var(--il-raise);
+  box-shadow: var(--il-tile-shadow);
+  color: var(--il-ink);
+  font-size: clamp(0.6875rem, 0.4rem + 1.1cqw, 0.8125rem);
+  font-weight: 550;
+  line-height: 1.2;
+  white-space: nowrap;
+  opacity: 0;
+}
+
+.eventDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--il-ok);
+}
+
+@keyframes arcs-hit {
+  0% {
+    opacity: 0.9;
+    scale: 1;
+  }
+  18%,
+  100% {
+    opacity: 0;
+    scale: 1.18;
+  }
+}
+
+@keyframes arcs-boost {
+  0% {
+    opacity: 1;
+    scale: 1;
+  }
+  20%,
+  100% {
+    opacity: 0;
+    scale: 1.16;
+  }
+}
+
+@keyframes arcs-lit {
+  0% {
+    opacity: 0;
+  }
+  4%,
+  20% {
+    opacity: 0.9;
+  }
+  32%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes arcs-event {
+  0% {
+    opacity: 0;
+    translate: 0 4px;
+  }
+  3%,
+  16% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  20%,
+  100% {
+    opacity: 0;
+    translate: 0 -2px;
+  }
+}
+
+@keyframes arcs-press {
+  0% {
+    scale: 1;
+  }
+  5% {
+    scale: 0.88;
+  }
+  12%,
+  100% {
+    scale: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eventStill .eventInner {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hit::after,
+  .extraHit {
+    animation: arcs-hit var(--period) cubic-bezier(0.2, 0.8, 0.2, 1) var(--arrive) infinite;
+  }
+
+  .boost {
+    animation: arcs-boost var(--period) cubic-bezier(0.2, 0.8, 0.2, 1) var(--arrive) infinite;
+  }
+
+  .lit {
+    animation: arcs-lit var(--period) linear var(--at) infinite;
+  }
+
+  .eventInner {
+    animation: arcs-event var(--period) cubic-bezier(0.2, 0.8, 0.2, 1) var(--arrive) infinite;
+  }
+
+  .send .color > * {
+    animation: arcs-press var(--period) cubic-bezier(0.2, 0.8, 0.2, 1) var(--send) infinite;
+  }
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  :not([data-in]) > span > .event {
+    visibility: hidden;
+  }
+}

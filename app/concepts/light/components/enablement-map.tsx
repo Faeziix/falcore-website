@@ -175,7 +175,7 @@ const DEPARTMENTS: Department[] = [
   },
 ];
 
-const PHASES = [700, 700, 700, 900, 1400, 1600] as const;
+const PHASES = [400, 400, 400, 550, 900, 1000] as const;
 const STILL = 4;
 const LAST = PHASES.length - 1;
 

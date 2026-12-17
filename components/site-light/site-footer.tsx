@@ -1,3 +1,4 @@
+import { FalconMark } from "./falcon-mark";
 import Link from "next/link";
 import styles from "./site.module.css";
 import { CONTACT_LINKS, companyLinks, isExternalHref, serviceLinks, type SiteLink } from "./site-links";
@@ -29,6 +30,9 @@ export function SiteFooter({ homeHref = "/" }: { homeHref?: string }) {
         <div className={styles.footerTop}>
           <div className={styles.footerBrand}>
             <Link href={homeHref} className={styles.brand}>
+              <span className={styles.brandMark}>
+                <FalconMark size={26} />
+              </span>
               falcore
             </Link>
             <p className={styles.footerTagline}>AI enablement, automations, websites and custom web apps for US businesses.</p>

@@ -19,6 +19,7 @@ export const corpofinoLight: LightCaseStudy = {
   slug: "corpofino",
   name: "Corpofino",
   line: "Women’s spa and slimming lounge",
+  navLine: "Bilingual site for a women’s spa",
   soft: "A bilingual spa site built from the spa’s own documents.",
   host: "Corpofino",
   hero: englishHomeFrame,

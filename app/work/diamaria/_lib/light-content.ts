@@ -16,6 +16,7 @@ export const diaMariaLight: LightCaseStudy = {
   slug: "diamaria",
   name: "Dia Maria",
   line: "High jewelry house",
+  navLine: "Catalog site for a jewelry house",
   soft: "A jewelry catalog with images that finally match the pieces.",
   hero: { src: "/showcase/diamaria-v1-desktop.jpg", alt: "The Dia Maria homepage: a black-and-white portrait of a woman wearing a diamond ring, beside the headline Bespoke High Jewellery and a Book an appointment button", width: 2560, height: 1600 },
   card: { src: "/showcase/diamaria-v1-desktop.jpg", alt: "", width: 2560, height: 1600 },

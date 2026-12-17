@@ -10,19 +10,36 @@ import {
   STEPS,
   WORK,
 } from "../_lib/concept-content";
+import { HugeiconsIcon, type IconSvgElement } from "@hugeicons/react";
+import {
+  Calendar03Icon,
+  CustomerSupportIcon,
+  DashboardSquare01Icon,
+  FlowConnectionIcon,
+  Invoice01Icon,
+  Login01Icon,
+  PencilEdit02Icon,
+  Tag01Icon,
+  WorkflowSquare03Icon,
+} from "@hugeicons/core-free-icons";
 import { ButtonLink } from "@/components/site-light";
-import { EnablementMap } from "./components/enablement-map";
-import { AgentBand } from "./components/agent-band";
-import { AppPreview } from "./components/app-preview";
-import { AutomationOrbit } from "./components/automation-orbit";
+import {
+  ConnectedTiles,
+  IllustrationStage,
+  IsoBlocks,
+  Spot,
+  ToolArcs,
+  type SpotName,
+  type ToolLink,
+} from "@/components/illustrations";
 import { ProcessStrip } from "./components/process-strip";
 import type { BrandName } from "@/components/site-light/brand-icon";
 import { LiveSystem } from "./live-system";
 import { ServiceNav } from "./service-nav";
 import { SitePreview } from "./site-preview";
-import { Mini } from "@/app/services/_components/minis";
+import { EnablementMap } from "./components/enablement-map";
+import { APP_MODULES, SYSTEM_TOOLS } from "@/app/services/_components/service-art";
 import { CaseUi } from "@/app/work/_light/case-ui";
-import type { MiniName } from "@/app/services/_lib/service-content";
 import styles from "./light.module.css";
 
 const LOGO_DISPLAY: Record<string, { label: string; height: number }> = {
@@ -39,43 +56,50 @@ const LOGO_DISPLAY: Record<string, { label: string; height: number }> = {
   floarea: { label: "Floarea", height: 1.75 },
 };
 
+type BeatCell = { title: string; soft: string; spot?: SpotName; icon?: IconSvgElement };
+
 type Beat = {
   slug: string;
   soft: string;
-  cells: { title: string; soft: string; mini: MiniName }[];
+  layout: "cells" | "split" | "strip";
+  cells: BeatCell[];
 };
 
 const BEATS: Beat[] = [
   {
     slug: "ai-enablement",
     soft: "I map how every department works, then rebuild it with AI.",
+    layout: "cells",
     cells: [
-      { title: "Every process mapped first.", soft: "Your SOPs written down before anything changes.", mini: "sop" },
-      { title: "AI takes the busywork.", soft: "Your team keeps the judgment calls.", mini: "prompt" },
+      { title: "Every process mapped first.", soft: "Your SOPs written down before anything changes.", spot: "sop" },
+      { title: "AI takes the busywork.", soft: "Your team keeps the judgment calls.", spot: "approval" },
     ],
   },
   {
     slug: "systems-automations",
     soft: "Your tools connected, so information moves on its own.",
+    layout: "cells",
     cells: [
-      { title: "Every lead gets a reply in minutes.", soft: "Even at 2\u00a0AM, even on weekends.", mini: "reply" },
-      { title: "No lead goes cold.", soft: "Follow-ups keep going until someone answers.", mini: "follow" },
+      { title: "Every lead gets a reply in minutes.", soft: "Even at 2\u00a0AM, even on weekends.", spot: "reply" },
+      { title: "No lead goes cold.", soft: "Follow-ups keep going until someone answers.", spot: "follow" },
     ],
   },
   {
     slug: "web-design",
     soft: "Websites designed around your brand, built to turn visits into inquiries.",
+    layout: "split",
     cells: [
-      { title: "Built to bring in inquiries.", soft: "Every page leads to a call or a booking.", mini: "inquiry" },
-      { title: "Edit it yourself.", soft: "Change text and photos without calling a developer.", mini: "phone" },
+      { title: "Built to bring in inquiries.", soft: "Every page leads to a call or a booking.", icon: Calendar03Icon },
+      { title: "Edit it yourself.", soft: "Change text and photos without calling a developer.", icon: PencilEdit02Icon },
     ],
   },
   {
     slug: "custom-web-applications",
     soft: "Portals, dashboards and booking systems built around how you run.",
+    layout: "strip",
     cells: [
-      { title: "One system instead of a dozen tools.", soft: "Launchpad replaced an agency’s rented software and saves $30,000 a year.", mini: "bill" },
-      { title: "Your clients log in too.", soft: "Projects, files and invoices in one portal.", mini: "portal" },
+      { title: "One system instead of a dozen tools.", soft: "Launchpad replaced an agency’s rented software and saves $30,000 a year.", icon: DashboardSquare01Icon },
+      { title: "Your clients log in too.", soft: "Projects, files and invoices in one portal.", icon: Login01Icon },
     ],
   },
 ];
@@ -92,25 +116,52 @@ const WORK_ORDER = ["diamaria", "sanaa", "timeless-touch", "convoflow"];
 
 const STEP_LINES = ["30 minutes, on US hours.", "Scope and cost agreed.", "See it as it’s built.", "Live for your customers.", "Fixes as you grow."];
 
-const INTEGRATIONS: { icon: BrandName; label: string }[] = [
-  { icon: "gmail", label: "Gmail" },
-  { icon: "sms", label: "SMS" },
-  { icon: "hubspot", label: "HubSpot" },
-  { icon: "stripe", label: "Stripe" },
-  { icon: "calendar", label: "Google Calendar" },
-  { icon: "sheets", label: "Google Sheets" },
-  { icon: "meet", label: "Google Meet" },
-  { icon: "calendly", label: "Calendly" },
-  { icon: "quickbooks", label: "QuickBooks" },
+const DEPARTMENTS: { icon: IconSvgElement; title: string; line: string }[] = [
+  { icon: Tag01Icon, title: "Sales", line: "Quotes drafted from your price list." },
+  { icon: Invoice01Icon, title: "Finance", line: "Payments matched to their invoices." },
+  { icon: WorkflowSquare03Icon, title: "Operations", line: "Vendor invoices checked against your SOPs." },
+  { icon: CustomerSupportIcon, title: "Support", line: "Replies drafted from your help docs." },
 ];
 
+const COMPACT_TOOLS: BrandName[] = ["gmail", "hubspot", "stripe", "calendar", "quickbooks"];
+
+const COMPACT_LINKS: ToolLink[] = [
+  [0, 1, true],
+  [1, 2],
+  [2, 4, true],
+  [3, 1, true],
+  [0, 4],
+  [1, 3],
+  [2, 0],
+];
+
+const INTEGRATIONS: { icon: BrandName; label: string; short: string }[] = [
+  { icon: "gmail", label: "Gmail", short: "Gmail" },
+  { icon: "sms", label: "SMS", short: "SMS" },
+  { icon: "hubspot", label: "HubSpot", short: "HubSpot" },
+  { icon: "stripe", label: "Stripe", short: "Stripe" },
+  { icon: "calendar", label: "Google Calendar", short: "Calendar" },
+  { icon: "sheets", label: "Google Sheets", short: "Sheets" },
+  { icon: "meet", label: "Google Meet", short: "Meet" },
+  { icon: "calendly", label: "Calendly", short: "Calendly" },
+  { icon: "quickbooks", label: "QuickBooks", short: "QuickBooks" },
+];
+
+const COMPACT_LABELS = ["Gmail", "HubSpot", "Stripe", "Calendar", "QuickBooks"];
 
 function beatVisual(slug: string) {
   switch (slug) {
     case "ai-enablement":
       return <EnablementMap />;
     case "systems-automations":
-      return <AutomationOrbit />;
+      return (
+        <ConnectedTiles
+          items={SYSTEM_TOOLS}
+          mark={<HugeiconsIcon icon={FlowConnectionIcon} strokeWidth={1.5} />}
+          hubLabel="Your workflow"
+          className={styles.beatTiles}
+        />
+      );
     case "web-design":
       return (
         <SitePreview
@@ -121,7 +172,7 @@ function beatVisual(slug: string) {
         />
       );
     default:
-      return <AppPreview />;
+      return <IsoBlocks blocks={APP_MODULES} className={styles.beatIso} />;
   }
 }
 
@@ -191,43 +242,72 @@ export function LightPage() {
             <ServiceNav items={services.map((s) => ({ slug: s.slug, title: s.title }))} className={styles.serviceIndex} />
           </aside>
           <div className={styles.beats}>
-            {services.map((beat) => (
-              <article key={beat.slug} id={beat.slug} className={styles.beat}>
-                <div className={styles.beatHead}>
-                  <h3 className={styles.beatTitle}>
-                    {beat.title}. <span>{beat.soft}</span>
-                  </h3>
-                  <ButtonLink href={`/services/${beat.slug}`} variant="text">
-                    More on {beat.title}
-                  </ButtonLink>
-                </div>
+            {services.map((beat) => {
+              const panel = (
                 <div
                   className={`${styles.beatPanel} ${
                     beat.slug === "systems-automations" || beat.slug === "ai-enablement" ? styles.beatPanelDots : ""
                   }`}
+                  data-il-host
                 >
-                  <div
-                    className={`${styles.beatVisual} ${
-                      beat.slug === "web-design" || beat.slug === "custom-web-applications" ? styles.beatVisualWide : ""
-                    }`}
-                  >
+                  <div className={`${styles.beatVisual} ${beat.layout === "strip" ? styles.beatVisualWide : ""}`}>
                     {beatVisual(beat.slug)}
                   </div>
                 </div>
-                <div className={styles.beatCells}>
+              );
+              const list = (
+                <ul className={styles.beatList}>
                   {beat.cells.map((cell) => (
-                    <div key={cell.title} className={styles.beatCell}>
+                    <li key={cell.title} className={styles.beatItem}>
+                      {cell.icon ? (
+                        <HugeiconsIcon icon={cell.icon} size={20} strokeWidth={1.5} className={styles.beatItemIcon} aria-hidden />
+                      ) : null}
                       <h4 className={styles.cellTitle}>
                         {cell.title} <span>{cell.soft}</span>
                       </h4>
-                      <div className={styles.miniStage}>
-                        <Mini name={cell.mini} />
-                      </div>
-                    </div>
+                    </li>
                   ))}
-                </div>
-              </article>
-            ))}
+                </ul>
+              );
+              return (
+                <article key={beat.slug} id={beat.slug} className={styles.beat}>
+                  <div className={styles.beatHead}>
+                    <h3 className={styles.beatTitle}>
+                      {beat.title}. <span>{beat.soft}</span>
+                    </h3>
+                    <ButtonLink href={`/services/${beat.slug}`} variant="text">
+                      More on {beat.title}
+                    </ButtonLink>
+                  </div>
+                  {beat.layout === "split" ? (
+                    <div className={styles.beatSplit}>
+                      {panel}
+                      {list}
+                    </div>
+                  ) : (
+                    <>
+                      {panel}
+                      {beat.layout === "strip" ? (
+                        list
+                      ) : (
+                        <div className={styles.beatCells}>
+                          {beat.cells.map((cell) => (
+                            <div key={cell.title} className={styles.beatCell} data-il-host>
+                              <IllustrationStage tone="white" dots={false} padding="1.5rem 2rem" className={styles.spotStage}>
+                                {cell.spot ? <Spot name={cell.spot} /> : null}
+                              </IllustrationStage>
+                              <h4 className={`${styles.cellTitle} ${styles.cellBody}`}>
+                                {cell.title} <span>{cell.soft}</span>
+                              </h4>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </>
+                  )}
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -237,7 +317,26 @@ export function LightPage() {
           <h2 id="system-title" className={styles.statement}>
             Your tools stay. <span>Now they talk to each other.</span>
           </h2>
-          <AgentBand integrations={INTEGRATIONS} />
+          <div className={styles.arcs}>
+            <ToolArcs
+              items={INTEGRATIONS.map((tool) => tool.icon)}
+              labels={INTEGRATIONS.map((tool) => tool.short)}
+              className={styles.arcsWide}
+            />
+            <ToolArcs items={COMPACT_TOOLS} labels={COMPACT_LABELS} links={COMPACT_LINKS} className={styles.arcsCompact} />
+            <p className={styles.srOnly}>
+              Works with the tools you already use: {INTEGRATIONS.map((tool) => tool.label).join(", ")}.
+            </p>
+          </div>
+          <ul className={styles.departments}>
+            {DEPARTMENTS.map((item) => (
+              <li key={item.title} className={styles.department}>
+                <HugeiconsIcon icon={item.icon} size={20} strokeWidth={1.5} className={styles.departmentIcon} aria-hidden />
+                <h3 className={styles.departmentTitle}>{item.title}</h3>
+                <p className={styles.departmentLine}>{item.line}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

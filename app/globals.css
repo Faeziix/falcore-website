@@ -138,8 +138,8 @@
   --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
 
   --animate-signal-pulse: signal-pulse 1.8s var(--ease-out-expo) infinite;
-  --animate-rise-in: rise-in 900ms var(--ease-out-expo) backwards;
-  --animate-mask-rise: mask-rise 1.1s var(--ease-out-expo) backwards;
+  --animate-rise-in: rise-in 550ms var(--ease-out-expo) backwards;
+  --animate-mask-rise: mask-rise 650ms var(--ease-out-expo) backwards;
   --animate-viewfinder-lock: viewfinder-lock 1s var(--ease-out-expo) var(--viewfinder-reveal-delay) backwards;
   --animate-film-wipe: film-wipe 1.4s var(--ease-out-expo) calc(var(--viewfinder-reveal-delay) + var(--viewfinder-film-lag)) backwards;
   --animate-film-settle: film-settle 1.8s var(--ease-out-expo) calc(var(--viewfinder-reveal-delay) + var(--viewfinder-film-lag)) backwards;
@@ -210,9 +210,14 @@
 @layer base {
   html {
     position: relative;
-    scroll-behavior: smooth;
     background: #ffffff;
     overflow-x: clip;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   body {

@@ -59,7 +59,7 @@ import s from "./minis.module.css";
 
 type MiniProps = { step: number; playing: boolean };
 
-const BLEED = "calc(100% - 8px)";
+const BLEED = "calc(100% - 48px)";
 
 const SOP_STEPS: { text: string; ai?: boolean; who?: string; brand?: BrandName }[] = [
   { text: "Export the bank statement", who: "Dana" },
@@ -131,10 +131,10 @@ function PromptMini({ step, playing }: MiniProps) {
   const rows = playing ? Math.max(0, step - 1) : PLAN.length;
   return (
     <>
-      <StageMock top={20} left={40} width="calc(100% - 32px)" fade="none">
+      <StageMock top={20} left={24} width="calc(100% - 48px)" fade="none">
         <div className={s.composer}>
           <p className={s.composerText}>
-            {step === 0 && playing ? <span className={s.placeholder}>Ask the agent…</span> : <TypeText key={step > 0 ? "t" : "s"} text={PROMPT} playing={playing && step === 1} speed={22} />}
+            {step === 0 && playing ? <span className={s.placeholder}>Ask the agent…</span> : <TypeText key={step > 0 ? "t" : "s"} text={PROMPT} playing={playing && step === 1} speed={14} />}
           </p>
           <span className={s.composerFoot}>
             <span className={s.plus}>
@@ -153,7 +153,7 @@ function PromptMini({ step, playing }: MiniProps) {
           </span>
         </div>
       </StageMock>
-      <StageMock top={124} left={16} width="min(300px, calc(100% - 40px))" fade="none">
+      <StageMock top={124} left={36} width="min(300px, calc(100% - 60px))" fade="none">
         <Panel className={s.plan}>
           <span className={s.planHead}>
             <Sparkle size={12} className={s.violet} />
@@ -384,7 +384,7 @@ function PhoneMini({ step, playing }: MiniProps) {
             <Icon icon={Image01Icon} />
           </span>
           <span className={s.editable}>
-            {playing ? <TypeText key={step} text={HEADLINE} playing={step === 1} speed={40} /> : HEADLINE}
+            {playing ? <TypeText key={step} text={HEADLINE} playing={step === 1} speed={26} /> : HEADLINE}
             <span className={s.youTag}>You</span>
           </span>
           <span className={s.siteBody}>Design, permits and build by one Austin crew.</span>
@@ -549,7 +549,7 @@ function BillMini() {
   return (
     <StageMock top={28} left={24} width={BLEED} fadeAt="80%">
       <Window>
-        <WindowBar icon={Invoice01Icon} crumbs={["Launchpad", "Software spend"]} />
+        <WindowBar icon={Invoice01Icon} crumbs={["Operating system", "Software spend"]} />
         <div className={s.saved}>
           <span className={s.savedValue}>$30,000</span>
           <span className={s.savedLabel}>saved a year in software subscriptions</span>
@@ -560,7 +560,7 @@ function BillMini() {
               <IconTile icon={row.icon} tint="neutral" />
               <span className={s.checkText}>{row.label}</span>
               <Pill family="green" icon={<StatusGlyph state="completed" size={12} />}>
-                In Launchpad
+                Replaced
               </Pill>
             </li>
           ))}
@@ -575,17 +575,17 @@ type MiniSpec = { render: (props: MiniProps) => ReactNode; durations: readonly n
 const NO_STEPS: readonly number[] = [];
 
 const MINIS: Record<MiniName, MiniSpec> = {
-  sop: { render: SopMini, durations: [500, 380, 380] },
-  prompt: { render: PromptMini, durations: [400, 1900, 320, 320, 320, 320], tone: "warm" },
-  approval: { render: ApprovalMini, durations: [700, 900, 400] },
-  reply: { render: ReplyMini, durations: [600, 900, 1100] },
-  follow: { render: FollowMini, durations: [500, 420, 420, 420] },
-  alert: { render: AlertMini, durations: [700, 1100, 500] },
-  inquiry: { render: InquiryMini, durations: [700] },
-  phone: { render: PhoneMini, durations: [400, 1700, 500], tone: "warm" },
+  sop: { render: SopMini, durations: [320, 240, 240] },
+  prompt: { render: PromptMini, durations: [260, 1300, 200, 200, 200, 200], tone: "warm" },
+  approval: { render: ApprovalMini, durations: [420, 560, 260] },
+  reply: { render: ReplyMini, durations: [380, 560, 680] },
+  follow: { render: FollowMini, durations: [320, 260, 260, 260] },
+  alert: { render: AlertMini, durations: [420, 680, 320] },
+  inquiry: { render: InquiryMini, durations: [420] },
+  phone: { render: PhoneMini, durations: [260, 1100, 320], tone: "warm" },
   search: { render: SearchMini, durations: NO_STEPS },
   sidebar: { render: SidebarMini, durations: NO_STEPS },
-  portal: { render: PortalMini, durations: [700, 800, 400] },
+  portal: { render: PortalMini, durations: [420, 500, 260] },
   bill: { render: BillMini, durations: NO_STEPS, tone: "warm" },
 };
 

@@ -1,3 +1,4 @@
+import type { SpotName } from "@/components/illustrations";
 import type { BrandName } from "@/components/site-light";
 
 export type MiniName =
@@ -14,16 +15,13 @@ export type MiniName =
   | "portal"
   | "bill";
 
-export type HeroVisualName = "enablement" | "orbit" | "site" | "app";
-
 export type GuardIconName = "approve" | "source" | "lock" | "alert" | "key" | "edit" | "phone" | "search" | "code" | "link" | "support";
 
 export type ServiceContent = {
   heroSoft: string;
-  visual: HeroVisualName;
   outcomesTitle: string;
   outcomesSoft: string;
-  outcomes: { title: string; soft: string; mini: MiniName }[];
+  outcomes: { title: string; soft: string; mini: MiniName; spot?: SpotName }[];
   stepsTitle: string;
   stepsSoft: string;
   steps: { title: string; text: string }[];
@@ -41,13 +39,12 @@ export type ServiceContent = {
 export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   "ai-enablement": {
     heroSoft: "Less busywork in every department.",
-    visual: "enablement",
     outcomesTitle: "What changes.",
     outcomesSoft: "Faster teams, with people still in charge.",
     outcomes: [
-      { title: "Every process written down.", soft: "Your SOPs mapped before anything changes.", mini: "sop" },
+      { title: "Every process written down.", soft: "Your SOPs mapped before anything changes.", mini: "sop", spot: "sop" },
       { title: "AI takes the busywork.", soft: "Drafting, matching and sorting, done in your tools.", mini: "prompt" },
-      { title: "Nothing goes out unchecked.", soft: "Anything a customer sees waits for your OK.", mini: "approval" },
+      { title: "Nothing goes out unchecked.", soft: "Anything a customer sees waits for your OK.", mini: "approval", spot: "approval" },
     ],
     stepsTitle: "How it works.",
     stepsSoft: "One department at a time.",
@@ -79,13 +76,12 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   },
   "systems-automations": {
     heroSoft: "Work that moves on its own.",
-    visual: "orbit",
     outcomesTitle: "What changes.",
     outcomesSoft: "Leads, bookings and follow-ups stop waiting on someone.",
     outcomes: [
       { title: "Every lead gets a reply in minutes.", soft: "Even at 2\u00a0AM, even on weekends.", mini: "reply" },
-      { title: "No lead goes cold.", soft: "Follow-ups keep going until someone answers.", mini: "follow" },
-      { title: "Nothing fails quietly.", soft: "A person hears about it the moment a step breaks.", mini: "alert" },
+      { title: "No lead goes cold.", soft: "Follow-ups keep going until someone answers.", mini: "follow", spot: "follow" },
+      { title: "Nothing fails quietly.", soft: "A person hears about it the moment a step breaks.", mini: "alert", spot: "alert" },
     ],
     stepsTitle: "How it works.",
     stepsSoft: "Start from the tools you have.",
@@ -119,13 +115,12 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   },
   "web-design": {
     heroSoft: "A site that brings in work.",
-    visual: "site",
     outcomesTitle: "What changes.",
     outcomesSoft: "A site that works as hard as your best salesperson.",
     outcomes: [
-      { title: "Built to bring in inquiries.", soft: "Every page leads to a call or a booking.", mini: "inquiry" },
+      { title: "Built to bring in inquiries.", soft: "Every page leads to a call or a booking.", mini: "inquiry", spot: "pages" },
       { title: "Edit it yourself.", soft: "Change text and photos without calling a developer.", mini: "phone" },
-      { title: "Easy to find.", soft: "Fast pages with the structure search engines read.", mini: "search" },
+      { title: "Easy to find.", soft: "Fast pages with the structure search engines read.", mini: "search", spot: "search" },
     ],
     stepsTitle: "How it works.",
     stepsSoft: "First designs within days.",
@@ -156,13 +151,12 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   },
   "custom-web-applications": {
     heroSoft: "Software that fits how you work.",
-    visual: "app",
     outcomesTitle: "What changes.",
     outcomesSoft: "One place for the work, instead of a pile of subscriptions.",
     outcomes: [
       { title: "One system instead of a dozen tools.", soft: "Your whole team works in one place.", mini: "sidebar" },
-      { title: "Your clients log in too.", soft: "Projects, files and invoices in one portal.", mini: "portal" },
-      { title: "Smaller software bills.", soft: "Launchpad saves an agency $30,000 a year in subscriptions.", mini: "bill" },
+      { title: "Your clients log in too.", soft: "Projects, files and invoices in one portal.", mini: "portal", spot: "portal" },
+      { title: "Smaller software bills.", soft: "One system replaces the tools you rent by the seat.", mini: "bill", spot: "merge" },
     ],
     stepsTitle: "How it works.",
     stepsSoft: "Usable pieces early, not one big reveal.",
@@ -191,8 +185,8 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
     casesSoft: "Software teams use every day.",
     extraCase: {
       value: "$30,000",
-      title: "Launchpad",
-      text: "The operating system I built for an agency replaced the tools it used to rent.",
+      title: "A company operating system",
+      text: "The system I built for an agency replaced the tools it used to rent.",
     },
     cardMini: "sidebar",
     problem: "You pay for five tools that each do part of the job.",

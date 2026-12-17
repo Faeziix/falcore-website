@@ -1,0 +1,167 @@
+.screenFace {
+  fill: var(--il-surface);
+  stroke: var(--il-line-2);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.dot {
+  fill: var(--il-line-3);
+}
+
+.dotAccent,
+.barAccent {
+  fill: var(--il-accent);
+}
+
+.barHead {
+  fill: var(--il-head);
+}
+
+.row {
+  fill: color-mix(in srgb, var(--il-line-1) 70%, var(--il-surface));
+}
+
+.rowText {
+  fill: var(--il-line-3);
+}
+
+.ok {
+  fill: var(--il-ok);
+  opacity: 0.8;
+}
+
+.spark {
+  fill: none;
+  stroke: var(--il-accent);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.chartBar {
+  fill: color-mix(in srgb, var(--il-accent) 28%, var(--il-surface));
+}
+
+.slot {
+  fill: color-mix(in srgb, var(--il-line-1) 80%, var(--il-surface));
+  stroke: var(--il-line-2);
+  stroke-width: 0.6;
+  vector-effect: non-scaling-stroke;
+}
+
+.slotOn {
+  fill: var(--il-accent);
+}
+
+.avatar {
+  fill: color-mix(in srgb, var(--il-accent) 45%, var(--il-surface));
+}
+
+.pill-ok {
+  fill: var(--il-ok);
+  opacity: 0.85;
+}
+
+.pill-warn {
+  fill: #f5a524;
+  opacity: 0.85;
+}
+
+.pill-info {
+  fill: color-mix(in srgb, var(--il-accent) 60%, var(--il-surface));
+}
+
+.flash {
+  fill: var(--il-accent);
+  opacity: 0;
+}
+
+.packet {
+  stroke: var(--il-accent);
+}
+
+.shadow {
+  fill: color-mix(in srgb, var(--il-accent) 14%, transparent);
+}
+
+.labelIcon {
+  width: 1.1em;
+  height: 1.1em;
+}
+
+.building {
+  width: 6px;
+  height: 6px;
+  margin-left: 0.15em;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+@keyframes iso-chase {
+  0%,
+  6% {
+    opacity: 0;
+  }
+  12%,
+  22% {
+    opacity: 1;
+  }
+  32%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes iso-shadow {
+  0%,
+  100% {
+    opacity: 0.55;
+    scale: 1;
+  }
+  50% {
+    opacity: 1;
+    scale: 0.94;
+  }
+}
+
+@keyframes iso-row {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes iso-building {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .screen .barAccent {
+    animation: iso-row 1.2s ease-in-out infinite;
+  }
+
+  .flash {
+    animation: iso-chase 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--i, 0) * 0.6s) infinite;
+  }
+
+  .shadow {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: iso-shadow 2s cubic-bezier(0.2, 0.8, 0.2, 1) infinite;
+  }
+
+  .building {
+    animation: iso-building 1s ease-in-out infinite;
+  }
+}

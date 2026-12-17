@@ -254,7 +254,7 @@
   align-items: center;
   gap: 10px;
   height: 28px;
-  transition: opacity 240ms var(--ease-out), transform 240ms var(--ease-out);
+  transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
 }
 
 .planList li::before {
@@ -341,7 +341,7 @@
 }
 
 .timeline > * {
-  transition: opacity 240ms var(--ease-out);
+  transition: opacity 180ms var(--ease-out);
 }
 
 .eventGlyph {

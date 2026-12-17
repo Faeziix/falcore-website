@@ -41,7 +41,7 @@ export const WORKING_PRINCIPLES: WorkingPrinciple[] = [
   {
     icon: "ownership",
     title: "Fewer tools to pay for",
-    description: "Launchpad replaced an agency’s rented software and saves $30,000 a year.",
+    description: "The operating system I built for an agency replaced its rented software and saves $30,000 a year.",
   },
 ];
 

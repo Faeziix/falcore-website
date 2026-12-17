@@ -14,6 +14,7 @@ export const timelessTouchLight: LightCaseStudy = {
   slug: "timeless-touch-ceramics",
   name: "Timeless Touch Ceramics",
   line: "Porcelain slab and tile maker",
+  navLine: "Product catalog for a tile maker",
   soft: "PDF catalogs turned into an online showroom.",
   hero: {
     src: "/showcase/timeless-touch-v2-desktop.jpg",
