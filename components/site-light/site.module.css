@@ -30,8 +30,8 @@
   --cx-sec-top: clamp(4rem, 10vw, 9.5rem);
   --cx-sec-bottom: clamp(3.5rem, 8vw, 7rem);
   --cx-header-h: 3.5rem;
-  --cx-display: var(--cx-font), var(--cx-text), system-ui, sans-serif;
-  --cx-body: var(--cx-text), system-ui, sans-serif;
+  --cx-display: var(--cx-font), system-ui, sans-serif;
+  --cx-body: var(--cx-font), system-ui, sans-serif;
 
   position: relative;
   display: flex;

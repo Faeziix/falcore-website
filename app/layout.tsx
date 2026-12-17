@@ -1,6 +1,7 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
-import { Inter, Inter_Tight, Source_Code_Pro } from "next/font/google";
+import { Source_Code_Pro } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { buildSocialShareMetadata, generatedShareCard } from "@/lib/social-share-metadata";
 import {
@@ -14,16 +15,12 @@ import {
 import { JsonLd } from "@/lib/structured-data/json-ld";
 import { founderNode, organizationNode } from "@/lib/structured-data/site-entities";
 
-const interTight = Inter_Tight({
+const satoshi = localFont({
+  src: "./fonts/Satoshi-Variable.woff2",
   variable: "--cx-font",
-  subsets: ["latin"],
+  weight: "300 900",
   display: "swap",
-});
-
-const inter = Inter({
-  variable: "--cx-text",
-  subsets: ["latin"],
-  display: "swap",
+  fallback: ["system-ui", "sans-serif"],
 });
 
 const sourceCodePro = Source_Code_Pro({
@@ -76,7 +73,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${interTight.variable} ${inter.variable} ${sourceCodePro.variable} antialiased`}
+      className={`${satoshi.variable} ${sourceCodePro.variable} antialiased`}
     >
       <head>
         <JsonLd nodes={[organizationNode, founderNode]} />

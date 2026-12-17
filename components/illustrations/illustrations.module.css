@@ -6,8 +6,8 @@
 
 .root {
   --il-plane: var(--il-stage-bg, #ffffff);
-  --il-font: var(--cx-text), "Inter", system-ui, sans-serif;
-  --il-display: var(--cx-font), var(--cx-text), "Inter", system-ui, sans-serif;
+  --il-font: var(--cx-font), system-ui, sans-serif;
+  --il-display: var(--cx-font), system-ui, sans-serif;
 
   position: relative;
   width: 100%;

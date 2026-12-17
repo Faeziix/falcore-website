@@ -44,14 +44,14 @@
   --cx-tint: #f5f6ff;
   --cx-heading-soft: #80848d;
   --cx-lead: #6b7482;
-  --cx-display: var(--cx-font), var(--cx-text), system-ui, sans-serif;
+  --cx-display: var(--cx-font), system-ui, sans-serif;
 
   position: relative;
   overflow-x: clip;
   min-height: 100vh;
   background: var(--cx-bg);
   color: var(--cx-ink);
-  font-family: var(--cx-text), system-ui, sans-serif;
+  font-family: var(--cx-font), system-ui, sans-serif;
   font-size: 1rem;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;

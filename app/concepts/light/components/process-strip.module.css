@@ -104,7 +104,7 @@
 }
 
 .chip {
-  font-family: var(--cx-text, system-ui, sans-serif);
+  font-family: var(--cx-font, system-ui, sans-serif);
   font-size: 0.75rem;
   letter-spacing: 0;
 }
